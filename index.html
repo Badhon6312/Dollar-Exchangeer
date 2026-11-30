@@ -3,71 +3,67 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dollar Exchanger - Demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dollar Exchanger Demo</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
-header{background:#111c30;padding:18px;text-align:center;font-size:23px;font-weight:bold;color:#55e6b0}
-.container{max-width:650px;margin:20px auto;padding:15px}
-.card{background:#17243a;padding:20px;border-radius:14px;margin-bottom:16px}
-h2{color:#55e6b0;margin-top:0}
-input,select{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #34445e;border-radius:8px;background:#0d182b;color:white}
-button{padding:13px;border:0;border-radius:8px;background:#16a879;color:white;font-weight:bold;width:100%;cursor:pointer;margin:5px 0}
-button.secondary{background:#334762}
-button.reject{background:#b84242}
+header{padding:20px;text-align:center;background:#14243b;color:#4de0ad;font-size:24px;font-weight:bold}
+main{max-width:650px;margin:25px auto;padding:12px}
+.card{background:#17263c;padding:20px;border-radius:14px;margin-bottom:16px}
+h2{color:#4de0ad;margin-top:0}
+input,select{width:100%;padding:13px;margin:8px 0 15px;background:#0c192c;color:white;border:1px solid #344963;border-radius:8px}
+button{width:100%;padding:13px;background:#12a879;color:white;border:0;border-radius:8px;font-weight:bold;margin:5px 0;cursor:pointer}
+.secondary{background:#344963}
+.reject{background:#bb4141}
 .hidden{display:none}
-small{color:#aab9ca}
-.item{background:#0e1a2d;padding:13px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}
-.row{display:flex;gap:8px}
-.row button{flex:1}
+.item{background:#0d1a2c;padding:14px;border-radius:9px;margin:12px 0;overflow-wrap:anywhere}
+small{color:#afc0d2}
 </style>
 </head>
 <body>
 <header>Dollar Exchanger</header>
-<div class="container">
+<main>
 
 <div class="card" id="auth">
-<h2>Welcome</h2>
-<p>Demo Account Login</p>
+<h2>Welcome Back</h2>
+<label>Username</label>
 <input id="username" placeholder="Enter username">
+<label>Password</label>
 <input id="password" type="password" placeholder="Enter password">
-<button onclick="login()">Login / Register Demo</button>
-<small>This demo stores information only in this browser.</small>
+<button onclick="register()">Create Account</button>
+<button class="secondary" onclick="login()">Login</button>
+<small>Demo account only. Data stays in this browser.</small>
 </div>
 
-<div id="app" class="hidden">
+<div id="dashboard" class="hidden">
 <div class="card">
 <h2>User Dashboard</h2>
-<p>Welcome, <b id="welcome"></b></p>
+<p>Welcome, <b id="userName"></b></p>
 <button class="secondary" onclick="logout()">Logout</button>
 </div>
 
 <div class="card">
-<h2>New Exchange Request</h2>
+<h2>New Demo Request</h2>
 <label>From Currency</label>
-<select id="from">
+<select id="currency">
 <option>Binance USDT</option>
 <option>USD</option>
 <option>Russian Ruble (RUB)</option>
 </select>
-
 <label>Receive Method</label>
 <select id="method">
-<option>bKash (Demo)</option>
-<option>Nagad (Demo)</option>
-<option>Rocket (Demo)</option>
-<option>Bank Transfer (Demo)</option>
+<option>bKash Demo</option>
+<option>Nagad Demo</option>
+<option>Rocket Demo</option>
+<option>Bank Transfer Demo</option>
 </select>
-
 <label>Amount</label>
 <input id="amount" type="number" min="1" placeholder="Enter demo amount">
-
 <label>Demo Transfer ID</label>
-<input id="transfer" placeholder="Enter sample/demo transfer ID">
-
-<button onclick="submitRequest()">Submit Demo Request</button>
-<small>Use sample IDs only. Do not enter real payment or banking information.</small>
+<input id="transfer" placeholder="Enter sample ID">
+<button onclick="submitRequest()">Submit Request</button>
+<small>Use sample data only. Do not enter real payment information.</small>
 </div>
 
 <div class="card">
@@ -75,107 +71,128 @@ small{color:#aab9ca}
 <div id="history"></div>
 </div>
 
-<div class="card hidden" id="admin">
+<div class="card hidden" id="adminPanel">
 <h2>Admin Dashboard</h2>
-<div id="allRequests"></div>
+<div id="requests"></div>
 </div>
 </div>
-</div>
+</main>
 
 <script>
-const ADMIN_NAME = "admin";
-let currentUser = "";
+const ADMIN="admin";
+let user="";
 
-function getData(){
- return JSON.parse(localStorage.getItem("demoRequests") || "[]");
+function accounts(){
+ return JSON.parse(localStorage.getItem("demoAccounts")||"{}");
 }
-function saveData(data){
+function requests(){
+ return JSON.parse(localStorage.getItem("demoRequests")||"[]");
+}
+function saveRequests(data){
  localStorage.setItem("demoRequests",JSON.stringify(data));
 }
-function login(){
- const u=document.getElementById("username").value.trim();
- const p=document.getElementById("password").value;
- if(!u || !p){alert("Enter username and password");return}
- currentUser=u;
- localStorage.setItem("demoUser",u);
- showApp();
+function register(){
+ let u=username.value.trim(),p=password.value;
+ if(!u||!p){alert("Enter username and password");return;}
+ let a=accounts();
+ if(a[u]){alert("Account already exists. Please login.");return;}
+ a[u]=p;
+ localStorage.setItem("demoAccounts",JSON.stringify(a));
+ alert("Demo account created. Now login.");
 }
-function showApp(){
- document.getElementById("auth").classList.add("hidden");
- document.getElementById("app").classList.remove("hidden");
- document.getElementById("welcome").textContent=currentUser;
- document.getElementById("admin").classList.toggle("hidden",currentUser!==ADMIN_NAME);
+function login(){
+ let u=username.value.trim(),p=password.value;
+ if(!u||!p){alert("Enter username and password");return;}
+ let a=accounts();
+ if(u===ADMIN){
+  if(p!=="demo123"){alert("Demo admin password is incorrect.");return;}
+ }else if(a[u]!==p){
+  alert("Account not found or password incorrect. Register first.");
+  return;
+ }
+ user=u;
+ localStorage.setItem("demoCurrentUser",u);
+ showDashboard();
+}
+function showDashboard(){
+ auth.classList.add("hidden");
+ dashboard.classList.remove("hidden");
+ userName.textContent=user;
+ adminPanel.classList.toggle("hidden",user!==ADMIN);
  render();
 }
 function logout(){
- currentUser="";
- localStorage.removeItem("demoUser");
- document.getElementById("app").classList.add("hidden");
- document.getElementById("auth").classList.remove("hidden");
+ user="";
+ localStorage.removeItem("demoCurrentUser");
+ dashboard.classList.add("hidden");
+ auth.classList.remove("hidden");
 }
 function submitRequest(){
- const amount=Number(document.getElementById("amount").value);
- const transfer=document.getElementById("transfer").value.trim();
- if(!amount || amount<=0 || !transfer){
-  alert("Enter amount and demo transfer ID");return;
+ let amount=Number(document.getElementById("amount").value);
+ let transfer=document.getElementById("transfer").value.trim();
+ if(!amount||amount<=0||!transfer){
+  alert("Enter amount and sample Transfer ID");
+  return;
  }
- const data=getData();
+ let data=requests();
  data.unshift({
   id:"DEMO-"+Date.now(),
-  user:currentUser,
-  from:document.getElementById("from").value,
-  method:document.getElementById("method").value,
+  user:user,
+  currency:currency.value,
+  method:method.value,
   amount:amount,
   transfer:transfer,
   status:"Pending"
  });
- saveData(data);
+ saveRequests(data);
  document.getElementById("amount").value="";
  document.getElementById("transfer").value="";
  alert("Demo request submitted!");
  render();
 }
-function render(){
- const data=getData();
- document.getElementById("history").innerHTML=
- data.filter(x=>x.user===currentUser).map(x=>`
- <div class="item">
- <b>${esc(x.id)}</b><br>
- From: ${esc(x.from)}<br>
- Method: ${esc(x.method)}<br>
- Amount: ${x.amount}<br>
- Demo Transfer ID: ${esc(x.transfer)}<br>
- Status: <b>${esc(x.status)}</b>
- </div>`).join("") || "<small>No demo requests yet.</small>";
-
- if(currentUser===ADMIN_NAME){
-  document.getElementById("allRequests").innerHTML=
-  data.map(x=>`
-  <div class="item">
-  <b>${esc(x.id)}</b><br>
-  User: ${esc(x.user)}<br>
-  Amount: ${x.amount}<br>
-  Method: ${esc(x.method)}<br>
-  Demo Transfer ID: ${esc(x.transfer)}<br>
-  Status: ${esc(x.status)}
-  <div class="row">
-  <button onclick="changeStatus('${x.id}','Approved')">Approve</button>
-  <button class="reject" onclick="changeStatus('${x.id}','Rejected')">Reject</button>
-  </div></div>`).join("") || "<small>No requests.</small>";
- }
-}
-function changeStatus(id,status){
- const data=getData();
- const item=data.find(x=>x.id===id);
- if(item){item.status=status;saveData(data);render();}
-}
-function esc(value){
- return String(value).replace(/[&<>"']/g,c=>({
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
-const saved=localStorage.getItem("demoUser");
-if(saved){currentUser=saved;showApp();}
+function render(){
+ let data=requests();
+ history.innerHTML=data.filter(x=>x.user===user).map(x=>`
+ <div class="item">
+ <b>${safe(x.id)}</b><br>
+ Currency: ${safe(x.currency)}<br>
+ Method: ${safe(x.method)}<br>
+ Amount: ${x.amount}<br>
+ Transfer ID: ${safe(x.transfer)}<br>
+ Status: <b>${safe(x.status)}</b>
+ </div>`).join("")||"<small>No requests yet.</small>";
+
+ if(user===ADMIN){
+  requestsDiv.innerHTML=data.map(x=>`
+  <div class="item">
+  <b>${safe(x.id)}</b><br>
+  User: ${safe(x.user)}<br>
+  Currency: ${safe(x.currency)}<br>
+  Method: ${safe(x.method)}<br>
+  Amount: ${x.amount}<br>
+  Transfer ID: ${safe(x.transfer)}<br>
+  Status: ${safe(x.status)}
+  <button onclick="setStatus('${x.id}','Approved')">Approve</button>
+  <button class="reject" onclick="setStatus('${x.id}','Rejected')">Reject</button>
+  </div>`).join("")||"<small>No requests yet.</small>";
+ }
+}
+const requestsDiv=document.getElementById("requests");
+function setStatus(id,status){
+ let data=requests();
+ let item=data.find(x=>x.id===id);
+ if(item){item.status=status;saveRequests(data);render();}
+}
+let saved=localStorage.getItem("demoCurrentUser");
+if(saved){
+ user=saved;
+ showDashboard();
+}
 </script>
 </body>
 </html>
