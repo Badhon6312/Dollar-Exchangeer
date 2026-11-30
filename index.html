@@ -3,55 +3,64 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dollar Exchanger</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#eef2f7;color:#172033}
-header{background:#102b50;color:white;padding:18px;text-align:center}
-main{max-width:850px;margin:20px auto;padding:15px}
-.card{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 14px #0001}
-h2{margin-top:0;color:#173b68}
-input,select,button{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccd5e0;border-radius:8px;font-size:15px}
-button{background:#1769d2;color:white;border:0;font-weight:bold;cursor:pointer}
+body{margin:0;background:#f1f5f9;color:#172033;font-family:Arial,sans-serif}
+header{background:#102b50;color:white;text-align:center;padding:22px 12px}
+header h1{margin:0 0 7px}
+main{max-width:900px;margin:22px auto;padding:12px}
+.card{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 4px 15px #0000000d}
+h2{color:#173b68;margin-top:0}
+label{display:block;font-weight:bold;margin-top:10px}
+input,select{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+button{width:100%;padding:13px;border:0;border-radius:8px;background:#1769d2;color:white;font-weight:bold;font-size:15px;cursor:pointer;margin:5px 0}
 button.secondary{background:#52657c}
-button.danger{background:#c0392b}
-.hidden{display:BM All Dollar Exchanger}
-.small{font-size:13px;color:#68778b}
-.item{border:1px solid #dce3eb;padding:14px;border-radius:9px;margin:12px 0;overflow-wrap:anywhere}
+button.reject{background:#c0392b}
+.hidden{display:none}
+.notice{background:#fff4d6;color:#745400;padding:13px;border-radius:9px;margin-bottom:16px;font-size:13px;line-height:1.5}
+.item{border:1px solid #dce3eb;border-radius:10px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.small{font-size:12px;color:#68778b}
 .status{font-weight:bold}
-.demo{background:#fff4d6;padding:12px;border-radius:8px;font-size:13px;color:#755500}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
 <h1>Dollar Exchanger</h1>
-<p>Educational Website</p>
+<p>Simple Exchange Website Demo</p>
 </header>
 
 <main>
+<div class="notice">
+<strong>DEMO WEBSITE ONLY</strong><br>
+This is an educational demo. It does not process real payments, exchange money, or verify transfers. Do not enter real account or wallet details.
+</div>
 
-<div class="demo">
-<strong>DEMO ONLY:</strong> This website process real payments or exchange money. All accounts and requests are fictional.
-</div>section id="auth">
+<section id="auth">
 <div class="card">
 <h2>Login</h2>
-<input id="loginUser" placeholder="Username">
-<input id="loginPass" type="password" placeholder="Password">
+<label>Username</label>
+<input id="loginUser" placeholder="Enter username">
+<label>Password</label>
+<input id="loginPass" type="password" placeholder="Enter password">
 <button onclick="login()">Login</button>
 </div>
 
 <div class="card">
 <h2>Create Account</h2>
+<label>Username</label>
 <input id="regUser" placeholder="Choose username">
+<label>Password</label>
 <input id="regPass" type="password" placeholder="Choose password">
 <button onclick="register()">Register</button>
-<p class="small">account information stays in this browser only.</p>
 </div>
 </section>
 
-<section id="dashboard" class="hidden">
+<section id="userPanel" class="hidden">
 <div class="card">
 <h2>User Dashboard</h2>
 <p>Welcome, <strong id="welcome"></strong></p>
@@ -59,7 +68,7 @@ button.danger{background:#c0392b}
 </div>
 
 <div class="card">
-<h2>New Demo Request</h2>
+<h2>Create Demo Exchange Request</h2>
 
 <label>From Method</label>
 <select id="from">
@@ -80,23 +89,23 @@ button.danger{background:#c0392b}
 </select>
 
 <label>Amount</label>
-<input id="amount" type="number" min="0.50" step="any" placeholder="Enter amount">
+<input id="amount" type="number" min="0.01" step="any" placeholder="Enter demo amount">
 
 <label>Received Account Number / Wallet Address</label>
-<input id="receiver" placeholder="Enter fictional details">
+<input id="receiver" placeholder="Enter fictional demo details">
 
 <label>Demo Transfer ID</label>
-<input id="transfer" placeholder="Enter demo transfer ID">
+<input id="transfer" placeholder="Enter fictional demo transfer ID">
 
-<button onclick="submitRequest()">Submit Request</button>
+<button onclick="submitRequest()">Submit Demo Request</button>
 </div>
 
 <div class="card">
 <h2>Demo Account Details</h2>
-<div class="item"><strong>Binance USDT (BEP20)</strong><br>0x09891ea266504689bb7a04d6949198c6926265c7</div>
-<div class="item"><strong>Binance TRX (TRC20)</strong><br>TSicMiGLzfRbuA6XYCZ5wBXgW27cHnP8KS</div>
-<div class="item"><strong>bKash</strong><br>01768163587</div>
-<div class="item"><strong>Nagad</strong><br>01749021359</div>
+<div class="item"><strong>Binance USDT (BEP20)</strong><br>DEMO-USDT-BEP20-ADDRESS</div>
+<div class="item"><strong>Binance TRX (TRC20)</strong><br>DEMO-TRX-TRC20-ADDRESS</div>
+<div class="item"><strong>bKash</strong><br>01XXXXXXXXX</div>
+<div class="item"><strong>Nagad</strong><br>01XXXXXXXXX</div>
 </div>
 
 <div class="card">
@@ -112,173 +121,204 @@ button.danger{background:#c0392b}
 <button class="secondary" onclick="logout()">Logout</button>
 </div>
 <div class="card">
-<h2>All Demo Requests</h2>
+<h2>All User Demo Requests</h2>
 <div id="allRequests"></div>
 </div>
 </section>
-
 </main>
 
 <script>
-const ADMIN = "BM Badhon";
-const ADMIN_PASS = "Badhon63587@@";
+"use strict";
 
-function getAccounts(){
- return JSON.parse(localStorage.getItem("Accounts") || "[]");
+const ADMIN="admin";
+const ADMIN_PASS="demo123";
+
+function read(key){
+ try{return JSON.parse(localStorage.getItem(key)||"[]")}
+ catch(e){return []}
 }
-function saveAccounts(data){
- localStorage.setItem("Accounts",JSON.stringify(data));
+function write(key,value){
+ localStorage.setItem(key,JSON.stringify(value));
 }
-function getRequests(){
- return JSON.parse(localStorage.getItem("Requests") || "[]");
-}
-function saveRequests(data){
- localStorage.setItem("Requests",JSON.stringify(data));
-}
-function safe(value){
+function esc(value){
  return String(value).replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
+function accounts(){return read("dx_accounts")}
+function requests(){return read("dx_requests")}
 
 function register(){
- const u=document.getElementById("regUser").value.trim();
- const p=document.getElementById("regPass").value;
- if(!u || !p){alert("Enter username and password");return;}
- if(u.toLowerCase()===ADMIN){alert("This username is reserved");return;}
- const accounts=getAccounts();
- if(accounts.some(a=>a.username.toLowerCase()===u.toLowerCase())){
-  alert("Username already exists");return;
+ const username=document.getElementById("regUser").value.trim();
+ const password=document.getElementById("regPass").value;
+ if(username.length<3||password.length<4){
+  alert("Username must be at least 3 characters and password at least 4 characters.");
+  return;
  }
- accounts.push({username:u,password:p});
- saveAccounts(accounts);
+ if(username.toLowerCase()===ADMIN){
+  alert("This username is reserved.");
+  return;
+ }
+ const list=accounts();
+ if(list.some(x=>x.username.toLowerCase()===username.toLowerCase())){
+  alert("Username already exists.");
+  return;
+ }
+ list.push({username,password});
+ write("dx_accounts",list);
  alert("Demo account created. Please login.");
  document.getElementById("regUser").value="";
  document.getElementById("regPass").value="";
 }
 
 function login(){
- const u=document.getElementById("loginUser").value.trim();
- const p=document.getElementById("loginPass").value;
- if(u.toLowerCase()===ADMIN && p===ADMIN_PASS){
-  localStorage.setItem("CurrentUser",ADMIN);
-  showDashboard();
+ const username=document.getElementById("loginUser").value.trim();
+ const password=document.getElementById("loginPass").value;
+
+ if(username.toLowerCase()===ADMIN && password===ADMIN_PASS){
+  localStorage.setItem("dx_current",ADMIN);
+  showPanel();
   return;
  }
- const account=getAccounts().find(a=>a.username.toLowerCase()===u.toLowerCase() && a.password===p);
- if(!account){alert("Incorrect username or password");return;}
- localStorage.setItem("CurrentUser",account.username);
- showDashboard();
+ const found=accounts().find(x=>
+  x.username.toLowerCase()===username.toLowerCase() &&
+  x.password===password
+ );
+ if(!found){
+  alert("Incorrect username or password.");
+  return;
+ }
+ localStorage.setItem("dx_current",found.username);
+ showPanel();
 }
 
-function showDashboard(){
- const user=localStorage.getItem("CurrentUser");
- if(!user)return;
+function showPanel(){
+ const current=localStorage.getItem("dx_current");
+ if(!current)return;
+
  document.getElementById("auth").classList.add("hidden");
- if(user===ADMIN){
+
+ if(current===ADMIN){
+  document.getElementById("userPanel").classList.add("hidden");
   document.getElementById("adminPanel").classList.remove("hidden");
-  document.getElementById("dashboard").classList.add("hidden");
   renderAdmin();
  }else{
-  document.getElementById("dashboard").classList.remove("hidden");
   document.getElementById("adminPanel").classList.add("hidden");
-  document.getElementById("welcome").textContent=user;
+  document.getElementById("userPanel").classList.remove("hidden");
+  document.getElementById("welcome").textContent=current;
   renderHistory();
  }
 }
 
 function logout(){
- localStorage.removeItem("CurrentUser");
+ localStorage.removeItem("dx_current");
  location.reload();
 }
 
 function submitRequest(){
- const user=localStorage.getItem("CurrentUser");
+ const current=localStorage.getItem("dx_current");
+ if(!current||current===ADMIN)return;
+
  const from=document.getElementById("from").value;
  const to=document.getElementById("to").value;
  const amount=document.getElementById("amount").value;
  const receiver=document.getElementById("receiver").value.trim();
  const transfer=document.getElementById("transfer").value.trim();
 
- if(!from || !to || !amount || !receiver || !transfer){
-  alert("Please complete all fields");return;
+ if(!from||!to||!amount||!receiver||!transfer){
+  alert("Please complete every field.");
+  return;
  }
  if(from===to){
-  alert("From and Received Method cannot be the same");return;
+  alert("From Method and Received Method must be different.");
+  return;
  }
- if(Number(amount)<=0 || !Number.isFinite(Number(amount))){
-  alert("Enter a valid demo amount");return;
+ if(!Number.isFinite(Number(amount))||Number(amount)<=0){
+  alert("Enter a valid demo amount.");
+  return;
  }
 
- const requests=getRequests();
- requests.unshift({
+ const list=requests();
+ list.unshift({
   id:Date.now(),
-  username:user,
-  from:from,
-  to:to,
-  amount:amount,
-  receiver:receiver,
-  transfer:transfer,
+  username:current,
+  from,
+  to,
+  amount,
+  receiver,
+  transfer,
   status:"Pending",
   date:new Date().toLocaleString()
  });
- saveRequests(requests);
+ write("dx_requests",list);
 
- alert("Request submitted!");
  ["from","to","amount","receiver","transfer"].forEach(id=>{
   document.getElementById(id).value="";
  });
+ alert("Demo request submitted successfully.");
  renderHistory();
 }
 
 function renderHistory(){
- const user=localStorage.getItem("CurrentUser");
- const list=getRequests().filter(r=>r.username===user);
+ const current=localStorage.getItem("dx_current");
+ const list=requests().filter(x=>x.username===current);
  const box=document.getElementById("myHistory");
- if(!list.length){box.innerHTML="<p>requests yet.</p>";return;}
+
+ if(!list.length){
+  box.innerHTML="<p>No demo requests yet.</p>";
+  return;
+ }
+
  box.innerHTML=list.map(r=>`
  <div class="item">
- <strong>Request #${safe(r.id)}</strong>
- <p>From: ${safe(r.from)}</p>
- <p>Received Method: ${safe(r.to)}</p>
- <p>Amount: ${safe(r.amount)}</p>
- <p>Received Account: ${safe(r.receiver)}</p>
- <p>Transfer ID: ${safe(r.transfer)}</p>
- <p>Status: <span class="status">${safe(r.status)}</span></p>
- <p class="small">${safe(r.date)}</p>
- </div>`).join("");
+ <strong>Request #${esc(r.id)}</strong>
+ <p>From: ${esc(r.from)}</p>
+ <p>Received Method: ${esc(r.to)}</p>
+ <p>Amount: ${esc(r.amount)}</p>
+ <p>Received Account: ${esc(r.receiver)}</p>
+ <p>Demo Transfer ID: ${esc(r.transfer)}</p>
+ <p>Status: <span class="status">${esc(r.status)}</span></p>
+ <p class="small">${esc(r.date)}</p>
+ </div>
+ `).join("");
 }
 
 function renderAdmin(){
- const list=getRequests();
+ const list=requests();
  const box=document.getElementById("allRequests");
- if(!list.length){box.innerHTML="<p>No requests found.</p>";return;}
+
+ if(!list.length){
+  box.innerHTML="<p>No demo requests found.</p>";
+  return;
+ }
+
  box.innerHTML=list.map(r=>`
  <div class="item">
- <strong>Request #${safe(r.id)}</strong>
- <p>User: ${safe(r.username)}</p>
- <p>From: ${safe(r.from)}</p>
- <p>Received Method: ${safe(r.to)}</p>
- <p>Amount: ${safe(r.amount)}</p>
- <p>Received Account: ${safe(r.receiver)}</p>
- <p>Transfer ID: ${safe(r.transfer)}</p>
- <p>Status: <span class="status">${safe(r.status)}</span></p>
- <p class="small">${safe(r.date)}</p>
- <button onclick="changeStatus(${Number(r.id)},'Approved')">Approve</button>
- <button class="danger" onclick="changeStatus(${Number(r.id)},'Rejected')">Reject</button>
- </div>`).join("");
+ <strong>Request #${esc(r.id)}</strong>
+ <p>User: ${esc(r.username)}</p>
+ <p>From: ${esc(r.from)}</p>
+ <p>Received Method: ${esc(r.to)}</p>
+ <p>Amount: ${esc(r.amount)}</p>
+ <p>Received Account: ${esc(r.receiver)}</p>
+ <p>Demo Transfer ID: ${esc(r.transfer)}</p>
+ <p>Status: <span class="status">${esc(r.status)}</span></p>
+ <p class="small">${esc(r.date)}</p>
+ <button onclick="changeStatus(${Number(r.id)},'Approved')">Approve Demo</button>
+ <button class="reject" onclick="changeStatus(${Number(r.id)},'Rejected')">Reject Demo</button>
+ </div>
+ `).join("");
 }
 
 function changeStatus(id,status){
- const requests=getRequests();
- const request=requests.find(r=>r.id===id);
- if(!request)return;
- request.status=status;
- saveRequests(requests);
+ const list=requests();
+ const item=list.find(r=>r.id===id);
+ if(!item)return;
+ item.status=status;
+ write("dx_requests",list);
  renderAdmin();
 }
 
-if(localStorage.getItem("CurrentUser"))showDashboard();
+if(localStorage.getItem("dx_current"))showPanel();
 </script>
 </body>
 </html>
