@@ -1,345 +1,181 @@
 
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dollar Exchanger</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dollar Exchanger - Demo</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172033}
-header{background:#142d4e;color:white;text-align:center;padding:22px}
-main{max-width:750px;margin:22px auto;padding:12px}
-.card{background:white;padding:20px;border-radius:14px;margin-bottom:16px;box-shadow:0 3px 14px #0001}
-h2{color:#17365d;margin-top:0}
-input,select,button{width:100%;padding:13px;margin:7px 0;border:1px solid #ccd5df;border-radius:8px;font-size:15px}
-button{background:#1765c1;color:white;border:0;font-weight:bold;cursor:pointer}
-.secondary{background:#475569}
-.danger{background:#c0392b}
+body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
+header{background:#111c30;padding:18px;text-align:center;font-size:23px;font-weight:bold;color:#55e6b0}
+.container{max-width:650px;margin:20px auto;padding:15px}
+.card{background:#17243a;padding:20px;border-radius:14px;margin-bottom:16px}
+h2{color:#55e6b0;margin-top:0}
+input,select{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #34445e;border-radius:8px;background:#0d182b;color:white}
+button{padding:13px;border:0;border-radius:8px;background:#16a879;color:white;font-weight:bold;width:100%;cursor:pointer;margin:5px 0}
+button.secondary{background:#334762}
+button.reject{background:#b84242}
 .hidden{display:none}
-.small{font-size:12px;color:#64748b}
-.exchange{background:#f1f5f9;padding:14px;border-radius:10px;margin:12px 0}
-.request{border:1px solid #dce3ec;border-radius:10px;padding:13px;margin:12px 0;overflow-wrap:anywhere}
-.request img{width:100%;max-width:260px;display:block;border-radius:8px;margin:10px 0}
-.status{font-weight:bold;color:#1765c1}
+small{color:#aab9ca}
+.item{background:#0e1a2d;padding:13px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}
+.row{display:flex;gap:8px}
+.row button{flex:1}
 </style>
 </head>
 <body>
+<header>Dollar Exchanger</header>
+<div class="container">
 
-<header>
-<h1>Dollar Exchanger</h1>
-<p>Simple Exchange Demo Platform</p>
-</header>
-
-<main>
-
-<section class="card" id="authSection">
-<h2>Login / Register</h2>
-<input id="email" type="email" placeholder="Email address">
-<input id="password" type="password" placeholder="Password">
-<button id="registerBtn">Create Account</button>
-<button id="loginBtn">Login</button>
-<p id="authMsg"></p>
-</section>
-
-<section class="card hidden" id="userSection">
-<h2>User Dashboard</h2>
-<p id="welcome"></p>
-<button class="secondary" id="logoutUser">Logout</button>
-
-<h2>Exchange Request</h2>
-<p class="small">এটি শুধুমাত্র Demo। বাস্তব অর্থ বা ক্রিপ্টো লেনদেন হয় না।</p>
-
-<div class="exchange">
-<label><b>FROM — Send Method</b></label>
-<select id="fromCurrency">
-<option value="Binance USDT">Binance USDT</option>
-<option value="USD">USD</option>
-<option value="RUB">Russian Ruble (RUB)</option>
-</select>
-
-<label><b>TO — Receive Method</b></label>
-<select id="toCurrency">
-<option value="bKash">bKash</option>
-<option value="Nagad">Nagad</option>
-<option value="Rocket">Rocket</option>
-<option value="Bank Transfer">Bank Transfer</option>
-</select>
-
-<label><b>Amount</b></label>
-<input id="amount" type="number" min="0.01" step="any" placeholder="Enter demo amount">
-
-<p id="summary" class="small">Exchange selection summary</p>
+<div class="card" id="auth">
+<h2>Welcome</h2>
+<p>Demo Account Login</p>
+<input id="username" placeholder="Enter username">
+<input id="password" type="password" placeholder="Enter password">
+<button onclick="login()">Login / Register Demo</button>
+<small>This demo stores information only in this browser.</small>
 </div>
 
-<label><b>Demo Image</b></label>
-<input id="proofFile" type="file" accept="image/*">
-<img id="preview" class="hidden" style="max-width:250px;width:100%;border-radius:8px">
+<div id="app" class="hidden">
+<div class="card">
+<h2>User Dashboard</h2>
+<p>Welcome, <b id="welcome"></b></p>
+<button class="secondary" onclick="logout()">Logout</button>
+</div>
 
-<button id="submitRequest">Submit Demo Request</button>
-<p id="requestMsg"></p>
+<div class="card">
+<h2>New Exchange Request</h2>
+<label>From Currency</label>
+<select id="from">
+<option>Binance USDT</option>
+<option>USD</option>
+<option>Russian Ruble (RUB)</option>
+</select>
 
-<h2>My Requests</h2>
-<div id="myRequests"></div>
-</section>
+<label>Receive Method</label>
+<select id="method">
+<option>bKash (Demo)</option>
+<option>Nagad (Demo)</option>
+<option>Rocket (Demo)</option>
+<option>Bank Transfer (Demo)</option>
+</select>
 
-<section class="card hidden" id="adminSection">
+<label>Amount</label>
+<input id="amount" type="number" min="1" placeholder="Enter demo amount">
+
+<label>Demo Transfer ID</label>
+<input id="transfer" placeholder="Enter sample/demo transfer ID">
+
+<button onclick="submitRequest()">Submit Demo Request</button>
+<small>Use sample IDs only. Do not enter real payment or banking information.</small>
+</div>
+
+<div class="card">
+<h2>My Request History</h2>
+<div id="history"></div>
+</div>
+
+<div class="card hidden" id="admin">
 <h2>Admin Dashboard</h2>
-<button class="secondary" id="logoutAdmin">Logout</button>
 <div id="allRequests"></div>
-</section>
+</div>
+</div>
+</div>
 
-</main>
+<script>
+const ADMIN_NAME = "admin";
+let currentUser = "";
 
-<script type="module">
-import {initializeApp} from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
- getAuth, createUserWithEmailAndPassword,
- signInWithEmailAndPassword, onAuthStateChanged, signOut
-} from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
- getFirestore, collection, addDoc, query, where,
- getDocs, doc, updateDoc, serverTimestamp
-} from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
- apiKey: "AIzaSyAaKj83uC6-jlvN16szwFvusvOqY-XdrE",
- authDomain: "dollar-exchanger-55c2d.firebaseapp.com",
- projectId: "dollar-exchanger-55c2d",
- storageBucket: "dollar-exchanger-55c2d.firebasestorage.app",
- messagingSenderId: "702666886954",
- appId: "1:702666886954:web:e3cc32cb660c0ed98c9853",
- measurementId: "G-7ZC934L5JF"
-};
-
-const ADMIN_UID = "mYwFKOsaDmVtKsQFVJUcJkSeuYy2";
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const $ = id => document.getElementById(id);
-let currentImage = "";
-
-function safe(value){
- const span = document.createElement("span");
- span.textContent = String(value ?? "");
- return span.innerHTML;
+function getData(){
+ return JSON.parse(localStorage.getItem("demoRequests") || "[]");
 }
-
-function updateSummary(){
- $("summary").textContent =
-  "From: " + $("fromCurrency").value +
-  " → To: " + $("toCurrency").value +
-  " | Amount: " + ($("amount").value || "Not entered");
+function saveData(data){
+ localStorage.setItem("demoRequests",JSON.stringify(data));
 }
-
-$("fromCurrency").addEventListener("change",updateSummary);
-$("toCurrency").addEventListener("change",updateSummary);
-$("amount").addEventListener("input",updateSummary);
-
-$("registerBtn").onclick = async () => {
- try{
-  await createUserWithEmailAndPassword(
-   auth,$("email").value.trim(),$("password").value
-  );
-  $("authMsg").textContent = "Account created successfully!";
- }catch(e){
-  $("authMsg").textContent = e.message;
+function login(){
+ const u=document.getElementById("username").value.trim();
+ const p=document.getElementById("password").value;
+ if(!u || !p){alert("Enter username and password");return}
+ currentUser=u;
+ localStorage.setItem("demoUser",u);
+ showApp();
+}
+function showApp(){
+ document.getElementById("auth").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ document.getElementById("welcome").textContent=currentUser;
+ document.getElementById("admin").classList.toggle("hidden",currentUser!==ADMIN_NAME);
+ render();
+}
+function logout(){
+ currentUser="";
+ localStorage.removeItem("demoUser");
+ document.getElementById("app").classList.add("hidden");
+ document.getElementById("auth").classList.remove("hidden");
+}
+function submitRequest(){
+ const amount=Number(document.getElementById("amount").value);
+ const transfer=document.getElementById("transfer").value.trim();
+ if(!amount || amount<=0 || !transfer){
+  alert("Enter amount and demo transfer ID");return;
  }
-};
-
-$("loginBtn").onclick = async () => {
- try{
-  await signInWithEmailAndPassword(
-   auth,$("email").value.trim(),$("password").value
-  );
-  $("authMsg").textContent = "Login successful!";
- }catch(e){
-  $("authMsg").textContent = e.message;
- }
-};
-
-$("logoutUser").onclick = () => signOut(auth);
-$("logoutAdmin").onclick = () => signOut(auth);
-
-$("proofFile").addEventListener("change",async ()=>{
- const file = $("proofFile").files[0];
- if(!file)return;
-
- if(!file.type.startsWith("image/")){
-  alert("Please select an image.");
-  $("proofFile").value="";
-  return;
- }
-
- try{
-  const bitmap = await createImageBitmap(file);
-  const canvas = document.createElement("canvas");
-  const scale = Math.min(1,700/Math.max(bitmap.width,bitmap.height));
-  canvas.width = Math.round(bitmap.width*scale);
-  canvas.height = Math.round(bitmap.height*scale);
-
-  canvas.getContext("2d").drawImage(
-   bitmap,0,0,canvas.width,canvas.height
-  );
-
-  currentImage = canvas.toDataURL("image/jpeg",0.5);
-
-  if(currentImage.length > 450000){
-   currentImage="";
-   alert("ছবিটি আরও ছোট করে নির্বাচন করো।");
-   return;
-  }
-
-  $("preview").src=currentImage;
-  $("preview").classList.remove("hidden");
- }catch(e){
-  currentImage="";
-  alert("ছবিটি লোড করা যায়নি।");
- }
-});
-
-$("submitRequest").onclick = async ()=>{
- const user = auth.currentUser;
- if(!user)return alert("আগে Login করো।");
-
- const amount = Number($("amount").value);
- if(!amount || amount<=0)return alert("সঠিক Amount দাও।");
- if(!currentImage)return alert("একটি Demo ছবি নির্বাচন করো।");
-
- try{
-  await addDoc(collection(db,"exchangeRequests"),{
-   userId:user.uid,
-   email:user.email,
-   fromCurrency:$("fromCurrency").value,
-   toCurrency:$("toCurrency").value,
-   amount:amount,
-   proofImage:currentImage,
-   status:"Pending",
-   createdAt:serverTimestamp()
-  });
-
-  $("requestMsg").textContent="Demo Request submitted!";
-  $("amount").value="";
-  $("proofFile").value="";
-  $("preview").src="";
-  $("preview").classList.add("hidden");
-  currentImage="";
-  updateSummary();
-  await loadMyRequests();
- }catch(e){
-  $("requestMsg").textContent="Error: "+e.message;
- }
-};
-
-async function loadMyRequests(){
- const user=auth.currentUser;
- if(!user)return;
-
- const q=query(
-  collection(db,"exchangeRequests"),
-  where("userId","==",user.uid)
- );
-
- const snap=await getDocs(q);
- $("myRequests").innerHTML="";
-
- snap.forEach(item=>{
-  const d=item.data();
-  const div=document.createElement("div");
-  div.className="request";
-  div.innerHTML=`
-   <b>From:</b> ${safe(d.fromCurrency || "Old Request")}<br>
-   <b>To:</b> ${safe(d.toCurrency || "Old Request")}<br>
-   <b>Amount:</b> ${safe(d.amount)}<br>
-   <b>Status:</b> <span class="status">${safe(d.status)}</span>
-  `;
-
-  if(typeof d.proofImage==="string" &&
-     d.proofImage.startsWith("data:image/")){
-   const img=document.createElement("img");
-   img.src=d.proofImage;
-   img.alt="Demo image";
-   div.appendChild(img);
-  }
-  $("myRequests").appendChild(div);
+ const data=getData();
+ data.unshift({
+  id:"DEMO-"+Date.now(),
+  user:currentUser,
+  from:document.getElementById("from").value,
+  method:document.getElementById("method").value,
+  amount:amount,
+  transfer:transfer,
+  status:"Pending"
  });
+ saveData(data);
+ document.getElementById("amount").value="";
+ document.getElementById("transfer").value="";
+ alert("Demo request submitted!");
+ render();
 }
+function render(){
+ const data=getData();
+ document.getElementById("history").innerHTML=
+ data.filter(x=>x.user===currentUser).map(x=>`
+ <div class="item">
+ <b>${esc(x.id)}</b><br>
+ From: ${esc(x.from)}<br>
+ Method: ${esc(x.method)}<br>
+ Amount: ${x.amount}<br>
+ Demo Transfer ID: ${esc(x.transfer)}<br>
+ Status: <b>${esc(x.status)}</b>
+ </div>`).join("") || "<small>No demo requests yet.</small>";
 
-async function loadAdminRequests(){
- const snap=await getDocs(collection(db,"exchangeRequests"));
- $("allRequests").innerHTML="";
-
- snap.forEach(item=>{
-  const d=item.data();
-  const div=document.createElement("div");
-  div.className="request";
-
-  const info=document.createElement("div");
-  info.innerHTML=`
-   <b>Email:</b> ${safe(d.email)}<br>
-   <b>From:</b> ${safe(d.fromCurrency || "Old Request")}<br>
-   <b>To:</b> ${safe(d.toCurrency || "Old Request")}<br>
-   <b>Amount:</b> ${safe(d.amount)}<br>
-   <b>Status:</b> ${safe(d.status)}
-  `;
-  div.appendChild(info);
-
-  if(typeof d.proofImage==="string" &&
-     d.proofImage.startsWith("data:image/")){
-   const img=document.createElement("img");
-   img.src=d.proofImage;
-   img.alt="Demo image";
-   div.appendChild(img);
-  }
-
-  const approve=document.createElement("button");
-  approve.textContent="Approve Demo";
-  approve.onclick=()=>changeStatus(item.id,"Approved");
-
-  const reject=document.createElement("button");
-  reject.textContent="Reject Demo";
-  reject.className="danger";
-  reject.onclick=()=>changeStatus(item.id,"Rejected");
-
-  div.append(approve,reject);
-  $("allRequests").appendChild(div);
- });
-}
-
-async function changeStatus(id,status){
- try{
-  await updateDoc(doc(db,"exchangeRequests",id),{status});
-  await loadAdminRequests();
- }catch(e){
-  alert("Update failed: "+e.message);
+ if(currentUser===ADMIN_NAME){
+  document.getElementById("allRequests").innerHTML=
+  data.map(x=>`
+  <div class="item">
+  <b>${esc(x.id)}</b><br>
+  User: ${esc(x.user)}<br>
+  Amount: ${x.amount}<br>
+  Method: ${esc(x.method)}<br>
+  Demo Transfer ID: ${esc(x.transfer)}<br>
+  Status: ${esc(x.status)}
+  <div class="row">
+  <button onclick="changeStatus('${x.id}','Approved')">Approve</button>
+  <button class="reject" onclick="changeStatus('${x.id}','Rejected')">Reject</button>
+  </div></div>`).join("") || "<small>No requests.</small>";
  }
 }
-
-onAuthStateChanged(auth,async user=>{
- $("authSection").classList.toggle("hidden",!!user);
- $("userSection").classList.add("hidden");
- $("adminSection").classList.add("hidden");
-
- if(!user)return;
-
- if(user.uid===ADMIN_UID){
-  $("adminSection").classList.remove("hidden");
-  try{await loadAdminRequests();}
-  catch(e){$("allRequests").textContent=e.message;}
- }else{
-  $("userSection").classList.remove("hidden");
-  $("welcome").textContent="Logged in: "+user.email;
-  try{await loadMyRequests();}
-  catch(e){$("myRequests").textContent=e.message;}
- }
-});
+function changeStatus(id,status){
+ const data=getData();
+ const item=data.find(x=>x.id===id);
+ if(item){item.status=status;saveData(data);render();}
+}
+function esc(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+const saved=localStorage.getItem("demoUser");
+if(saved){currentUser=saved;showApp();}
 </script>
 </body>
 </html>
