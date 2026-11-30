@@ -1,376 +1,53 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dollar Exchanger</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#071426;color:#edf4ff;font-family:Arial,sans-serif}
-header{background:#0d203a;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #203957}
-.logo{font-size:22px;font-weight:bold;color:#55c5ff}
-main{max-width:950px;margin:30px auto;padding:15px}
-.card{background:#10243e;border:1px solid #23415f;border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 8px 25px #0003}
-h2{margin-top:0;color:#65caff}
-p{color:#b9c9dc;line-height:1.5}
-input,select,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #34516f;border-radius:9px;background:#091a30;color:white;font-size:15px}
-button{background:#168de0;color:white;border:0;padding:13px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
-button:hover{background:#0874bd}
-button.secondary{background:#344c68}
-button.danger{background:#a33b4b}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.hidden{display:none!important}
-.small{font-size:13px;color:#9eb2c9}
-.result{background:#091a30;padding:16px;border-radius:10px;margin:12px 0;color:#65caff}
-.item{background:#091a30;border:1px solid #29435e;padding:14px;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
-.status{color:#71e0a0;font-weight:bold}
-footer{text-align:center;color:#829ab4;padding:25px}
-@media(max-width:600px){.row{grid-template-columns:1fr}header{padding:15px}.card{padding:17px}}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="logo">💱 Dollar Exchanger</div>
-  <button id="logoutBtn" class="secondary hidden" onclick="logout()">Logout</button>
-</header>
-
-<main>
-  <section id="authSection">
-    <div class="card">
-      <h2>Welcome</h2>
-      <p>Create an account or login to use the Demo Exchange website.</p>
-      <div class="row">
-        <button onclick="showAuth('register')">Create Account</button>
-        <button class="secondary" onclick="showAuth('login')">Login</button>
-      </div>
-    </div>
-
-    <div class="card" id="registerBox">
-      <h2>Create Account</h2>
-      <label>Username</label>
-      <input id="regName" placeholder="Enter username">
-      <label>Email Address</label>
-      <input id="regEmail" type="email" placeholder="Enter email">
-      <label>Password</label>
-      <input id="regPassword" type="password" placeholder="Create password">
-      <button onclick="register()">Register Now</button>
-    </div>
-
-    <div class="card hidden" id="loginBox">
-      <h2>Login</h2>
-      <label>Email Address</label>
-      <input id="loginEmail" type="email" placeholder="Enter email">
-      <label>Password</label>
-      <input id="loginPassword" type="password" placeholder="Enter password">
-      <button onclick="login()">Login Now</button>
-      <button class="secondary" onclick="resetPassword()">Forgot Password?</button>
-    </div>
-  </section>
-
-  <section id="dashboard" class="hidden">
-    <div class="card">
-      <h2>👋 My Dashboard</h2>
-      <p>Welcome, <strong id="userName">User</strong>!</p>
-      <p class="small">This is a demonstration website. No real exchange or payment is available.</p>
-    </div>
-
-    <div class="card">
-      <h2>💱 Demo Exchange</h2>
-      <p>Select a From and To option to see a sample conversion preview.</p>
-
-      <div class="row">
-        <div>
-          <label>From</label>
-          <select id="fromCurrency" onchange="calculate()">
-            <option value="USD">USD - Demo Dollar</option>
-            <option value="USDT">USDT - BEP20 (Demo)</option>
-            <option value="TRX">TRX - TRC20 (Demo)</option>
-            <option value="BDT">BDT - Demo Taka</option>
-          </select>
-        </div>
-        <div>
-          <label>To</label>
-          <select id="toCurrency" onchange="calculate()">
-            <option value="BDT">BDT - Demo Taka</option>
-            <option value="USD">USD - Demo Dollar</option>
-            <option value="USDT">USDT - BEP20 (Demo)</option>
-            <option value="TRX">TRX - TRC20 (Demo)</option>
-            <option value="BKASH">bKash (Demo)</option>
-            <option value="NAGAD">Nagad (Demo)</option>
-          </select>
-        </div>
-      </div>
-
-      <label>Amount</label>
-      <input id="amount" type="number" min="0.01" step="any" placeholder="Enter demo amount" oninput="calculate()">
-
-      <div class="result">
-        <div class="small">Sample conversion preview only</div>
-        <h2 id="preview">0.00</h2>
-        <div class="small" id="rateText">No real exchange rate</div>
-      </div>
-
-      <label>Demo receiving method</label>
-      <select id="method">
-        <option value="bKash">bKash (Demo)</option>
-        <option value="Nagad">Nagad (Demo)</option>
-        <option value="USDT BEP20">USDT BEP20 (Demo)</option>
-        <option value="TRX TRC20">TRX TRC20 (Demo)</option>
-        <option value="Other">Other Demo Method</option>
-      </select>
-
-      <label>Additional details (optional)</label>
-      <textarea id="details" rows="3" placeholder="Write a note about your demo request"></textarea>
-
-      <button onclick="submitRequest()">Submit Demo Request</button>
-      <p class="small">Do not enter real account numbers, wallet addresses, passwords or transaction IDs.</p>
-    </div>
-
-    <div class="card">
-      <h2>📋 My Request History</h2>
-      <button class="secondary" onclick="loadHistory()">Refresh History</button>
-      <div id="history"><p>No requests loaded yet.</p></div>
-    </div>
-  </section>
-</main>
-
-<footer>Dollar Exchanger © 2026 | Educational Demo Website</footer>
-
-<script>
-const SUPABASE_URL = "https://yrvxqqscxksgdwrykjla.supabase.co";
-const SUPABASE_KEY = "sb_publishable_fDNgZG-xiRID9I1IWsi7rg_6raMeeE3";
-
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let currentUser = null;
-let currentUsername = "User";
-
-// These are fictional demo values, not real exchange rates.
-const demoRates = {
-  USD: 100,
-  USDT: 100,
-  TRX: 12,
-  BDT: 1,
-  BKASH: 1,
-  NAGAD: 1
-};
-
-function showAuth(type) {
-  document.getElementById("registerBox").classList.toggle("hidden", type !== "register");
-  document.getElementById("loginBox").classList.toggle("hidden", type !== "login");
+box.innerHTML=list.map(r=>
+ <div class="item">
+ <strong>Request #${esc(r.id)}</strong>
+ <p>From: ${esc(r.from)}</p>
+ <p>Received Method: ${esc(r.to)}</p>
+ <p>Amount: ${esc(r.amount)}</p>
+ <p>Received Account: ${esc(r.receiver)}</p>
+ <p>Demo Transfer ID: ${esc(r.transfer)}</p>
+ <p>Status: <span class="status">${esc(r.status)}</span></p>
+ <p class="small">${esc(r.date)}</p>
+ </div>
+ ).join("");
 }
 
-function message(text) {
-  alert(text);
+function renderAdmin(){
+ const list=requests();
+ const box=document.getElementById("allRequests");
+
+ if(!list.length){
+  box.innerHTML="<p>No demo requests found.</p>";
+  return;
+ }
+
+ box.innerHTML=list.map(r=>
+ <div class="item">
+ <strong>Request #${esc(r.id)}</strong>
+ <p>User: ${esc(r.username)}</p>
+ <p>From: ${esc(r.from)}</p>
+ <p>Received Method: ${esc(r.to)}</p>
+ <p>Amount: ${esc(r.amount)}</p>
+ <p>Received Account: ${esc(r.receiver)}</p>
+ <p>Demo Transfer ID: ${esc(r.transfer)}</p>
+ <p>Status: <span class="status">${esc(r.status)}</span></p>
+ <p class="small">${esc(r.date)}</p>
+ <button onclick="changeStatus(${Number(r.id)},'Approved')">Approve Demo</button>
+ <button class="reject" onclick="changeStatus(${Number(r.id)},'Rejected')">Reject Demo</button>
+ </div>
+ ).join("");
 }
 
-async function register() {
-  const username = document.getElementById("regName").value.trim();
-  const email = document.getElementById("regEmail").value.trim();
-  const password = document.getElementById("regPassword").value;
-
-  if (!username || !email || !password) {
-    return message("Please fill in all fields.");
-  }
-  if (password.length < 6) {
-    return message("Password must be at least 6 characters.");
-  }
-
-  const {data, error} = await db.auth.signUp({
-    email,
-    password,
-    options: {data: {username}}
-  });
-
-  if (error) return message(error.message);
-
-  if (data.user && data.session) {
-    await saveProfile(data.user, username);
-    await startDashboard(data.user);
-    message("Registration successful!");
-  } else {
-    message("Registration submitted. Please confirm your email, then login.");
-  }
+function changeStatus(id,status){
+ const list=requests();
+ const item=list.find(r=>r.id===id);
+ if(!item)return;
+ item.status=status;
+ write("dx_requests",list);
+ renderAdmin();
 }
 
-async function login() {
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-
-  const {data, error} = await db.auth.signInWithPassword({email, password});
-  if (error) return message(error.message);
-
-  await startDashboard(data.user);
-}
-
-async function saveProfile(user, username) {
-  const {error} = await db.from("profiles").upsert({
-    id: user.id,
-    username: username || user.user_metadata?.username || "User"
-  });
-  if (error) console.error("Profile save:", error.message);
-}
-
-async function startDashboard(user) {
-  currentUser = user;
-  const {data: profile} = await db.from("profiles")
-    .select("username")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  currentUsername = profile?.username || user.user_metadata?.username || "User";
-
-  if (!profile) await saveProfile(user, currentUsername);
-
-  document.getElementById("userName").textContent = currentUsername;
-  document.getElementById("authSection").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("hidden");
-  document.getElementById("logoutBtn").classList.remove("hidden");
-  calculate();
-  loadHistory();
-}
-
-async function logout() {
-  const {error} = await db.auth.signOut();
-  if (error) return message(error.message);
-
-  currentUser = null;
-  document.getElementById("dashboard").classList.add("hidden");
-  document.getElementById("authSection").classList.remove("hidden");
-  document.getElementById("logoutBtn").classList.add("hidden");
-  showAuth("login");
-}
-
-async function resetPassword() {
-  const email = document.getElementById("loginEmail").value.trim();
-  if (!email) return message("Enter your email address first.");
-
-  const {error} = await db.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin + window.location.pathname
-  });
-  if (error) return message(error.message);
-
-  message("If the email is registered, a password reset link will be sent.");
-}
-
-function calculate() {
-  const from = document.getElementById("fromCurrency").value;
-  const to = document.getElementById("toCurrency").value;
-  const amount = Number(document.getElementById("amount").value) || 0;
-
-  const converted = amount * demoRates[from] / demoRates[to];
-
-  document.getElementById("preview").textContent =
-    converted.toLocaleString("en-US", {maximumFractionDigits: 4}) + " " + to;
-
-  document.getElementById("rateText").textContent =
-    "Fictional demo ratio: 1 " + from + " = " +
-    (demoRates[from] / demoRates[to]).toFixed(4) + " " + to;
-}
-
-async function submitRequest() {
-  if (!currentUser) return message("Please login first.");
-
-  const from = document.getElementById("fromCurrency").value;
-  const to = document.getElementById("toCurrency").value;
-  const amount = Number(document.getElementById("amount").value);
-  const method = document.getElementById("method").value;
-  const note = document.getElementById("details").value.trim();
-
-  if (!amount || amount <= 0) return message("Enter a valid demo amount.");
-  if (from === to) return message("Please select different From and To options.");
-
-  const preview = amount * demoRates[from] / demoRates[to];
-
-  const topic = "Demo Exchange: " + from + " to " + to;
-  const details = [
-    "Demo amount: " + amount + " " + from,
-    "Demo preview: " + preview.toFixed(4) + " " + to,
-    "Demo receiving method: " + method,
-    "Note: " + (note || "No additional note"),
-    "Educational demo only. Not a real transaction."
-  ].join("\n");
-
-  const {error} = await db.from("demo_requests").insert({
-    user_id: currentUser.id,
-    topic,
-    details
-  });
-
-  if (error) return message("Could not submit request: " + error.message);
-
-  message("Your Demo Request has been submitted!");
-  document.getElementById("amount").value = "";
-  document.getElementById("details").value = "";
-  calculate();
-  loadHistory();
-}
-
-async function loadHistory() {
-  if (!currentUser) return;
-
-  const history = document.getElementById("history");
-  history.innerHTML = "<p>Loading...</p>";
-
-  const {data, error} = await db.from("demo_requests")
-    .select("id, topic, details, status, created_at")
-    .eq("user_id", currentUser.id)
-    .order("created_at", {ascending: false});
-
-  if (error) {
-    history.textContent = "Could not load history: " + error.message;
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    history.innerHTML = "<p>No Demo Requests yet.</p>";
-    return;
-  }
-
-  history.innerHTML = "";
-  data.forEach(item => {
-    const box = document.createElement("div");
-    box.className = "item";
-
-    const heading = document.createElement("strong");
-    heading.textContent = item.topic;
-
-    const status = document.createElement("p");
-    status.className = "status";
-    status.textContent = "Status: " + item.status;
-
-    const detail = document.createElement("p");
-    detail.style.whiteSpace = "pre-wrap";
-    detail.textContent = item.details;
-
-    const date = document.createElement("div");
-    date.className = "small";
-    date.textContent = new Date(item.created_at).toLocaleString();
-
-    box.append(heading, status, detail, date);
-    history.appendChild(box);
-  });
-}
-
-async function init() {
-  const {data, error} = await db.auth.getSession();
-  if (error) console.error(error.message);
-  if (data.session?.user) {
-    await startDashboard(data.session.user);
-  } else {
-    showAuth("register");
-  }
-}
-
-db.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT") {
-    currentUser = null;
-  }
-});
-
-init();
+if(localStorage.getItem("dx_current"))showPanel();
 </script>
 </body>
 </html>
