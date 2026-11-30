@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dollar-Exchangeer</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #08111f;
+  color: #ffffff;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 5%;
+  background: #101d30;
+  border-bottom: 1px solid #24344b;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #36d6a0;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #36d6a0;
+}
+
+button {
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: #27c995;
+  color: #061a18;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #45e0ad;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 10px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin: 15px 0;
+}
+
+.hero h1 span {
+  color: #36d6a0;
+}
+
+.hero p {
+  color: #aab8ca;
+  line-height: 1.7;
+}
+
+.badge {
+  display: inline-block;
+  background: #193c39;
+  color: #55e6b1;
+  padding: 8px 15px;
+  border-radius: 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.card {
+  background: #122238;
+  padding: 22px;
+  border: 1px solid #263a55;
+  border-radius: 14px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: #aabbd0;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.amount {
+  font-size: 26px;
+  font-weight: bold;
+  color: #42ddb0;
+}
+
+.section-title {
+  margin: 30px 0 15px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  background: #091729;
+  border: 1px solid #354b65;
+  color: white;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.form-box {
+  max-width: 450px;
+  margin: 20px auto;
+}
+
+.form-box button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.note {
+  color: #ffce70;
+  font-size: 13px;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+td, th {
+  padding: 13px;
+  text-align: left;
+  border-bottom: 1px solid #34445b;
+}
+
+th {
+  color: #4bdfae;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #94a5b8;
+  border-top: 1px solid #24344b;
+}
+
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  header {
+    padding: 16px;
+  }
+
+  nav {
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Dollar-Exchangeer</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#account">Account</a>
+    <a href="#dashboard">Dashboard</a>
+  </nav>
+</header>
+
+<main class="container">
+
+<section id="home" class="hero">
+  <div class="badge">DEMO WEBSITE</div>
+
+  <h1>Welcome to <span>Dollar-Exchangeer</span></h1>
+
+  <p>
+    Explore our modern currency calculator and demo dashboard.
+  </p>
+
+  <br>
+
+  <button onclick="goTo('account')">
+    Get Started
+  </button>
+</section>
+
+<section class="cards">
+
+  <div class="card">
+    <h3>DEMO USD RATE</h3>
+    <div class="amount">$1.00</div>
+    <p>Sample rate</p>
+  </div>
+
+  <div class="card">
+    <h3>DEMO BDT RATE</h3>
+    <div class="amount">৳122.00</div>
+    <p>Sample rate only</p>
+  </div>
+
+  <div class="card">
+    <h3>PLATFORM</h3>
+    <div class="amount">Demo</div>
+    <p>Educational website</p>
+  </div>
+
+</section>
+
+<section id="calculator">
+
+  <h2 class="section-title">Currency Calculator</h2>
+
+  <div class="card">
+
+    <label>USD Amount</label>
+
+    <input
+      id="usd"
+      type="number"
+      min="0"
+      placeholder="Enter amount"
+    >
+
+    <button onclick="calculate()">
+      Calculate
+    </button>
+
+    <h3 id="result" style="margin-top:20px">
+      Result: ৳0.00
+    </h3>
+
+    <p class="note">
+      Demo calculation only. No real currency exchange.
+    </p>
+
+  </div>
+
+</section>
+
+<section id="account">
+
+  <h2 class="section-title">Demo Account</h2>
+
+  <div class="card form-box">
+
+    <h2>Demo Login</h2>
+
+    <p style="color:#aab8ca;margin:12px 0">
+      Enter a demo username to view the sample dashboard.
+    </p>
+
+    <input
+      id="username"
+      type="text"
+      placeholder="Enter demo username"
+    >
+
+    <button onclick="demoLogin()">
+      Login to Demo
+    </button>
+
+    <p id="message" style="margin-top:15px;color:#42ddb0"></p>
+
+  </div>
+
+</section>
+
+<section id="dashboard">
+
+  <h2 class="section-title">Demo Dashboard</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>DEMO BALANCE</h3>
+      <div class="amount">$250.00</div>
+    </div>
+
+    <div class="card">
+      <h3>TRANSACTIONS</h3>
+      <div class="amount">03</div>
+    </div>
+
+    <div class="card">
+      <h3>ACCOUNT</h3>
+      <div class="amount">Demo</div>
+    </div>
+
+  </div>
+
+  <h2 class="section-title">Sample History</h2>
+
+  <div class="card" style="overflow-x:auto">
+
+    <table>
+
+      <tr>
+        <th>Activity</th>
+        <th>Amount</th>
+        <th>Status</th>
+      </tr>
+
+      <tr>
+        <td>Sample Entry</td>
+        <td>$50</td>
+        <td>Demo</td>
+      </tr>
+
+      <tr>
+        <td>Sample Entry</td>
+        <td>$100</td>
+        <td>Demo</td>
+      </tr>
+
+      <tr>
+        <td>Sample Entry</td>
+        <td>$25</td>
+        <td>Demo</td>
+      </tr>
+
+    </table>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  <p>© 2026 Dollar-Exchangeer</p>
+
+  <p class="note">
+    Demo website only. yes real money or financial transactions.
+  </p>
+
+</footer>
+
+<script>
+
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function calculate() {
+
+  const usd = Number(document.getElementById("usd").value);
+  const result = document.getElementById("result");
+
+  if (!Number.isFinite(usd) || usd <= 0) {
+    result.textContent = "Enter a valid amount.";
+    return;
+  }
+
+  result.textContent =
+    "Demo Result: ৳" + (usd * 122).toFixed(2);
+}
+
+function demoLogin() {
+
+  const name = document.getElementById("username").value.trim();
+  const message = document.getElementById("message");
+
+  if (!name) {
+    message.textContent = "Please enter a username.";
+    return;
+  }
+
+  message.textContent =
+    "Welcome, " + name + "! Demo access only.";
+
+  goTo("dashboard");
+}
+
+</script>
+
+</body>
+</html>
