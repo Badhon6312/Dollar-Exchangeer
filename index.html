@@ -4,21 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dollar Exchanger Demo</title>
+<title>Dollar Exchanger</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px;text-align:center;background:#14243b;color:#4de0ad;font-size:24px;font-weight:bold}
-main{max-width:650px;margin:25px auto;padding:12px}
+header{padding:20px;text-align:center;background:#14243b;color:#4de0ad;font-size:25px;font-weight:bold}
+main{max-width:700px;margin:20px auto;padding:12px}
 .card{background:#17263c;padding:20px;border-radius:14px;margin-bottom:16px}
 h2{color:#4de0ad;margin-top:0}
-input,select{width:100%;padding:13px;margin:8px 0 15px;background:#0c192c;color:white;border:1px solid #344963;border-radius:8px}
+input,select{width:100%;padding:13px;margin:8px 0 14px;background:#0c192c;color:white;border:1px solid #344963;border-radius:8px}
 button{width:100%;padding:13px;background:#12a879;color:white;border:0;border-radius:8px;font-weight:bold;margin:5px 0;cursor:pointer}
 .secondary{background:#344963}
 .reject{background:#bb4141}
 .hidden{display:none}
 .item{background:#0d1a2c;padding:14px;border-radius:9px;margin:12px 0;overflow-wrap:anywhere}
 small{color:#afc0d2}
+.method{padding:12px;background:#0d1a2c;border-radius:9px;margin:10px 0}
+.badge{color:#4de0ad;font-weight:bold}
 </style>
 </head>
 <body>
@@ -26,44 +28,78 @@ small{color:#afc0d2}
 <main>
 
 <div class="card" id="auth">
-<h2>Welcome Back</h2>
+<h2>Welcome</h2>
 <label>Username</label>
 <input id="username" placeholder="Enter username">
 <label>Password</label>
 <input id="password" type="password" placeholder="Enter password">
 <button onclick="register()">Create Account</button>
 <button class="secondary" onclick="login()">Login</button>
-<small>Demo account only. Data stays in this browser.</small>
+<small>Educational demo only.</small>
 </div>
 
 <div id="dashboard" class="hidden">
 <div class="card">
 <h2>User Dashboard</h2>
-<p>Welcome, <b id="userName"></b></p>
+Welcome, <b id="userName"></b>
 <button class="secondary" onclick="logout()">Logout</button>
 </div>
 
 <div class="card">
 <h2>New Demo Request</h2>
-<label>From Currency</label>
-<select id="currency">
-<option>Binance USDT</option>
-<option>USD</option>
-<option>Russian Ruble (RUB)</option>
+
+<label>From</label>
+<select id="from">
+<option>Binance USDT (BEP20)</option>
+<option>Binance TRX (TRC20)</option>
+<option>bKash</option>
+<option>Nagad</option>
 </select>
-<label>Receive Method</label>
-<select id="method">
-<option>bKash Demo</option>
-<option>Nagad Demo</option>
-<option>Rocket Demo</option>
-<option>Bank Transfer Demo</option>
+
+<label>To</label>
+<select id="to">
+<option>Binance USDT (BEP20)</option>
+<option>Binance TRX (TRC20)</option>
+<option>bKash</option>
+<option>Nagad</option>
 </select>
+
 <label>Amount</label>
-<input id="amount" type="number" min="1" placeholder="Enter demo amount">
+<input id="amount" type="number" min="1" placeholder="Enter amount">
+
+<h2>Account Details</h2>
+<div class="method">
+<b>Binance USDT (BEP20)</b><br>
+<small>Wallet Address</small><br>
+<span class="badge">0x09891ea266504689bb7a04d6949198c6926265c7</span>
+<button onclick="copyText('0x09891ea266504689bb7a04d6949198c6926265c7')">Copy Address</button>
+</div>
+
+<div class="method">
+<b>Binance TRX (TRC20)</b><br>
+<small>Wallet Address</small><br>
+<span class="badge">TSicMiGLzfRbuA6XYCZ5wBXgW27cHnP8KS</span>
+<button onclick="copyText('TSicMiGLzfRbuA6XYCZ5wBXgW27cHnP8KS')">Copy Address</button>
+</div>
+
+<div class="method">
+<b>bKash</b><br>
+<small>Send Money Number</small><br>
+<span class="badge">01768163587</span>
+<button onclick="copyText('01768163587')">Copy Number</button>
+</div>
+
+<div class="method">
+<b>Nagad</b><br>
+<small>Send Money Number</small><br>
+<span class="badge">01749021359</span>
+<button onclick="copyText('01749021359')">Copy Number</button>
+</div>
+
 <label>Demo Transfer ID</label>
-<input id="transfer" placeholder="Enter sample ID">
+<input id="transfer" placeholder="Enter transfer ID">
 <button onclick="submitRequest()">Submit Request</button>
-<small>Use sample data only. Do not enter real payment information.</small>
+<small>Use real payment is processed or verified.</small>
 </div>
 
 <div class="card">
@@ -83,116 +119,122 @@ const ADMIN="admin";
 let user="";
 
 function accounts(){
- return JSON.parse(localStorage.getItem("demoAccounts")||"{}");
+return JSON.parse(localStorage.getItem("Accounts")||"{}");
 }
-function requests(){
- return JSON.parse(localStorage.getItem("demoRequests")||"[]");
+function getRequests(){
+return JSON.parse(localStorage.getItem("Requests")||"[]");
 }
 function saveRequests(data){
- localStorage.setItem("demoRequests",JSON.stringify(data));
+localStorage.setItem("Requests",JSON.stringify(data));
 }
 function register(){
- let u=username.value.trim(),p=password.value;
- if(!u||!p){alert("Enter username and password");return;}
- let a=accounts();
- if(a[u]){alert("Account already exists. Please login.");return;}
- a[u]=p;
- localStorage.setItem("demoAccounts",JSON.stringify(a));
- alert("Demo account created. Now login.");
+let u=document.getElementById("username").value.trim();
+let p=document.getElementById("password").value;
+if(!u||!p){alert("Enter username and password");return;}
+let a=accounts();
+if(u===ADMIN||a[u]){alert("Username unavailable");return;}
+a[u]=p;
+localStorage.setItem("demoAccounts",JSON.stringify(a));
+alert("account created. Now login.");
 }
 function login(){
- let u=username.value.trim(),p=password.value;
- if(!u||!p){alert("Enter username and password");return;}
- let a=accounts();
- if(u===ADMIN){
-  if(p!=="demo123"){alert("Demo admin password is incorrect.");return;}
- }else if(a[u]!==p){
-  alert("Account not found or password incorrect. Register first.");
-  return;
- }
- user=u;
- localStorage.setItem("demoCurrentUser",u);
- showDashboard();
+let u=document.getElementById("username").value.trim();
+let p=document.getElementById("password").value;
+if(!u||!p){alert("Enter username and password");return;}
+if(u===badhonislam9122@gmail.com){
+if(p!=="Badhon63587@@"){alert("Wrong admin password");return;}
+}else if(accounts()[u]!==p){
+alert("Account not found or password incorrect. Register first.");
+return;
+}
+user=u;
+localStorage.setItem("CurrentUser",user);
+showDashboard();
 }
 function showDashboard(){
- auth.classList.add("hidden");
- dashboard.classList.remove("hidden");
- userName.textContent=user;
- adminPanel.classList.toggle("hidden",user!==ADMIN);
- render();
+document.getElementById("auth").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+document.getElementById("userName").textContent=user;
+document.getElementById("adminPanel").classList.toggle("hidden",user!==ADMIN);
+render();
 }
 function logout(){
- user="";
- localStorage.removeItem("demoCurrentUser");
- dashboard.classList.add("hidden");
- auth.classList.remove("hidden");
+user="";
+localStorage.removeItem("CurrentUser");
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("auth").classList.remove("hidden");
+}
+function copyText(t){
+if(navigator.clipboard && location.protocol==="https:"){
+navigator.clipboard.writeText(t).then(()=>alert("Copied!")).catch(()=>alert(t));
+}else{
+alert("value: "+t);
+}
 }
 function submitRequest(){
- let amount=Number(document.getElementById("amount").value);
- let transfer=document.getElementById("transfer").value.trim();
- if(!amount||amount<=0||!transfer){
-  alert("Enter amount and sample Transfer ID");
-  return;
- }
- let data=requests();
- data.unshift({
-  id:"DEMO-"+Date.now(),
-  user:user,
-  currency:currency.value,
-  method:method.value,
-  amount:amount,
-  transfer:transfer,
-  status:"Pending"
- });
- saveRequests(data);
- document.getElementById("amount").value="";
- document.getElementById("transfer").value="";
- alert("Demo request submitted!");
- render();
+let amount=Number(document.getElementById("amount").value);
+let transfer=document.getElementById("transfer").value.trim();
+let f=document.getElementById("from").value;
+let t=document.getElementById("to").value;
+if(f===t){alert("Choose different From and To methods");return;}
+if(!amount||amount<=0||!transfer){alert("Enter amount and demo Transfer ID");return;}
+let data=getRequests();
+data.unshift({
+id:"Real"+Date.now(),
+user:user,
+from:f,
+to:t,
+amount:amount,
+transfer:transfer,
+status:"Pending"
+});
+saveRequests(data);
+document.getElementById("amount").value="";
+document.getElementById("transfer").value="";
+alert("Request submitted!");
+render();
 }
 function safe(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 }
 function render(){
- let data=requests();
- history.innerHTML=data.filter(x=>x.user===user).map(x=>`
- <div class="item">
- <b>${safe(x.id)}</b><br>
- Currency: ${safe(x.currency)}<br>
- Method: ${safe(x.method)}<br>
- Amount: ${x.amount}<br>
- Transfer ID: ${safe(x.transfer)}<br>
- Status: <b>${safe(x.status)}</b>
- </div>`).join("")||"<small>No requests yet.</small>";
+let data=getRequests();
+document.getElementById("history").innerHTML=
+data.filter(x=>x.user===user).map(x=>`
+<div class="item">
+<b>${safe(x.id)}</b><br>
+From: ${safe(x.from)}<br>
+To: ${safe(x.to)}<br>
+Amount: ${x.amount}<br>
+Demo Transfer ID: ${safe(x.transfer)}<br>
+Status: <b>${safe(x.status)}</b>
+</div>`).join("")||"<small>No requests yet.</small>";
 
- if(user===ADMIN){
-  requestsDiv.innerHTML=data.map(x=>`
-  <div class="item">
-  <b>${safe(x.id)}</b><br>
-  User: ${safe(x.user)}<br>
-  Currency: ${safe(x.currency)}<br>
-  Method: ${safe(x.method)}<br>
-  Amount: ${x.amount}<br>
-  Transfer ID: ${safe(x.transfer)}<br>
-  Status: ${safe(x.status)}
-  <button onclick="setStatus('${x.id}','Approved')">Approve</button>
-  <button class="reject" onclick="setStatus('${x.id}','Rejected')">Reject</button>
-  </div>`).join("")||"<small>No requests yet.</small>";
- }
+if(user===ADMIN){
+document.getElementById("requests").innerHTML=
+data.map(x=>`
+<div class="item">
+<b>${safe(x.id)}</b><br>
+User: ${safe(x.user)}<br>
+From: ${safe(x.from)}<br>
+To: ${safe(x.to)}<br>
+Amount: ${x.amount}<br>
+Demo Transfer ID: ${safe(x.transfer)}<br>
+Status: ${safe(x.status)}
+<button onclick="setStatus('${x.id}','Approved')">Approve</button>
+<button class="reject" onclick="setStatus('${x.id}','Rejected')">Reject</button>
+</div>`).join("")||"<small>No requests yet.</small>";
 }
-const requestsDiv=document.getElementById("requests");
+}
 function setStatus(id,status){
- let data=requests();
- let item=data.find(x=>x.id===id);
- if(item){item.status=status;saveRequests(data);render();}
+let data=getRequests();
+let item=data.find(x=>x.id===id);
+if(item){item.status=status;saveRequests(data);render();}
 }
-let saved=localStorage.getItem("demoCurrentUser");
-if(saved){
- user=saved;
- showDashboard();
-}
+let saved=localStorage.getItem("CurrentUser");
+if(saved){user=saved;showDashboard();}
 </script>
 </body>
 </html>
