@@ -39,7 +39,6 @@ small{color:#afc0d2}
 </div>
 
 <div id="dashboard" class="hidden">
-
 <div class="card">
 <h2>User Dashboard</h2>
 Welcome, <b id="userName"></b>
@@ -69,29 +68,35 @@ Welcome, <b id="userName"></b>
 <input id="amount" type="number" min="1" placeholder="Enter demo amount">
 
 <h2>Demo Account Details</h2>
-
 <div class="method">
 <b>Binance USDT (BEP20)</b><br>
 <span class="badge">DEMO-USDT-BEP20-ADDRESS</span>
 </div>
-
 <div class="method">
 <b>Binance TRX (TRC20)</b><br>
 <span class="badge">DEMO-TRX-TRC20-ADDRESS</span>
 </div>
-
 <div class="method">
 <b>bKash</b><br>
 <span class="badge">01XXXXXXXXX</span>
 </div>
-
 <div class="method">
 <b>Nagad</b><br>
 <span class="badge">01XXXXXXXXX</span>
 </div>
 
-<label>Receiver Account / Wallet Address</label>
-<input id="receiver" placeholder="Enter sample receiver number or wallet address">
+<h2>Receiver Details</h2>
+<label>Which Account Will Receive?</label>
+<select id="receiverMethod">
+<option value="">Select Receiver Method</option>
+<option>bKash</option>
+<option>Nagad</option>
+<option>Binance USDT (BEP20)</option>
+<option>Binance TRX (TRC20)</option>
+</select>
+
+<label>Receiver Number / Wallet Address</label>
+<input id="receiver" placeholder="Enter sample receiver number or address">
 
 <label>Demo Transfer ID</label>
 <input id="transfer" placeholder="Enter sample/demo transfer ID">
@@ -109,7 +114,6 @@ Welcome, <b id="userName"></b>
 <h2>Admin Dashboard</h2>
 <div id="requests"></div>
 </div>
-
 </div>
 </main>
 
@@ -118,124 +122,128 @@ const ADMIN="admin";
 let user="";
 
 function accounts(){
- return JSON.parse(localStorage.getItem("demoAccounts")||"{}");
+return JSON.parse(localStorage.getItem("demoAccounts")||"{}");
 }
 function getRequests(){
- return JSON.parse(localStorage.getItem("demoRequests")||"[]");
+return JSON.parse(localStorage.getItem("demoRequests")||"[]");
 }
 function saveRequests(data){
- localStorage.setItem("demoRequests",JSON.stringify(data));
+localStorage.setItem("demoRequests",JSON.stringify(data));
 }
 function register(){
- let u=document.getElementById("username").value.trim();
- let p=document.getElementById("password").value;
- if(!u||!p){alert("Enter username and password");return;}
- let a=accounts();
- if(u.toLowerCase()===ADMIN||a[u]){
-  alert("Username unavailable");return;
- }
- a[u]=p;
- localStorage.setItem("demoAccounts",JSON.stringify(a));
- alert("Demo account created. Now login.");
+let u=document.getElementById("username").value.trim();
+let p=document.getElementById("password").value;
+if(!u||!p){alert("Enter username and password");return;}
+let a=accounts();
+if(u.toLowerCase()===ADMIN||a[u]){
+alert("Username unavailable");return;
+}
+a[u]=p;
+localStorage.setItem("demoAccounts",JSON.stringify(a));
+alert("Demo account created. Now login.");
 }
 function login(){
- let u=document.getElementById("username").value.trim();
- let p=document.getElementById("password").value;
- if(!u||!p){alert("Enter username and password");return;}
- if(u.toLowerCase()===ADMIN){
-  if(p!=="demo123"){alert("Wrong demo admin password");return;}
- }else if(accounts()[u]!==p){
-  alert("Account not found or password incorrect. Register first.");return;
- }
- user=u;
- localStorage.setItem("demoCurrentUser",user);
- showDashboard();
+let u=document.getElementById("username").value.trim();
+let p=document.getElementById("password").value;
+if(!u||!p){alert("Enter username and password");return;}
+if(u.toLowerCase()===ADMIN){
+if(p!=="demo123"){alert("Wrong demo admin password");return;}
+}else if(accounts()[u]!==p){
+alert("Account not found or password incorrect. Register first.");return;
+}
+user=u;
+localStorage.setItem("demoCurrentUser",user);
+showDashboard();
 }
 function showDashboard(){
- document.getElementById("auth").classList.add("hidden");
- document.getElementById("dashboard").classList.remove("hidden");
- document.getElementById("userName").textContent=user;
- document.getElementById("adminPanel").classList.toggle("hidden",user.toLowerCase()!==ADMIN);
- render();
+document.getElementById("auth").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+document.getElementById("userName").textContent=user;
+document.getElementById("adminPanel").classList.toggle("hidden",user.toLowerCase()!==ADMIN);
+render();
 }
 function logout(){
- user="";
- localStorage.removeItem("demoCurrentUser");
- document.getElementById("dashboard").classList.add("hidden");
- document.getElementById("auth").classList.remove("hidden");
+user="";
+localStorage.removeItem("demoCurrentUser");
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("auth").classList.remove("hidden");
 }
 function submitRequest(){
- let amount=Number(document.getElementById("amount").value);
- let transfer=document.getElementById("transfer").value.trim();
- let receiver=document.getElementById("receiver").value.trim();
- let from=document.getElementById("from").value;
- let to=document.getElementById("to").value;
+let amount=Number(document.getElementById("amount").value);
+let transfer=document.getElementById("transfer").value.trim();
+let receiver=document.getElementById("receiver").value.trim();
+let receiverMethod=document.getElementById("receiverMethod").value;
+let from=document.getElementById("from").value;
+let to=document.getElementById("to").value;
 
- if(from===to){alert("Choose different From and To methods");return;}
- if(!amount||amount<=0||!transfer||!receiver){
-  alert("Complete all demo fields");return;
- }
+if(from===to){alert("Choose different From and To methods");return;}
+if(!amount||amount<=0||!transfer||!receiver||!receiverMethod){
+alert("Complete all demo fields");return;
+}
 
- let data=getRequests();
- data.unshift({
-  id:"DEMO-"+Date.now(),
-  user:user,
-  from:from,
-  to:to,
-  amount:amount,
-  receiver:receiver,
-  transfer:transfer,
-  status:"Pending"
- });
- saveRequests(data);
+let data=getRequests();
+data.unshift({
+id:"DEMO-"+Date.now(),
+user:user,
+from:from,
+to:to,
+amount:amount,
+receiverMethod:receiverMethod,
+receiver:receiver,
+transfer:transfer,
+status:"Pending"
+});
+saveRequests(data);
 
- document.getElementById("amount").value="";
- document.getElementById("receiver").value="";
- document.getElementById("transfer").value="";
- alert("Demo request submitted!");
- render();
+document.getElementById("amount").value="";
+document.getElementById("receiver").value="";
+document.getElementById("transfer").value="";
+document.getElementById("receiverMethod").value="";
+alert("Demo request submitted!");
+render();
 }
 function safe(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 }
 function render(){
- let data=getRequests();
+let data=getRequests();
+document.getElementById("history").innerHTML=
+data.filter(x=>x.user===user).map(x=>`
+<div class="item">
+<b>${safe(x.id)}</b><br>
+From: ${safe(x.from)}<br>
+To: ${safe(x.to)}<br>
+Amount: ${x.amount}<br>
+Receiver Method: ${safe(x.receiverMethod)}<br>
+Receiver Address: ${safe(x.receiver)}<br>
+Demo Transfer ID: ${safe(x.transfer)}<br>
+Status: <b>${safe(x.status)}</b>
+</div>`).join("")||"<small>No requests yet.</small>";
 
- document.getElementById("history").innerHTML=
- data.filter(x=>x.user===user).map(x=>`
- <div class="item">
- <b>${safe(x.id)}</b><br>
- From: ${safe(x.from)}<br>
- To: ${safe(x.to)}<br>
- Amount: ${x.amount}<br>
- Receiver Account: ${safe(x.receiver)}<br>
- Demo Transfer ID: ${safe(x.transfer)}<br>
- Status: <b>${safe(x.status)}</b>
- </div>`).join("")||"<small>No requests yet.</small>";
-
- if(user.toLowerCase()===ADMIN){
-  document.getElementById("requests").innerHTML=
-  data.map(x=>`
-  <div class="item">
-  <b>${safe(x.id)}</b><br>
-  User: ${safe(x.user)}<br>
-  From: ${safe(x.from)}<br>
-  To: ${safe(x.to)}<br>
-  Amount: ${x.amount}<br>
-  Receiver Account: ${safe(x.receiver)}<br>
-  Demo Transfer ID: ${safe(x.transfer)}<br>
-  Status: ${safe(x.status)}
-  <button onclick="setStatus('${x.id}','Approved')">Approve</button>
-  <button class="reject" onclick="setStatus('${x.id}','Rejected')">Reject</button>
-  </div>`).join("")||"<small>No requests yet.</small>";
- }
+if(user.toLowerCase()===ADMIN){
+document.getElementById("requests").innerHTML=
+data.map(x=>`
+<div class="item">
+<b>${safe(x.id)}</b><br>
+User: ${safe(x.user)}<br>
+From: ${safe(x.from)}<br>
+To: ${safe(x.to)}<br>
+Amount: ${x.amount}<br>
+Receiver Method: ${safe(x.receiverMethod)}<br>
+Receiver Address: ${safe(x.receiver)}<br>
+Demo Transfer ID: ${safe(x.transfer)}<br>
+Status: ${safe(x.status)}
+<button onclick="setStatus('${x.id}','Approved')">Approve</button>
+<button class="reject" onclick="setStatus('${x.id}','Rejected')">Reject</button>
+</div>`).join("")||"<small>No requests yet.</small>";
+}
 }
 function setStatus(id,status){
- let data=getRequests();
- let item=data.find(x=>x.id===id);
- if(item){item.status=status;saveRequests(data);render();}
+let data=getRequests();
+let item=data.find(x=>x.id===id);
+if(item){item.status=status;saveRequests(data);render();}
 }
 let saved=localStorage.getItem("demoCurrentUser");
 if(saved){user=saved;showDashboard();}
