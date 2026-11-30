@@ -3,427 +3,273 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dollar-Exchangeer</title>
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #08111f;
-  color: #ffffff;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px 5%;
-  background: #101d30;
-  border-bottom: 1px solid #24344b;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.logo {
-  font-size: 22px;
-  font-weight: bold;
-  color: #36d6a0;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: #36d6a0;
-}
-
-button {
-  border: none;
-  padding: 12px 18px;
-  border-radius: 8px;
-  background: #27c995;
-  color: #061a18;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #45e0ad;
-}
-
-.container {
-  max-width: 1100px;
-  margin: auto;
-  padding: 25px 18px;
-}
-
-.hero {
-  text-align: center;
-  padding: 55px 10px;
-}
-
-.hero h1 {
-  font-size: 36px;
-  margin: 15px 0;
-}
-
-.hero h1 span {
-  color: #36d6a0;
-}
-
-.hero p {
-  color: #aab8ca;
-  line-height: 1.7;
-}
-
-.badge {
-  display: inline-block;
-  background: #193c39;
-  color: #55e6b1;
-  padding: 8px 15px;
-  border-radius: 20px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-  margin-top: 25px;
-}
-
-.card {
-  background: #122238;
-  padding: 22px;
-  border: 1px solid #263a55;
-  border-radius: 14px;
-  margin-bottom: 15px;
-}
-
-.card h3 {
-  color: #aabbd0;
-  font-size: 14px;
-  margin-bottom: 12px;
-}
-
-.amount {
-  font-size: 26px;
-  font-weight: bold;
-  color: #42ddb0;
-}
-
-.section-title {
-  margin: 30px 0 15px;
-}
-
-input {
-  width: 100%;
-  padding: 13px;
-  margin: 10px 0;
-  background: #091729;
-  border: 1px solid #354b65;
-  color: white;
-  border-radius: 8px;
-  font-size: 15px;
-}
-
-.form-box {
-  max-width: 450px;
-  margin: 20px auto;
-}
-
-.form-box button {
-  width: 100%;
-  margin-top: 10px;
-}
-
-.note {
-  color: #ffce70;
-  font-size: 13px;
-  margin-top: 12px;
-  line-height: 1.5;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 15px;
-}
-
-td, th {
-  padding: 13px;
-  text-align: left;
-  border-bottom: 1px solid #34445b;
-}
-
-th {
-  color: #4bdfae;
-}
-
-footer {
-  text-align: center;
-  padding: 30px 15px;
-  color: #94a5b8;
-  border-top: 1px solid #24344b;
-}
-
-@media (max-width: 600px) {
-  .hero h1 {
-    font-size: 28px;
-  }
-
-  header {
-    padding: 16px;
-  }
-
-  nav {
-    gap: 10px;
-  }
-
-  nav a {
-    font-size: 12px;
-  }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#08111f;color:white}
+header{background:#101d30;padding:17px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{color:#36d6a0;font-size:22px;font-weight:bold}
+nav{display:flex;gap:13px;flex-wrap:wrap}
+nav button{background:transparent;color:white;padding:7px}
+button{border:0;background:#27c995;color:#061a18;padding:12px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+button:hover{background:#52e4b2}
+.container{max-width:1050px;margin:auto;padding:22px 16px}
+.page{display:none}
+.page.active{display:block}
+.hero{text-align:center;padding:45px 10px}
+.hero h1{font-size:34px;margin:15px 0}
+.green{color:#36d6a0}
+.muted{color:#aab8ca;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin:20px 0}
+.card{background:#122238;border:1px solid #263a55;padding:20px;border-radius:13px;margin-bottom:14px}
+.card h3{color:#aabbd0;margin-bottom:12px;font-size:14px}
+.amount{font-size:25px;color:#42ddb0;font-weight:bold}
+h2{margin:15px 0}
+input,select{width:100%;padding:13px;margin:9px 0;background:#091729;border:1px solid #354b65;color:white;border-radius:8px}
+label{color:#c5d2e0;font-size:14px}
+.form{max-width:470px;margin:25px auto}
+.form button{width:100%;margin-top:10px}
+.message{color:#42ddb0;margin-top:12px;line-height:1.5}
+.warning{color:#ffce70;font-size:12px;margin-top:12px;line-height:1.5}
+table{width:100%;border-collapse:collapse;min-width:400px}
+td,th{padding:12px;text-align:left;border-bottom:1px solid #34445b}
+th{color:#42ddb0}
+.tablebox{overflow-x:auto}
+footer{text-align:center;padding:25px;color:#aab8ca}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">Dollar-Exchangeer</div>
-
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#calculator">Calculator</a>
-    <a href="#account">Account</a>
-    <a href="#dashboard">Dashboard</a>
-  </nav>
+ <div class="logo">Dollar-Exchangeer</div>
+ <nav>
+  <button onclick="show('home')">Home</button>
+  <button onclick="show('exchange')">Exchange</button>
+  <button onclick="show('login')">Login</button>
+  <button onclick="show('register')">Register</button>
+  <button onclick="show('dashboard')">Dashboard</button>
+ </nav>
 </header>
 
 <main class="container">
 
-<section id="home" class="hero">
-  <div class="badge">DEMO WEBSITE</div>
-
-  <h1>Welcome to <span>Dollar-Exchangeer</span></h1>
-
-  <p>
-    Explore our modern currency calculator and demo dashboard.
-  </p>
-
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="green">WELCOME TO OUR DEMO PLATFORM</div>
+  <h1>Dollar-<span class="green">Exchangeer</span></h1>
+  <p class="muted">Explore a modern currency exchange demo platform.</p>
   <br>
+  <button onclick="show('register')">Create Demo Account</button>
+  <button onclick="show('exchange')">Explore Exchange</button>
+ </div>
 
-  <button onclick="goTo('account')">
-    Get Started
-  </button>
+ <div class="grid">
+  <div class="card"><h3>DEMO USD RATE</h3><div class="amount">$1.00</div></div>
+  <div class="card"><h3>DEMO BDT RATE</h3><div class="amount">৳122.00</div></div>
+  <div class="card"><h3>PLATFORM STATUS</h3><div class="amount">Demo</div></div>
+ </div>
 </section>
 
-<section class="cards">
-
-  <div class="card">
-    <h3>DEMO USD RATE</h3>
-    <div class="amount">$1.00</div>
-    <p>Sample rate</p>
-  </div>
-
-  <div class="card">
-    <h3>DEMO BDT RATE</h3>
-    <div class="amount">৳122.00</div>
-    <p>Sample rate only</p>
-  </div>
-
-  <div class="card">
-    <h3>PLATFORM</h3>
-    <div class="amount">Demo</div>
-    <p>Educational website</p>
-  </div>
-
+<section id="register" class="page">
+ <div class="card form">
+  <h2>Create Account</h2>
+  <p class="muted">Create a sample demo profile.</p>
+  <label>Full Name</label>
+  <input id="regname" placeholder="Your name">
+  <label>Username</label>
+  <input id="reguser" placeholder="Choose username">
+  <button onclick="register()">Register Demo Account</button>
+  <p id="regmsg" class="message"></p>
+  <p class="warning">Demo only: no password, email or payment information is collected.</p>
+ </div>
 </section>
 
-<section id="calculator">
-
-  <h2 class="section-title">Currency Calculator</h2>
-
-  <div class="card">
-
-    <label>USD Amount</label>
-
-    <input
-      id="usd"
-      type="number"
-      min="0"
-      placeholder="Enter amount"
-    >
-
-    <button onclick="calculate()">
-      Calculate
-    </button>
-
-    <h3 id="result" style="margin-top:20px">
-      Result: ৳0.00
-    </h3>
-
-    <p class="note">
-      Demo calculation only. No real currency exchange.
-    </p>
-
-  </div>
-
+<section id="login" class="page">
+ <div class="card form">
+  <h2>Login</h2>
+  <p class="muted">Enter your registered demo username.</p>
+  <input id="loginuser" placeholder="Enter username">
+  <button onclick="login()">Login to Dashboard</button>
+  <p id="loginmsg" class="message"></p>
+  <p class="warning">This is a local demo login, not secure real account authentication.</p>
+ </div>
 </section>
 
-<section id="account">
-
-  <h2 class="section-title">Demo Account</h2>
-
-  <div class="card form-box">
-
-    <h2>Demo Login</h2>
-
-    <p style="color:#aab8ca;margin:12px 0">
-      Enter a demo username to view the sample dashboard.
-    </p>
-
-    <input
-      id="username"
-      type="text"
-      placeholder="Enter demo username"
-    >
-
-    <button onclick="demoLogin()">
-      Login to Demo
-    </button>
-
-    <p id="message" style="margin-top:15px;color:#42ddb0"></p>
-
-  </div>
-
+<section id="dashboard" class="page">
+ <h2>My Dashboard</h2>
+ <div class="card">
+  <h3>WELCOME</h3>
+  <div class="amount" id="welcome">Guest</div>
+  <p class="muted">Your sample account dashboard.</p>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>DEMO WALLET</h3><div class="amount">$250.00</div></div>
+  <div class="card"><h3>EXCHANGE REQUESTS</h3><div class="amount" id="count">0</div></div>
+  <div class="card"><h3>ACCOUNT STATUS</h3><div class="amount">Demo</div></div>
+ </div>
+ <button onclick="show('exchange')">New Demo Exchange</button>
+ <button onclick="show('history')">View History</button>
+ <button onclick="logout()">Logout</button>
 </section>
 
-<section id="dashboard">
+<section id="exchange" class="page">
+ <div class="card form">
+  <h2>Demo Exchange</h2>
+  <label>From Currency</label>
+  <select id="from">
+   <option>USD</option><option>EUR</option><option>GBP</option>
+  </select>
+  <label>To Currency</label>
+  <select id="to">
+   <option>BDT</option><option>USD</option><option>EUR</option>
+  </select>
+  <label>Amount</label>
+  <input id="amount" type="number" min="0" placeholder="Enter demo amount">
+  <button onclick="calculate()">Calculate Demo Amount</button>
+  <p id="calculation" class="message">Result will appear here.</p>
+  <button onclick="requestExchange()">Submit Demo Request</button>
+  <p id="exmsg" class="message"></p>
+  <p class="warning">All rates and results are illustrative. No money is exchanged or transferred.</p>
+ </div>
+</section>
 
-  <h2 class="section-title">Demo Dashboard</h2>
+<section id="history" class="page">
+ <h2>Exchange History</h2>
+ <div class="card tablebox">
+  <table>
+   <thead><tr><th>From</th><th>To</th><th>Amount</th><th>Status</th></tr></thead>
+   <tbody id="historyrows">
+    <tr><td colspan="4">No demo requests yet.</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
 
-  <div class="cards">
+<section id="profile" class="page">
+ <h2>My Profile</h2>
+ <div class="card">
+  <h3>DEMO USER</h3>
+  <p id="profileuser">Not logged in</p>
+  <p class="muted">Account type: Demo</p>
+ </div>
+</section>
 
-    <div class="card">
-      <h3>DEMO BALANCE</h3>
-      <div class="amount">$250.00</div>
-    </div>
-
-    <div class="card">
-      <h3>TRANSACTIONS</h3>
-      <div class="amount">03</div>
-    </div>
-
-    <div class="card">
-      <h3>ACCOUNT</h3>
-      <div class="amount">Demo</div>
-    </div>
-
-  </div>
-
-  <h2 class="section-title">Sample History</h2>
-
-  <div class="card" style="overflow-x:auto">
-
-    <table>
-
-      <tr>
-        <th>Activity</th>
-        <th>Amount</th>
-        <th>Status</th>
-      </tr>
-
-      <tr>
-        <td>Sample Entry</td>
-        <td>$50</td>
-        <td>Demo</td>
-      </tr>
-
-      <tr>
-        <td>Sample Entry</td>
-        <td>$100</td>
-        <td>Demo</td>
-      </tr>
-
-      <tr>
-        <td>Sample Entry</td>
-        <td>$25</td>
-        <td>Demo</td>
-      </tr>
-
-    </table>
-
-  </div>
-
+<section id="admin" class="page">
+ <h2>Admin Demo Panel</h2>
+ <div class="card">
+  <h3>DEMO STATISTICS</h3>
+  <p>Total sample requests: <span id="admincount">0</span></p>
+  <p class="warning">Display-only sample admin panel. No real user management or financial controls.</p>
+ </div>
 </section>
 
 </main>
 
 <footer>
-
-  <p>© 2026 Dollar-Exchangeer</p>
-
-  <p class="note">
-    Demo website only. yes real money or financial transactions.
-  </p>
-
+ <p>© 2026 Dollar-Exchangeer</p>
+ <p class="warning">Educational demo only. No real money or currency exchange.</p>
 </footer>
 
 <script>
+let currentUser = localStorage.getItem("dx_user") || "";
+let requests = JSON.parse(localStorage.getItem("dx_requests") || "[]");
+let lastResult = null;
 
-function goTo(id) {
-  document.getElementById(id).scrollIntoView({
-    behavior: "smooth"
+function show(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
+ update();
+}
+
+function register(){
+ let name=document.getElementById("regname").value.trim();
+ let user=document.getElementById("reguser").value.trim();
+ if(!name || !user){
+  document.getElementById("regmsg").textContent="Please fill both fields.";
+  return;
+ }
+ localStorage.setItem("dx_name",name);
+ localStorage.setItem("dx_registered",user);
+ document.getElementById("regmsg").textContent="Demo profile created! You can now login.";
+}
+
+function login(){
+ let user=document.getElementById("loginuser").value.trim();
+ let saved=localStorage.getItem("dx_registered");
+ if(!user || user!==saved){
+  document.getElementById("loginmsg").textContent="Username not found. Please register first.";
+  return;
+ }
+ currentUser=user;
+ localStorage.setItem("dx_user",user);
+ show("dashboard");
+}
+
+function logout(){
+ currentUser="";
+ localStorage.removeItem("dx_user");
+ show("home");
+}
+
+function calculate(){
+ let amount=Number(document.getElementById("amount").value);
+ let from=document.getElementById("from").value;
+ let to=document.getElementById("to").value;
+ let rates={USD:1,BDT:122,EUR:0.92,GBP:0.79};
+ if(!Number.isFinite(amount)||amount<=0){
+  document.getElementById("calculation").textContent="Enter a valid amount.";
+  lastResult=null;
+  return;
+ }
+ let result=amount/rates[from]*rates[to];
+ lastResult={from,to,amount,result};
+ document.getElementById("calculation").textContent=
+ amount+" "+from+" = "+result.toFixed(2)+" "+to+" (Demo)";
+}
+
+function requestExchange(){
+ let msg=document.getElementById("exmsg");
+ if(!currentUser){
+  msg.textContent="Please register and login first.";
+  return;
+ }
+ if(!lastResult){
+  msg.textContent="Calculate a valid demo amount first.";
+  return;
+ }
+ requests.push(lastResult);
+ localStorage.setItem("dx_requests",JSON.stringify(requests));
+ msg.textContent="Demo request saved successfully!";
+ lastResult=null;
+ update();
+}
+
+function update(){
+ document.getElementById("welcome").textContent=
+ currentUser ? (localStorage.getItem("dx_name")||currentUser) : "Guest";
+ document.getElementById("profileuser").textContent=currentUser||"Not logged in";
+ document.getElementById("count").textContent=requests.length;
+ document.getElementById("admincount").textContent=requests.length;
+ let rows=document.getElementById("historyrows");
+ rows.innerHTML="";
+ if(!requests.length){
+  rows.innerHTML='<tr><td colspan="4">No demo requests yet.</td></tr>';
+ }else{
+  requests.forEach(r=>{
+   let tr=document.createElement("tr");
+   [r.from,r.to,r.amount.toString(),"Demo"].forEach(value=>{
+    let td=document.createElement("td");
+    td.textContent=value;
+    tr.appendChild(td);
+   });
+   rows.appendChild(tr);
   });
+ }
 }
 
-function calculate() {
-
-  const usd = Number(document.getElementById("usd").value);
-  const result = document.getElementById("result");
-
-  if (!Number.isFinite(usd) || usd <= 0) {
-    result.textContent = "Enter a valid amount.";
-    return;
-  }
-
-  result.textContent =
-    "Demo Result: ৳" + (usd * 122).toFixed(2);
-}
-
-function demoLogin() {
-
-  const name = document.getElementById("username").value.trim();
-  const message = document.getElementById("message");
-
-  if (!name) {
-    message.textContent = "Please enter a username.";
-    return;
-  }
-
-  message.textContent =
-    "Welcome, " + name + "! Demo access only.";
-
-  goTo("dashboard");
-}
-
+update();
 </script>
-
 </body>
 </html>
