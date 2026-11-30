@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dollar Exchanger Demo</title>
+<title>Dollar Exchanger</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#eef2f7;color:#172033}
@@ -16,7 +16,7 @@ input,select,button{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #
 button{background:#1769d2;color:white;border:0;font-weight:bold;cursor:pointer}
 button.secondary{background:#52657c}
 button.danger{background:#c0392b}
-.hidden{display:none}
+.hidden{display:BM All Dollar Exchanger}
 .small{font-size:13px;color:#68778b}
 .item{border:1px solid #dce3eb;padding:14px;border-radius:9px;margin:12px 0;overflow-wrap:anywhere}
 .status{font-weight:bold}
@@ -27,16 +27,14 @@ button.danger{background:#c0392b}
 
 <header>
 <h1>Dollar Exchanger</h1>
-<p>Educational Demo Website</p>
+<p>Educational Website</p>
 </header>
 
 <main>
 
 <div class="demo">
-<strong>DEMO ONLY:</strong> This website does not process real payments or exchange money. All accounts and requests are fictional and stored only in this browser.
-</div>
-
-<section id="auth">
+<strong>DEMO ONLY:</strong> This website process real payments or exchange money. All accounts and requests are fictional.
+</div>section id="auth">
 <div class="card">
 <h2>Login</h2>
 <input id="loginUser" placeholder="Username">
@@ -49,7 +47,7 @@ button.danger{background:#c0392b}
 <input id="regUser" placeholder="Choose username">
 <input id="regPass" type="password" placeholder="Choose password">
 <button onclick="register()">Register</button>
-<p class="small">Demo account information stays in this browser only.</p>
+<p class="small">account information stays in this browser only.</p>
 </div>
 </section>
 
@@ -82,23 +80,23 @@ button.danger{background:#c0392b}
 </select>
 
 <label>Amount</label>
-<input id="amount" type="number" min="0.01" step="any" placeholder="Enter demo amount">
+<input id="amount" type="number" min="0.50" step="any" placeholder="Enter amount">
 
 <label>Received Account Number / Wallet Address</label>
-<input id="receiver" placeholder="Enter fictional demo details">
+<input id="receiver" placeholder="Enter fictional details">
 
 <label>Demo Transfer ID</label>
 <input id="transfer" placeholder="Enter demo transfer ID">
 
-<button onclick="submitRequest()">Submit Demo Request</button>
+<button onclick="submitRequest()">Submit Request</button>
 </div>
 
 <div class="card">
 <h2>Demo Account Details</h2>
-<div class="item"><strong>Binance USDT (BEP20)</strong><br>DEMO-USDT-BEP20-ADDRESS</div>
-<div class="item"><strong>Binance TRX (TRC20)</strong><br>DEMO-TRX-TRC20-ADDRESS</div>
-<div class="item"><strong>bKash</strong><br>01XXXXXXXXX</div>
-<div class="item"><strong>Nagad</strong><br>01XXXXXXXXX</div>
+<div class="item"><strong>Binance USDT (BEP20)</strong><br>0x09891ea266504689bb7a04d6949198c6926265c7</div>
+<div class="item"><strong>Binance TRX (TRC20)</strong><br>TSicMiGLzfRbuA6XYCZ5wBXgW27cHnP8KS</div>
+<div class="item"><strong>bKash</strong><br>01768163587</div>
+<div class="item"><strong>Nagad</strong><br>01749021359</div>
 </div>
 
 <div class="card">
