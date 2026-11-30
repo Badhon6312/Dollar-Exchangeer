@@ -29,11 +29,11 @@ function renderAdmin(){
  <p>Received Method: ${esc(r.to)}</p>
  <p>Amount: ${esc(r.amount)}</p>
  <p>Received Account: ${esc(r.receiver)}</p>
- <p>Demo Transfer ID: ${esc(r.transfer)}</p>
+ <p>Transfer ID: ${esc(r.transfer)}</p>
  <p>Status: <span class="status">${esc(r.status)}</span></p>
  <p class="small">${esc(r.date)}</p>
- <button onclick="changeStatus(${Number(r.id)},'Approved')">Approve Demo</button>
- <button class="reject" onclick="changeStatus(${Number(r.id)},'Rejected')">Reject Demo</button>
+ <button onclick="changeStatus(${Number(r.id)},'Approved')">Approve</button>
+ <button class="reject" onclick="changeStatus(${Number(r.id)},'Rejected')">Reject</button>
  </div>
  ).join("");
 }
