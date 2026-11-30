@@ -1,10 +1,15 @@
 
+<!--
+Dollar Exchanger - Demo
+এই কোডটি আগের Firebase project-এর জন্য।
+শুধু From / To selection এবং request details যোগ করা হয়েছে।
+-->
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dollar Exchanger Demo</title>
+<title>Dollar Exchanger</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172033}
@@ -12,21 +17,23 @@ header{background:#142d4e;color:white;padding:20px;text-align:center}
 main{max-width:750px;margin:22px auto;padding:12px}
 .card{background:white;padding:20px;border-radius:14px;margin-bottom:16px;box-shadow:0 3px 14px #00000010}
 h2{margin-top:0;color:#17365d}
-input,button{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #ccd5df;font-size:15px}
+input,select,button{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #ccd5df;font-size:15px}
 button{background:#1765c1;color:white;border:0;font-weight:bold;cursor:pointer}
 button.secondary{background:#475569}
 button.danger{background:#c0392b}
-small{color:#64748b}
 .hidden{display:none}
 .request{border:1px solid #dce3ec;border-radius:10px;padding:12px;margin:12px 0;overflow-wrap:anywhere}
 .request img{width:100%;max-width:260px;display:block;border-radius:8px;margin:10px 0}
 .status{font-weight:bold;color:#1765c1}
+small{color:#64748b}
+.exchange-box{background:#f1f5f9;padding:12px;border-radius:10px;margin:10px 0}
 </style>
 </head>
 <body>
+
 <header>
 <h1>Dollar Exchanger</h1>
-<p>Educational Demo Website</p>
+<p>Exchange Demo Platform</p>
 </header>
 
 <main>
@@ -44,22 +51,44 @@ small{color:#64748b}
 <p id="welcome"></p>
 <button class="secondary" onclick="logout()">Logout</button>
 
-<h2>Demo Request</h2>
-<small>এটি শুধু পরীক্ষামূলক অনুরোধ। এখানে আসল টাকা বা পেমেন্টের তথ্য দেবে না।</small>
-<input id="demoAmount" type="number" min="1" placeholder="Demo amount">
-<label>নমুনা ছবি নির্বাচন করো:</label>
+<h2>Exchange Request</h2>
+<small>এটি শুধুমাত্র পরীক্ষামূলক ডেমো। বাস্তব লেনদেন নয়।</small>
+
+<div class="exchange-box">
+<label><b>FROM — আপনি যেখান থেকে পাঠাবেন</b></label>
+<select id="fromCurrency">
+<option value="Binance USDT">Binance USDT</option>
+<option value="USD">USD</option>
+<option value="RUB">Russian Ruble (RUB)</option>
+</select>
+
+<label><b>TO — আপনি যেখানে গ্রহণ করবেন</b></label>
+<select id="toCurrency">
+<option value="bKash">bKash</option>
+<option value="Nagad">Nagad</option>
+<option value="Rocket">Rocket</option>
+<option value="Bank Transfer">Bank Transfer</option>
+</select>
+
+<label><b>Amount</b></label>
+<input id="demoAmount" type="number" min="0.01" step="any" placeholder="Enter demo amount">
+
+<p id="exchangeSummary">আপনার Exchange নির্বাচন করুন।</p>
+</div>
+
+<label><b>নমুনা ছবি নির্বাচন করুন</b></label>
 <input id="proofFile" type="file" accept="image/*">
 <img id="preview" class="hidden" style="width:100%;max-width:250px;border-radius:8px">
+
 <button onclick="submitRequest()">Submit Demo Request</button>
 <p id="requestMsg"></p>
 
-<h2>My Demo Requests</h2>
+<h2>My Requests</h2>
 <div id="myRequests"></div>
 </section>
 
 <section class="card hidden" id="admin">
 <h2>Admin Dashboard</h2>
-<p>Demo requests management</p>
 <button class="secondary" onclick="logout()">Logout</button>
 <div id="allRequests"></div>
 </section>
@@ -76,7 +105,7 @@ import {
 
 import {
  getFirestore, collection, addDoc, query, where,
- getDocs, orderBy, doc, updateDoc, serverTimestamp
+ getDocs, doc, updateDoc, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -97,108 +126,123 @@ const db = getFirestore(app);
 
 let currentImage = "";
 
-window.register = async () => {
- try {
-  await createUserWithEmailAndPassword(
-   auth, email.value.trim(), password.value
-  );
-  authMsg.textContent = "Account created!";
- } catch(e) {
-  authMsg.textContent = e.message;
- }
-};
-
-window.login = async () => {
- try {
-  await signInWithEmailAndPassword(
-   auth, email.value.trim(), password.value
-  );
-  authMsg.textContent = "Login successful!";
- } catch(e) {
-  authMsg.textContent = e.message;
- }
-};
-
-window.logout = () => signOut(auth);
-
-proofFile.addEventListener("change", async () => {
- const file = proofFile.files[0];
- if (!file) return;
-
- if (!file.type.startsWith("image/")) {
-  alert("Please select an image.");
-  proofFile.value = "";
-  return;
- }
-
- try {
-  const image = await createImageBitmap(file);
-  const canvas = document.createElement("canvas");
-
-  const maxSide = 700;
-  const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
-  canvas.width = Math.round(image.width * scale);
-  canvas.height = Math.round(image.height * scale);
-
-  const ctx = canvas.getContext("2d");
-  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-
-  currentImage = canvas.toDataURL("image/jpeg", 0.55);
-
-  if (currentImage.length > 350000) {
-   currentImage = canvas.toDataURL("image/jpeg", 0.35);
-  }
-
-  if (currentImage.length > 450000) {
-   currentImage = "";
-   alert("ছবিটি আরও ছোট করে নির্বাচন করো।");
-   return;
-  }
-
-  preview.src = currentImage;
-  preview.classList.remove("hidden");
- } catch(e) {
-  currentImage = "";
-  alert("ছবিটি পড়া যায়নি। অন্য ছবি চেষ্টা করো।");
- }
-});
-
-window.submitRequest = async () => {
- const user = auth.currentUser;
- if (!user) return alert("আগে Login করো।");
-
- const amount = Number(demoAmount.value);
- if (!amount || amount <= 0) return alert("Demo amount দাও।");
- if (!currentImage) return alert("একটি নমুনা ছবি নির্বাচন করো।");
-
- try {
-  await addDoc(collection(db, "exchangeRequests"), {
-   userId: user.uid,
-   email: user.email,
-   amount: amount,
-   proofImage: currentImage,
-   status: "Pending",
-   createdAt: serverTimestamp()
-  });
-
-  requestMsg.textContent = "Demo request submitted!";
-  demoAmount.value = "";
-  proofFile.value = "";
-  preview.src = "";
-  preview.classList.add("hidden");
-  currentImage = "";
-
-  await loadMyRequests();
- } catch(e) {
-  requestMsg.textContent = "Error: " + e.message;
- }
-};
+const $ = id => document.getElementById(id);
 
 function safeText(value) {
  const el = document.createElement("span");
  el.textContent = String(value ?? "");
  return el.innerHTML;
 }
+
+function updateSummary() {
+ const from = $("fromCurrency").value;
+ const to = $("toCurrency").value;
+ const amount = $("demoAmount").value;
+
+ $("exchangeSummary").textContent =
+  `From: ${from} → To: ${to} | Demo Amount: ${amount || "Not entered"}`;
+}
+
+$("fromCurrency").addEventListener("change", updateSummary);
+$("toCurrency").addEventListener("change", updateSummary);
+$("demoAmount").addEventListener("input", updateSummary);
+
+window.register = async () => {
+ try {
+  await createUserWithEmailAndPassword(
+   auth, $("email").value.trim(), $("password").value
+  );
+  $("authMsg").textContent = "Account created!";
+ } catch(e) {
+  $("authMsg").textContent = e.message;
+ }
+};
+
+window.login = async () => {
+ try {
+  await signInWithEmailAndPassword(
+   auth, $("email").value.trim(), $("password").value
+  );
+  $("authMsg").textContent = "Login successful!";
+ } catch(e) {
+  $("authMsg").textContent = e.message;
+ }
+};
+
+window.logout = () => signOut(auth);
+
+$("proofFile").addEventListener("change", async () => {
+ const file = $("proofFile").files[0];
+ if (!file) return;
+
+ if (!file.type.startsWith("image/")) {
+  alert("Please select an image.");
+  $("proofFile").value = "";
+  return;
+ }
+
+ try {
+  const image = await createImageBitmap(file);
+  const canvas = document.createElement("canvas");
+  const maxSide = 700;
+  const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+
+  canvas.width = Math.round(image.width * scale);
+  canvas.height = Math.round(image.height * scale);
+
+  canvas.getContext("2d").drawImage(
+   image, 0, 0, canvas.width, canvas.height
+  );
+
+  currentImage = canvas.toDataURL("image/jpeg", 0.55);
+
+  if (currentImage.length > 450000) {
+   currentImage = "";
+   alert("ছবিটি আরও ছোট করে নির্বাচন করুন।");
+   return;
+  }
+
+  $("preview").src = currentImage;
+  $("preview").classList.remove("hidden");
+ } catch(e) {
+  currentImage = "";
+  alert("ছবিটি পড়া যায়নি।");
+ }
+});
+
+window.submitRequest = async () => {
+ const user = auth.currentUser;
+ if (!user) return alert("আগে Login করুন।");
+
+ const amount = Number($("demoAmount").value);
+ if (!amount || amount <= 0) return alert("Amount লিখুন।");
+ if (!currentImage) return alert("একটি Demo ছবি নির্বাচন করুন।");
+
+ try {
+  await addDoc(collection(db, "exchangeRequests"), {
+   userId: user.uid,
+   email: user.email,
+   fromCurrency: $("fromCurrency").value,
+   toCurrency: $("toCurrency").value,
+   amount: amount,
+   proofImage: currentImage,
+   status: "Pending",
+   createdAt: serverTimestamp()
+  });
+
+  $("requestMsg").textContent = "Demo request submitted!";
+  $("demoAmount").value = "";
+  $("proofFile").value = "";
+  $("preview").src = "";
+  $("preview").classList.add("hidden");
+  currentImage = "";
+  updateSummary();
+
+  await loadMyRequests();
+ } catch(e) {
+  $("requestMsg").textContent = "Error: " + e.message;
+ }
+};
 
 async function loadMyRequests() {
  const user = auth.currentUser;
@@ -210,40 +254,58 @@ async function loadMyRequests() {
  );
 
  const snap = await getDocs(q);
- myRequests.innerHTML = "";
+ $("myRequests").innerHTML = "";
 
  snap.forEach(item => {
   const d = item.data();
   const div = document.createElement("div");
   div.className = "request";
+
   div.innerHTML = `
-   <b>Demo Amount:</b> ${safeText(d.amount)}<br>
+   <b>From:</b> ${safeText(d.fromCurrency)}<br>
+   <b>To:</b> ${safeText(d.toCurrency)}<br>
+   <b>Amount:</b> ${safeText(d.amount)}<br>
    <b>Status:</b> <span class="status">${safeText(d.status)}</span>
-   <img src="${d.proofImage}" alt="Demo image">
   `;
-  myRequests.appendChild(div);
+
+  if (typeof d.proofImage === "string" &&
+      d.proofImage.startsWith("data:image/")) {
+   const img = document.createElement("img");
+   img.src = d.proofImage;
+   img.alt = "Demo image";
+   div.appendChild(img);
+  }
+
+  $("myRequests").appendChild(div);
  });
 }
 
 async function loadAdminRequests() {
  const snap = await getDocs(collection(db, "exchangeRequests"));
- allRequests.innerHTML = "";
+ $("allRequests").innerHTML = "";
 
  snap.forEach(item => {
   const d = item.data();
   const div = document.createElement("div");
   div.className = "request";
 
-  const img = document.createElement("img");
-  img.src = d.proofImage;
-  img.alt = "Demo image";
-
   const info = document.createElement("div");
   info.innerHTML = `
    <b>Email:</b> ${safeText(d.email)}<br>
-   <b>Demo Amount:</b> ${safeText(d.amount)}<br>
+   <b>From:</b> ${safeText(d.fromCurrency || "Old request")}<br>
+   <b>To:</b> ${safeText(d.toCurrency || "Old request")}<br>
+   <b>Amount:</b> ${safeText(d.amount)}<br>
    <b>Status:</b> ${safeText(d.status)}<br>
   `;
+  div.appendChild(info);
+
+  if (typeof d.proofImage === "string" &&
+      d.proofImage.startsWith("data:image/")) {
+   const img = document.createElement("img");
+   img.src = d.proofImage;
+   img.alt = "Demo image";
+   div.appendChild(img);
+  }
 
   const approve = document.createElement("button");
   approve.textContent = "Approve Demo";
@@ -254,8 +316,8 @@ async function loadAdminRequests() {
   reject.className = "danger";
   reject.onclick = () => changeStatus(item.id, "Rejected");
 
-  div.append(info, img, approve, reject);
-  allRequests.appendChild(div);
+  div.append(approve, reject);
+  $("allRequests").appendChild(div);
  });
 }
 
@@ -269,20 +331,18 @@ window.changeStatus = async (id, status) => {
 };
 
 onAuthStateChanged(auth, async user => {
- auth.classList?.add?.("hidden");
-
- document.getElementById("auth").classList.toggle("hidden", !!user);
- document.getElementById("dashboard").classList.add("hidden");
- document.getElementById("admin").classList.add("hidden");
+ $("auth").classList.toggle("hidden", !!user);
+ $("dashboard").classList.add("hidden");
+ $("admin").classList.add("hidden");
 
  if (!user) return;
 
  if (user.uid === ADMIN_UID) {
-  document.getElementById("admin").classList.remove("hidden");
+  $("admin").classList.remove("hidden");
   await loadAdminRequests();
  } else {
-  document.getElementById("dashboard").classList.remove("hidden");
-  welcome.textContent = "Logged in: " + user.email;
+  $("dashboard").classList.remove("hidden");
+  $("welcome").textContent = "Logged in: " + user.email;
   await loadMyRequests();
  }
 });
