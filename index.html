@@ -322,3 +322,15 @@ if(localStorage.getItem("dx_current"))showPanel();
 </script>
 </body>
 </html>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://yrvxqqscxksgdwrykjla.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fDNgZG-xiRID9I1IWsi7rg_6raMeeE3";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+</script>
