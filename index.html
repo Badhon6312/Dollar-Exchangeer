@@ -120,20 +120,20 @@ button.danger{background:#c0392b}
 </main>
 
 <script>
-const ADMIN = "admin";
-const ADMIN_PASS = "demo123";
+const ADMIN = "BM Badhon";
+const ADMIN_PASS = "Badhon63587@@";
 
 function getAccounts(){
- return JSON.parse(localStorage.getItem("demoAccounts") || "[]");
+ return JSON.parse(localStorage.getItem("Accounts") || "[]");
 }
 function saveAccounts(data){
- localStorage.setItem("demoAccounts",JSON.stringify(data));
+ localStorage.setItem("Accounts",JSON.stringify(data));
 }
 function getRequests(){
- return JSON.parse(localStorage.getItem("demoRequests") || "[]");
+ return JSON.parse(localStorage.getItem("Requests") || "[]");
 }
 function saveRequests(data){
- localStorage.setItem("demoRequests",JSON.stringify(data));
+ localStorage.setItem("Requests",JSON.stringify(data));
 }
 function safe(value){
  return String(value).replace(/[&<>"']/g,c=>({
@@ -161,18 +161,18 @@ function login(){
  const u=document.getElementById("loginUser").value.trim();
  const p=document.getElementById("loginPass").value;
  if(u.toLowerCase()===ADMIN && p===ADMIN_PASS){
-  localStorage.setItem("demoCurrentUser",ADMIN);
+  localStorage.setItem("CurrentUser",ADMIN);
   showDashboard();
   return;
  }
  const account=getAccounts().find(a=>a.username.toLowerCase()===u.toLowerCase() && a.password===p);
  if(!account){alert("Incorrect username or password");return;}
- localStorage.setItem("demoCurrentUser",account.username);
+ localStorage.setItem("CurrentUser",account.username);
  showDashboard();
 }
 
 function showDashboard(){
- const user=localStorage.getItem("demoCurrentUser");
+ const user=localStorage.getItem("CurrentUser");
  if(!user)return;
  document.getElementById("auth").classList.add("hidden");
  if(user===ADMIN){
@@ -188,12 +188,12 @@ function showDashboard(){
 }
 
 function logout(){
- localStorage.removeItem("demoCurrentUser");
+ localStorage.removeItem("CurrentUser");
  location.reload();
 }
 
 function submitRequest(){
- const user=localStorage.getItem("demoCurrentUser");
+ const user=localStorage.getItem("CurrentUser");
  const from=document.getElementById("from").value;
  const to=document.getElementById("to").value;
  const amount=document.getElementById("amount").value;
@@ -224,7 +224,7 @@ function submitRequest(){
  });
  saveRequests(requests);
 
- alert("Demo request submitted!");
+ alert("Request submitted!");
  ["from","to","amount","receiver","transfer"].forEach(id=>{
   document.getElementById(id).value="";
  });
@@ -232,10 +232,10 @@ function submitRequest(){
 }
 
 function renderHistory(){
- const user=localStorage.getItem("demoCurrentUser");
+ const user=localStorage.getItem("CurrentUser");
  const list=getRequests().filter(r=>r.username===user);
  const box=document.getElementById("myHistory");
- if(!list.length){box.innerHTML="<p>No demo requests yet.</p>";return;}
+ if(!list.length){box.innerHTML="<p>requests yet.</p>";return;}
  box.innerHTML=list.map(r=>`
  <div class="item">
  <strong>Request #${safe(r.id)}</strong>
@@ -243,7 +243,7 @@ function renderHistory(){
  <p>Received Method: ${safe(r.to)}</p>
  <p>Amount: ${safe(r.amount)}</p>
  <p>Received Account: ${safe(r.receiver)}</p>
- <p>Demo Transfer ID: ${safe(r.transfer)}</p>
+ <p>Transfer ID: ${safe(r.transfer)}</p>
  <p>Status: <span class="status">${safe(r.status)}</span></p>
  <p class="small">${safe(r.date)}</p>
  </div>`).join("");
@@ -252,7 +252,7 @@ function renderHistory(){
 function renderAdmin(){
  const list=getRequests();
  const box=document.getElementById("allRequests");
- if(!list.length){box.innerHTML="<p>No demo requests found.</p>";return;}
+ if(!list.length){box.innerHTML="<p>No requests found.</p>";return;}
  box.innerHTML=list.map(r=>`
  <div class="item">
  <strong>Request #${safe(r.id)}</strong>
@@ -261,11 +261,11 @@ function renderAdmin(){
  <p>Received Method: ${safe(r.to)}</p>
  <p>Amount: ${safe(r.amount)}</p>
  <p>Received Account: ${safe(r.receiver)}</p>
- <p>Demo Transfer ID: ${safe(r.transfer)}</p>
+ <p>Transfer ID: ${safe(r.transfer)}</p>
  <p>Status: <span class="status">${safe(r.status)}</span></p>
  <p class="small">${safe(r.date)}</p>
- <button onclick="changeStatus(${Number(r.id)},'Approved')">Approve Demo</button>
- <button class="danger" onclick="changeStatus(${Number(r.id)},'Rejected')">Reject Demo</button>
+ <button onclick="changeStatus(${Number(r.id)},'Approved')">Approve</button>
+ <button class="danger" onclick="changeStatus(${Number(r.id)},'Rejected')">Reject</button>
  </div>`).join("");
 }
 
@@ -278,7 +278,7 @@ function changeStatus(id,status){
  renderAdmin();
 }
 
-if(localStorage.getItem("demoCurrentUser"))showDashboard();
+if(localStorage.getItem("CurrentUser"))showDashboard();
 </script>
 </body>
 </html>
