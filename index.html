@@ -3,61 +3,78 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dollar Exchanger Demo</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px;text-align:center;background:#14243b;color:#4de0ad;font-size:25px;font-weight:bold}
-main{max-width:700px;margin:20px auto;padding:12px}
-.card{background:#17263c;padding:20px;border-radius:14px;margin-bottom:16px}
-h2{color:#4de0ad;margin-top:0}
-input,select{width:100%;padding:13px;margin:8px 0 14px;background:#0c192c;color:white;border:1px solid #344963;border-radius:8px}
-button{width:100%;padding:13px;background:#12a879;color:white;border:0;border-radius:8px;font-weight:bold;margin:5px 0;cursor:pointer}
-.secondary{background:#344963}
-.reject{background:#bb4141}
+body{margin:0;font-family:Arial;background:#eef2f7;color:#172033}
+header{background:#102b50;color:white;padding:18px;text-align:center}
+main{max-width:850px;margin:20px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 14px #0001}
+h2{margin-top:0;color:#173b68}
+input,select,button{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccd5e0;border-radius:8px;font-size:15px}
+button{background:#1769d2;color:white;border:0;font-weight:bold;cursor:pointer}
+button.secondary{background:#52657c}
+button.danger{background:#c0392b}
 .hidden{display:none}
-.item{background:#0d1a2c;padding:14px;border-radius:9px;margin:12px 0;overflow-wrap:anywhere}
-small{color:#afc0d2}
-.method{padding:12px;background:#0d1a2c;border-radius:9px;margin:10px 0}
-.badge{color:#4de0ad;font-weight:bold;overflow-wrap:anywhere}
+.small{font-size:13px;color:#68778b}
+.item{border:1px solid #dce3eb;padding:14px;border-radius:9px;margin:12px 0;overflow-wrap:anywhere}
+.status{font-weight:bold}
+.demo{background:#fff4d6;padding:12px;border-radius:8px;font-size:13px;color:#755500}
 </style>
 </head>
 <body>
-<header>Dollar Exchanger</header>
+
+<header>
+<h1>Dollar Exchanger</h1>
+<p>Educational Demo Website</p>
+</header>
+
 <main>
 
-<div class="card" id="auth">
-<h2>Welcome</h2>
-<label>Username</label>
-<input id="username" placeholder="Enter username">
-<label>Password</label>
-<input id="password" type="password" placeholder="Enter password">
-<button onclick="register()">Create Account</button>
-<button class="secondary" onclick="login()">Login</button>
-<small>Educational demo only.</small>
+<div class="demo">
+<strong>DEMO ONLY:</strong> This website does not process real payments or exchange money. All accounts and requests are fictional and stored only in this browser.
 </div>
 
-<div id="dashboard" class="hidden">
+<section id="auth">
+<div class="card">
+<h2>Login</h2>
+<input id="loginUser" placeholder="Username">
+<input id="loginPass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<div class="card">
+<h2>Create Account</h2>
+<input id="regUser" placeholder="Choose username">
+<input id="regPass" type="password" placeholder="Choose password">
+<button onclick="register()">Register</button>
+<p class="small">Demo account information stays in this browser only.</p>
+</div>
+</section>
+
+<section id="dashboard" class="hidden">
 <div class="card">
 <h2>User Dashboard</h2>
-Welcome, <b id="userName"></b>
+<p>Welcome, <strong id="welcome"></strong></p>
 <button class="secondary" onclick="logout()">Logout</button>
 </div>
 
 <div class="card">
 <h2>New Demo Request</h2>
 
-<label>From</label>
+<label>From Method</label>
 <select id="from">
+<option value="">Select From Method</option>
 <option>Binance USDT (BEP20)</option>
 <option>Binance TRX (TRC20)</option>
 <option>bKash</option>
 <option>Nagad</option>
 </select>
 
-<label>To</label>
+<label>To / Received Method</label>
 <select id="to">
+<option value="">Select Received Method</option>
 <option>Binance USDT (BEP20)</option>
 <option>Binance TRX (TRC20)</option>
 <option>bKash</option>
@@ -65,188 +82,205 @@ Welcome, <b id="userName"></b>
 </select>
 
 <label>Amount</label>
-<input id="amount" type="number" min="1" placeholder="Enter demo amount">
+<input id="amount" type="number" min="0.01" step="any" placeholder="Enter demo amount">
 
-<h2>Demo Account Details</h2>
-<div class="method">
-<b>Binance USDT (BEP20)</b><br>
-<span class="badge">DEMO-USDT-BEP20-ADDRESS</span>
-</div>
-<div class="method">
-<b>Binance TRX (TRC20)</b><br>
-<span class="badge">DEMO-TRX-TRC20-ADDRESS</span>
-</div>
-<div class="method">
-<b>bKash</b><br>
-<span class="badge">01XXXXXXXXX</span>
-</div>
-<div class="method">
-<b>Nagad</b><br>
-<span class="badge">01XXXXXXXXX</span>
-</div>
-
-<h2>Receiver Details</h2>
-<label>Which Account Will Receive?</label>
-<select id="receiverMethod">
-<option value="">Select Receiver Method</option>
-<option>bKash</option>
-<option>Nagad</option>
-<option>Binance USDT (BEP20)</option>
-<option>Binance TRX (TRC20)</option>
-</select>
-
-<label>Receiver Number / Wallet Address</label>
-<input id="receiver" placeholder="Enter sample receiver number or address">
+<label>Received Account Number / Wallet Address</label>
+<input id="receiver" placeholder="Enter fictional demo details">
 
 <label>Demo Transfer ID</label>
-<input id="transfer" placeholder="Enter sample/demo transfer ID">
+<input id="transfer" placeholder="Enter demo transfer ID">
 
 <button onclick="submitRequest()">Submit Demo Request</button>
-<small>Use fictional sample information only. No real payments are processed.</small>
+</div>
+
+<div class="card">
+<h2>Demo Account Details</h2>
+<div class="item"><strong>Binance USDT (BEP20)</strong><br>DEMO-USDT-BEP20-ADDRESS</div>
+<div class="item"><strong>Binance TRX (TRC20)</strong><br>DEMO-TRX-TRC20-ADDRESS</div>
+<div class="item"><strong>bKash</strong><br>01XXXXXXXXX</div>
+<div class="item"><strong>Nagad</strong><br>01XXXXXXXXX</div>
 </div>
 
 <div class="card">
 <h2>My Request History</h2>
-<div id="history"></div>
+<div id="myHistory"></div>
 </div>
+</section>
 
-<div class="card hidden" id="adminPanel">
+<section id="adminPanel" class="hidden">
+<div class="card">
 <h2>Admin Dashboard</h2>
-<div id="requests"></div>
+<p>Demo administrator panel</p>
+<button class="secondary" onclick="logout()">Logout</button>
 </div>
+<div class="card">
+<h2>All Demo Requests</h2>
+<div id="allRequests"></div>
 </div>
+</section>
+
 </main>
 
 <script>
-const ADMIN="admin";
-let user="";
+const ADMIN = "admin";
+const ADMIN_PASS = "demo123";
 
-function accounts(){
-return JSON.parse(localStorage.getItem("demoAccounts")||"{}");
+function getAccounts(){
+ return JSON.parse(localStorage.getItem("demoAccounts") || "[]");
+}
+function saveAccounts(data){
+ localStorage.setItem("demoAccounts",JSON.stringify(data));
 }
 function getRequests(){
-return JSON.parse(localStorage.getItem("demoRequests")||"[]");
+ return JSON.parse(localStorage.getItem("demoRequests") || "[]");
 }
 function saveRequests(data){
-localStorage.setItem("demoRequests",JSON.stringify(data));
+ localStorage.setItem("demoRequests",JSON.stringify(data));
 }
+function safe(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
 function register(){
-let u=document.getElementById("username").value.trim();
-let p=document.getElementById("password").value;
-if(!u||!p){alert("Enter username and password");return;}
-let a=accounts();
-if(u.toLowerCase()===ADMIN||a[u]){
-alert("Username unavailable");return;
+ const u=document.getElementById("regUser").value.trim();
+ const p=document.getElementById("regPass").value;
+ if(!u || !p){alert("Enter username and password");return;}
+ if(u.toLowerCase()===ADMIN){alert("This username is reserved");return;}
+ const accounts=getAccounts();
+ if(accounts.some(a=>a.username.toLowerCase()===u.toLowerCase())){
+  alert("Username already exists");return;
+ }
+ accounts.push({username:u,password:p});
+ saveAccounts(accounts);
+ alert("Demo account created. Please login.");
+ document.getElementById("regUser").value="";
+ document.getElementById("regPass").value="";
 }
-a[u]=p;
-localStorage.setItem("demoAccounts",JSON.stringify(a));
-alert("Demo account created. Now login.");
-}
+
 function login(){
-let u=document.getElementById("username").value.trim();
-let p=document.getElementById("password").value;
-if(!u||!p){alert("Enter username and password");return;}
-if(u.toLowerCase()===ADMIN){
-if(p!=="demo123"){alert("Wrong demo admin password");return;}
-}else if(accounts()[u]!==p){
-alert("Account not found or password incorrect. Register first.");return;
+ const u=document.getElementById("loginUser").value.trim();
+ const p=document.getElementById("loginPass").value;
+ if(u.toLowerCase()===ADMIN && p===ADMIN_PASS){
+  localStorage.setItem("demoCurrentUser",ADMIN);
+  showDashboard();
+  return;
+ }
+ const account=getAccounts().find(a=>a.username.toLowerCase()===u.toLowerCase() && a.password===p);
+ if(!account){alert("Incorrect username or password");return;}
+ localStorage.setItem("demoCurrentUser",account.username);
+ showDashboard();
 }
-user=u;
-localStorage.setItem("demoCurrentUser",user);
-showDashboard();
-}
+
 function showDashboard(){
-document.getElementById("auth").classList.add("hidden");
-document.getElementById("dashboard").classList.remove("hidden");
-document.getElementById("userName").textContent=user;
-document.getElementById("adminPanel").classList.toggle("hidden",user.toLowerCase()!==ADMIN);
-render();
+ const user=localStorage.getItem("demoCurrentUser");
+ if(!user)return;
+ document.getElementById("auth").classList.add("hidden");
+ if(user===ADMIN){
+  document.getElementById("adminPanel").classList.remove("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+  renderAdmin();
+ }else{
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("adminPanel").classList.add("hidden");
+  document.getElementById("welcome").textContent=user;
+  renderHistory();
+ }
 }
+
 function logout(){
-user="";
-localStorage.removeItem("demoCurrentUser");
-document.getElementById("dashboard").classList.add("hidden");
-document.getElementById("auth").classList.remove("hidden");
+ localStorage.removeItem("demoCurrentUser");
+ location.reload();
 }
+
 function submitRequest(){
-let amount=Number(document.getElementById("amount").value);
-let transfer=document.getElementById("transfer").value.trim();
-let receiver=document.getElementById("receiver").value.trim();
-let receiverMethod=document.getElementById("receiverMethod").value;
-let from=document.getElementById("from").value;
-let to=document.getElementById("to").value;
+ const user=localStorage.getItem("demoCurrentUser");
+ const from=document.getElementById("from").value;
+ const to=document.getElementById("to").value;
+ const amount=document.getElementById("amount").value;
+ const receiver=document.getElementById("receiver").value.trim();
+ const transfer=document.getElementById("transfer").value.trim();
 
-if(from===to){alert("Choose different From and To methods");return;}
-if(!amount||amount<=0||!transfer||!receiver||!receiverMethod){
-alert("Complete all demo fields");return;
+ if(!from || !to || !amount || !receiver || !transfer){
+  alert("Please complete all fields");return;
+ }
+ if(from===to){
+  alert("From and Received Method cannot be the same");return;
+ }
+ if(Number(amount)<=0 || !Number.isFinite(Number(amount))){
+  alert("Enter a valid demo amount");return;
+ }
+
+ const requests=getRequests();
+ requests.unshift({
+  id:Date.now(),
+  username:user,
+  from:from,
+  to:to,
+  amount:amount,
+  receiver:receiver,
+  transfer:transfer,
+  status:"Pending",
+  date:new Date().toLocaleString()
+ });
+ saveRequests(requests);
+
+ alert("Demo request submitted!");
+ ["from","to","amount","receiver","transfer"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+ renderHistory();
 }
 
-let data=getRequests();
-data.unshift({
-id:"DEMO-"+Date.now(),
-user:user,
-from:from,
-to:to,
-amount:amount,
-receiverMethod:receiverMethod,
-receiver:receiver,
-transfer:transfer,
-status:"Pending"
-});
-saveRequests(data);
+function renderHistory(){
+ const user=localStorage.getItem("demoCurrentUser");
+ const list=getRequests().filter(r=>r.username===user);
+ const box=document.getElementById("myHistory");
+ if(!list.length){box.innerHTML="<p>No demo requests yet.</p>";return;}
+ box.innerHTML=list.map(r=>`
+ <div class="item">
+ <strong>Request #${safe(r.id)}</strong>
+ <p>From: ${safe(r.from)}</p>
+ <p>Received Method: ${safe(r.to)}</p>
+ <p>Amount: ${safe(r.amount)}</p>
+ <p>Received Account: ${safe(r.receiver)}</p>
+ <p>Demo Transfer ID: ${safe(r.transfer)}</p>
+ <p>Status: <span class="status">${safe(r.status)}</span></p>
+ <p class="small">${safe(r.date)}</p>
+ </div>`).join("");
+}
 
-document.getElementById("amount").value="";
-document.getElementById("receiver").value="";
-document.getElementById("transfer").value="";
-document.getElementById("receiverMethod").value="";
-alert("Demo request submitted!");
-render();
+function renderAdmin(){
+ const list=getRequests();
+ const box=document.getElementById("allRequests");
+ if(!list.length){box.innerHTML="<p>No demo requests found.</p>";return;}
+ box.innerHTML=list.map(r=>`
+ <div class="item">
+ <strong>Request #${safe(r.id)}</strong>
+ <p>User: ${safe(r.username)}</p>
+ <p>From: ${safe(r.from)}</p>
+ <p>Received Method: ${safe(r.to)}</p>
+ <p>Amount: ${safe(r.amount)}</p>
+ <p>Received Account: ${safe(r.receiver)}</p>
+ <p>Demo Transfer ID: ${safe(r.transfer)}</p>
+ <p>Status: <span class="status">${safe(r.status)}</span></p>
+ <p class="small">${safe(r.date)}</p>
+ <button onclick="changeStatus(${Number(r.id)},'Approved')">Approve Demo</button>
+ <button class="danger" onclick="changeStatus(${Number(r.id)},'Rejected')">Reject Demo</button>
+ </div>`).join("");
 }
-function safe(s){
-return String(s).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
-function render(){
-let data=getRequests();
-document.getElementById("history").innerHTML=
-data.filter(x=>x.user===user).map(x=>`
-<div class="item">
-<b>${safe(x.id)}</b><br>
-From: ${safe(x.from)}<br>
-To: ${safe(x.to)}<br>
-Amount: ${x.amount}<br>
-Receiver Method: ${safe(x.receiverMethod)}<br>
-Receiver Address: ${safe(x.receiver)}<br>
-Demo Transfer ID: ${safe(x.transfer)}<br>
-Status: <b>${safe(x.status)}</b>
-</div>`).join("")||"<small>No requests yet.</small>";
 
-if(user.toLowerCase()===ADMIN){
-document.getElementById("requests").innerHTML=
-data.map(x=>`
-<div class="item">
-<b>${safe(x.id)}</b><br>
-User: ${safe(x.user)}<br>
-From: ${safe(x.from)}<br>
-To: ${safe(x.to)}<br>
-Amount: ${x.amount}<br>
-Receiver Method: ${safe(x.receiverMethod)}<br>
-Receiver Address: ${safe(x.receiver)}<br>
-Demo Transfer ID: ${safe(x.transfer)}<br>
-Status: ${safe(x.status)}
-<button onclick="setStatus('${x.id}','Approved')">Approve</button>
-<button class="reject" onclick="setStatus('${x.id}','Rejected')">Reject</button>
-</div>`).join("")||"<small>No requests yet.</small>";
+function changeStatus(id,status){
+ const requests=getRequests();
+ const request=requests.find(r=>r.id===id);
+ if(!request)return;
+ request.status=status;
+ saveRequests(requests);
+ renderAdmin();
 }
-}
-function setStatus(id,status){
-let data=getRequests();
-let item=data.find(x=>x.id===id);
-if(item){item.status=status;saveRequests(data);render();}
-}
-let saved=localStorage.getItem("demoCurrentUser");
-if(saved){user=saved;showDashboard();}
+
+if(localStorage.getItem("demoCurrentUser"))showDashboard();
 </script>
 </body>
 </html>
