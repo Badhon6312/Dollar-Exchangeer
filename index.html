@@ -18,20 +18,20 @@ header{
  background:#102b50;
  color:white;
  text-align:center;
- padding:22px 12px
+ padding:24px 12px
 }
 header h1{margin:0 0 7px}
-main{max-width:850px;margin:25px auto;padding:12px}
+main{max-width:900px;margin:22px auto;padding:12px}
 .card{
  background:white;
- padding:22px;
+ padding:20px;
  border-radius:14px;
  margin-bottom:18px;
  box-shadow:0 4px 15px #0000000d
 }
 h2{color:#173b68;margin-top:0}
-label{display:block;font-weight:bold;margin-top:12px}
-input{
+label{display:block;font-weight:bold;margin-top:10px}
+input,select,textarea{
  width:100%;
  padding:13px;
  margin:7px 0 13px;
@@ -39,6 +39,7 @@ input{
  border-radius:8px;
  font-size:15px
 }
+textarea{min-height:100px;resize:vertical}
 button{
  width:100%;
  padding:13px;
@@ -49,10 +50,11 @@ button{
  font-weight:bold;
  font-size:15px;
  cursor:pointer;
- margin:6px 0
+ margin:5px 0
 }
+button:disabled{opacity:.6;cursor:not-allowed}
 .secondary{background:#52657c}
-.hidden{display:none}
+.hidden{display:none!important}
 .notice{
  background:#fff4d6;
  color:#745400;
@@ -75,9 +77,25 @@ button{
  border:1px solid #dce3eb;
  border-radius:10px;
  padding:14px;
- margin:12px 0
+ margin:12px 0;
+ overflow-wrap:anywhere
 }
 .small{font-size:12px;color:#68778b}
+.status{font-weight:bold;color:#1769d2}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px
+}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr}
+}
+footer{
+ text-align:center;
+ color:#68778b;
+ padding:20px;
+ font-size:12px
+}
 </style>
 </head>
 
@@ -85,27 +103,29 @@ button{
 
 <header>
 <h1>Dollar Exchanger</h1>
-<p>Educational Website Demo</p>
+<p>Simple Exchange Website Demo</p>
 </header>
 
 <main>
 
 <div class="notice">
 <strong>EDUCATIONAL DEMO ONLY</strong><br>
-This website is for learning purposes. It does not process real payments, exchange money or cryptocurrency.
+This website is for learning and demonstration.
+It does not exchange real money, process payments,
+or handle cryptocurrency transfers.
 </div>
 
 <div id="message" class="message"></div>
 
-<!-- AUTH SECTION -->
+<!-- AUTH -->
 <section id="auth">
 
 <div class="card">
 <h2>Create Account</h2>
 
 <label>Username</label>
-<input id="regUsername" type="text"
-placeholder="Choose username" maxlength="30">
+<input id="regUsername" maxlength="30"
+placeholder="Choose username">
 
 <label>Email Address</label>
 <input id="regEmail" type="email"
@@ -113,7 +133,7 @@ placeholder="Enter your email">
 
 <label>Password</label>
 <input id="regPassword" type="password"
-placeholder="Choose password" minlength="8">
+minlength="8" placeholder="At least 8 characters">
 
 <button id="registerBtn" onclick="register()">
 Create Account
@@ -131,9 +151,7 @@ placeholder="Enter your email">
 <input id="loginPassword" type="password"
 placeholder="Enter password">
 
-<button id="loginBtn" onclick="login()">
-Login
-</button>
+<button id="loginBtn" onclick="login()">Login</button>
 
 <button class="secondary" onclick="resetPassword()">
 Forgot Password?
@@ -142,47 +160,90 @@ Forgot Password?
 
 </section>
 
-<!-- USER DASHBOARD -->
+<!-- DASHBOARD -->
 <section id="dashboard" class="hidden">
 
 <div class="card">
 <h2>User Dashboard</h2>
 <p>Welcome, <strong id="welcome"></strong></p>
 <p class="small" id="userEmail"></p>
-
-<button class="secondary" onclick="logout()">
-Logout
-</button>
+<button class="secondary" onclick="logout()">Logout</button>
 </div>
 
 <div class="card">
 <h2>My Profile</h2>
 <div class="item">
-<strong>Username:</strong>
+<strong>Username</strong>
 <p id="profileUsername"></p>
 </div>
 <div class="item">
-<strong>Email:</strong>
+<strong>Email</strong>
 <p id="profileEmail"></p>
 </div>
 </div>
 
 <div class="card">
-<h2>Account Information</h2>
-<p>Your account is connected to Supabase Authentication.</p>
+<h2>Educational Dollar Calculator</h2>
 <p class="small">
-Your profile is private and protected by database security policies.
+Practice calculator only. The example rate is fictional,
+not a real exchange rate.
 </p>
+
+<label>Demo USD Amount</label>
+<input id="demoAmount" type="number" min="0"
+step="any" placeholder="Enter an amount">
+
+<button onclick="calculateDemo()">Calculate Demo Value</button>
+
+<div class="item">
+<strong>Demo Result:</strong>
+<p id="demoResult">No calculation yet.</p>
+</div>
+</div>
+
+<div class="card">
+<h2>Create Demo Request</h2>
+
+<label>Request Topic</label>
+<select id="topic">
+<option value="">Select a topic</option>
+<option>Website feedback</option>
+<option>Learning question</option>
+<option>Technical support</option>
+<option>Other</option>
+</select>
+
+<label>Details</label>
+<textarea id="details"
+maxlength="1000"
+placeholder="Write your demo request here"></textarea>
+
+<button id="requestBtn" onclick="submitRequest()">
+Submit Demo Request
+</button>
+</div>
+
+<div class="card">
+<h2>My Request History</h2>
+<div id="myHistory">
+<p>Loading...</p>
+</div>
 </div>
 
 </section>
 
 </main>
 
+<footer>
+Dollar Exchanger — Educational Demo
+</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 "use strict";
+
+/* SUPABASE CONFIGURATION */
 
 const SUPABASE_URL =
 "https://yrvxqqscxksgdwrykjla.supabase.co";
@@ -195,124 +256,143 @@ const supabaseClient = window.supabase.createClient(
  SUPABASE_PUBLISHABLE_KEY
 );
 
-const authSection = document.getElementById("auth");
-const dashboard = document.getElementById("dashboard");
-const messageBox = document.getElementById("message");
+/* GENERAL HELPERS */
+
+const $ = id => document.getElementById(id);
 
 function showMessage(message,type="error"){
- messageBox.textContent=message;
- messageBox.className="message "+type;
- messageBox.style.display="block";
+ const box=$("message");
+ box.textContent=message;
+ box.className="message "+type;
+ box.style.display="block";
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function hideMessage(){
- messageBox.style.display="none";
+ $("message").style.display="none";
 }
 
-async function register(){
+function setBusy(id,busy,label){
+ const btn=$(id);
+ btn.disabled=busy;
+ btn.textContent=busy?"Please wait...":label;
+}
 
+function getRedirectURL(){
+ return window.location.origin + window.location.pathname;
+}
+
+/* REGISTRATION */
+
+async function register(){
  hideMessage();
 
- const username =
- document.getElementById("regUsername").value.trim();
-
- const email =
- document.getElementById("regEmail").value.trim();
-
- const password =
- document.getElementById("regPassword").value;
+ const username=$("regUsername").value.trim();
+ const email=$("regEmail").value.trim();
+ const password=$("regPassword").value;
 
  if(username.length<3){
-  showMessage("Username must have at least 3 characters.");
+  showMessage("Username must be at least 3 characters.");
   return;
  }
 
- if(!email){
-  showMessage("Please enter your email.");
+ if(!/^[a-zA-Z0-9_]+$/.test(username)){
+  showMessage("Username can use letters, numbers and underscores only.");
+  return;
+ }
+
+ if(!email || !email.includes("@")){
+  showMessage("Enter a valid email address.");
   return;
  }
 
  if(password.length<8){
-  showMessage("Password must have at least 8 characters.");
+  showMessage("Password must be at least 8 characters.");
   return;
  }
 
- const btn=document.getElementById("registerBtn");
- btn.disabled=true;
- btn.textContent="Creating account...";
+ setBusy("registerBtn",true,"Create Account");
 
  try{
-
   const {data,error}=await supabaseClient.auth.signUp({
-   email:email,
-   password:password,
+   email,
+   password,
    options:{
-    data:{
-     username:username
-    }
+    emailRedirectTo:getRedirectURL(),
+    data:{username}
    }
   });
 
   if(error) throw error;
 
-  if(data.user){
-
-   if(data.session){
-    await saveProfile(data.user,username);
-    await loadDashboard(data.user);
-   }else{
-    showMessage(
-     "Registration successful! Please check your email and confirm your account before logging in.",
-     "success"
-    );
-   }
+  if(data.session && data.user){
+   await ensureProfile(data.user);
+   await loadDashboard(data.user);
+   showMessage("Account created successfully!","success");
+  }else{
+   showMessage(
+    "Registration successful! Check your email and confirm your account. Then login.",
+    "success"
+   );
   }
 
  }catch(error){
   showMessage(error.message);
  }finally{
-  btn.disabled=false;
-  btn.textContent="Create Account";
+  setBusy("registerBtn",false,"Create Account");
  }
 }
 
-async function saveProfile(user,username){
+/* SAVE / LOAD PROFILE */
 
- const {error}=await supabaseClient
- .from("profiles")
- .upsert({
-  id:user.id,
-  username:username
- });
+async function ensureProfile(user){
+ const username=user.user_metadata?.username;
+
+ if(!username) return null;
+
+ const {data,error}=await supabaseClient
+  .from("profiles")
+  .select("username")
+  .eq("id",user.id)
+  .maybeSingle();
 
  if(error) throw error;
+
+ if(data) return data;
+
+ const {data:created,error:createError}=await supabaseClient
+  .from("profiles")
+  .insert({
+   id:user.id,
+   username:username
+  })
+  .select("username")
+  .single();
+
+ if(createError) throw createError;
+
+ return created;
 }
 
-async function login(){
+/* LOGIN */
 
+async function login(){
  hideMessage();
 
- const email =
- document.getElementById("loginEmail").value.trim();
+ const email=$("loginEmail").value.trim();
+ const password=$("loginPassword").value;
 
- const password =
- document.getElementById("loginPassword").value;
-
- if(!email||!password){
-  showMessage("Enter your email and password.");
+ if(!email || !password){
+  showMessage("Enter email and password.");
   return;
  }
 
- const btn=document.getElementById("loginBtn");
- btn.disabled=true;
- btn.textContent="Logging in...";
+ setBusy("loginBtn",true,"Login");
 
  try{
-
   const {data,error}=await supabaseClient.auth.signInWithPassword({
-   email:email,
-   password:password
+   email,
+   password
   });
 
   if(error) throw error;
@@ -322,51 +402,38 @@ async function login(){
  }catch(error){
   showMessage(error.message);
  }finally{
-  btn.disabled=false;
-  btn.textContent="Login";
+  setBusy("loginBtn",false,"Login");
  }
 }
+
+/* DASHBOARD */
 
 async function loadDashboard(user){
-
  hideMessage();
 
- let username =
- user.user_metadata?.username || "User";
+ try{
+  const profile=await ensureProfile(user);
+  const username=profile?.username ||
+    user.user_metadata?.username || "User";
 
- const {data,error}=await supabaseClient
- .from("profiles")
- .select("username")
- .eq("id",user.id)
- .maybeSingle();
+  $("welcome").textContent=username;
+  $("userEmail").textContent=user.email || "";
+  $("profileUsername").textContent=username;
+  $("profileEmail").textContent=user.email || "";
 
- if(error){
-  showMessage("Could not load profile: "+error.message);
-  return;
+  $("auth").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+
+  await renderHistory();
+
+ }catch(error){
+  showMessage("Profile error: "+error.message);
  }
-
- if(data?.username){
-  username=data.username;
- }else if(user.user_metadata?.username){
-  try{
-   await saveProfile(user,username);
-  }catch(e){
-   showMessage("Profile save error: "+e.message);
-   return;
-  }
- }
-
- authSection.classList.add("hidden");
- dashboard.classList.remove("hidden");
-
- document.getElementById("welcome").textContent=username;
- document.getElementById("profileUsername").textContent=username;
- document.getElementById("userEmail").textContent=user.email;
- document.getElementById("profileEmail").textContent=user.email;
 }
 
-async function logout(){
+/* LOGOUT */
 
+async function logout(){
  const {error}=await supabaseClient.auth.signOut();
 
  if(error){
@@ -374,37 +441,163 @@ async function logout(){
   return;
  }
 
- dashboard.classList.add("hidden");
- authSection.classList.remove("hidden");
+ $("dashboard").classList.add("hidden");
+ $("auth").classList.remove("hidden");
 
- document.getElementById("loginEmail").value="";
- document.getElementById("loginPassword").value="";
+ $("loginEmail").value="";
+ $("loginPassword").value="";
 
- showMessage("You have logged out successfully.","success");
+ showMessage("Logged out successfully.","success");
 }
 
-async function resetPassword(){
+/* PASSWORD RESET */
 
+async function resetPassword(){
  hideMessage();
 
- const email=document.getElementById("loginEmail").value.trim();
+ const email=$("loginEmail").value.trim();
 
  if(!email){
-  showMessage("Enter your email in the Login email field first.");
+  showMessage("Enter your email in the Login section first.");
   return;
  }
 
- const {error}=await supabaseClient.auth.resetPasswordForEmail(email);
+ const {error}=await supabaseClient.auth.resetPasswordForEmail(
+  email,
+  {redirectTo:getRedirectURL()}
+ );
 
  if(error){
   showMessage(error.message);
  }else{
-  showMessage("Password reset instructions have been sent if this email is registered.","success");
+  showMessage(
+   "If the email is registered, password reset instructions will be sent.",
+   "success"
+  );
  }
 }
 
-async function startApp(){
+/* EDUCATIONAL CALCULATOR */
 
+function calculateDemo(){
+ const amount=Number($("demoAmount").value);
+
+ if(!Number.isFinite(amount) || amount<=0){
+  showMessage("Enter a valid demo amount.");
+  return;
+ }
+
+ const fictionalRate=120;
+
+ $("demoResult").textContent=
+  amount+" USD × fictional rate 120 = "+
+  (amount*fictionalRate).toFixed(2)+" demo points.";
+
+}
+
+/* CREATE DEMO REQUEST */
+
+async function submitRequest(){
+ hideMessage();
+
+ const {data:{user}}=await supabaseClient.auth.getUser();
+
+ if(!user){
+  showMessage("Please login first.");
+  return;
+ }
+
+ const topic=$("topic").value;
+ const details=$("details").value.trim();
+
+ if(!topic || details.length<5){
+  showMessage("Choose a topic and enter at least 5 characters.");
+  return;
+ }
+
+ setBusy("requestBtn",true,"Submit Demo Request");
+
+ try{
+  const {error}=await supabaseClient
+   .from("demo_requests")
+   .insert({
+    user_id:user.id,
+    topic,
+    details
+   });
+
+  if(error) throw error;
+
+  $("topic").value="";
+  $("details").value="";
+
+  showMessage("Demo request submitted successfully!","success");
+
+  await renderHistory();
+
+ }catch(error){
+  showMessage(error.message);
+ }finally{
+  setBusy("requestBtn",false,"Submit Demo Request");
+ }
+}
+
+/* REQUEST HISTORY */
+
+async function renderHistory(){
+ const {data:{user}}=await supabaseClient.auth.getUser();
+
+ if(!user) return;
+
+ const box=$("myHistory");
+
+ const {data,error}=await supabaseClient
+  .from("demo_requests")
+  .select("id,topic,details,status,created_at")
+  .eq("user_id",user.id)
+  .order("created_at",{ascending:false});
+
+ if(error){
+  box.textContent="Could not load history: "+error.message;
+  return;
+ }
+
+ if(!data || data.length===0){
+  box.innerHTML="<p>No demo requests yet.</p>";
+  return;
+ }
+
+ box.replaceChildren();
+
+ data.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="item";
+
+  const heading=document.createElement("strong");
+  heading.textContent="Request #"+item.id;
+
+  const topic=document.createElement("p");
+  topic.textContent="Topic: "+item.topic;
+
+  const details=document.createElement("p");
+  details.textContent="Details: "+item.details;
+
+  const status=document.createElement("p");
+  status.className="status";
+  status.textContent="Status: "+item.status;
+
+  const date=document.createElement("p");
+  date.className="small";
+  date.textContent=new Date(item.created_at).toLocaleString();
+
+  card.append(heading,topic,details,status,date);
+  box.appendChild(card);
+ });
+}
+
+/* RESTORE LOGIN SESSION */
+
+async function startApp(){
  const {data,error}=await supabaseClient.auth.getSession();
 
  if(error){
@@ -417,12 +610,7 @@ async function startApp(){
  }
 }
 
-supabaseClient.auth.onAuthStateChange((event,session)=>{
- if(event==="SIGNED_OUT"){
-  dashboard.classList.add("hidden");
-  authSection.classList.remove("hidden");
- }
-});
+/* START */
 
 startApp();
 
