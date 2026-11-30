@@ -6,37 +6,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dollar-Exchangeer</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial;background:#08111f;color:white}
-header{background:#101d30;padding:17px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{color:#36d6a0;font-size:22px;font-weight:bold}
-nav{display:flex;gap:13px;flex-wrap:wrap}
-nav button{background:transparent;color:white;padding:7px}
-button{border:0;background:#27c995;color:#061a18;padding:12px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+*{box-sizing:border-box}
+body{margin:0;background:#08111f;color:white;font-family:Arial}
+header{background:#101d30;padding:17px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:bold;color:#36d6a0}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#27c995;color:#061a18;border:0;border-radius:7px;padding:11px 14px;font-weight:bold;cursor:pointer;margin:4px}
 button:hover{background:#52e4b2}
-.container{max-width:1050px;margin:auto;padding:22px 16px}
-.page{display:none}
-.page.active{display:block}
-.hero{text-align:center;padding:45px 10px}
-.hero h1{font-size:34px;margin:15px 0}
-.green{color:#36d6a0}
-.muted{color:#aab8ca;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin:20px 0}
-.card{background:#122238;border:1px solid #263a55;padding:20px;border-radius:13px;margin-bottom:14px}
-.card h3{color:#aabbd0;margin-bottom:12px;font-size:14px}
-.amount{font-size:25px;color:#42ddb0;font-weight:bold}
-h2{margin:15px 0}
-input,select{width:100%;padding:13px;margin:9px 0;background:#091729;border:1px solid #354b65;color:white;border-radius:8px}
+button.secondary{background:#334963;color:white}
+button.danger{background:#a83d50;color:white}
+.container{max-width:1000px;margin:auto;padding:20px 14px}
+.page{display:none}.page.active{display:block}
+.card{background:#122238;border:1px solid #263a55;padding:20px;border-radius:12px;margin:15px 0}
+.form{max-width:480px;margin:25px auto}
+input,select{width:100%;padding:13px;margin:9px 0;background:#091729;border:1px solid #354b65;color:white;border-radius:7px}
 label{color:#c5d2e0;font-size:14px}
-.form{max-width:470px;margin:25px auto}
-.form button{width:100%;margin-top:10px}
-.message{color:#42ddb0;margin-top:12px;line-height:1.5}
-.warning{color:#ffce70;font-size:12px;margin-top:12px;line-height:1.5}
-table{width:100%;border-collapse:collapse;min-width:400px}
-td,th{padding:12px;text-align:left;border-bottom:1px solid #34445b}
+.form button{width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.amount{font-size:23px;color:#42ddb0;font-weight:bold}
+.muted{color:#aab8ca;line-height:1.6}
+.green{color:#42ddb0}.warning{color:#ffce70;font-size:12px;line-height:1.6}
+.message{color:#42ddb0;line-height:1.6;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;min-width:520px}
+td,th{padding:10px;text-align:left;border-bottom:1px solid #34445b}
 th{color:#42ddb0}
 .tablebox{overflow-x:auto}
 footer{text-align:center;padding:25px;color:#aab8ca}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
@@ -44,78 +40,94 @@ footer{text-align:center;padding:25px;color:#aab8ca}
 <header>
  <div class="logo">Dollar-Exchangeer</div>
  <nav>
-  <button onclick="show('home')">Home</button>
-  <button onclick="show('exchange')">Exchange</button>
-  <button onclick="show('login')">Login</button>
-  <button onclick="show('register')">Register</button>
-  <button onclick="show('dashboard')">Dashboard</button>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('register')">Register</button>
+  <button onclick="showPage('login')">User Login</button>
+  <button onclick="showPage('exchange')">Exchange</button>
+  <button onclick="showPage('dashboard')">Dashboard</button>
+  <button onclick="showPage('adminLogin')">Admin Login</button>
+  <button class="secondary" onclick="logout()">Logout</button>
  </nav>
 </header>
 
 <main class="container">
 
 <section id="home" class="page active">
- <div class="hero">
-  <div class="green">WELCOME TO OUR DEMO PLATFORM</div>
-  <h1>Dollar-<span class="green">Exchangeer</span></h1>
-  <p class="muted">Explore a modern currency exchange demo platform.</p>
-  <br>
-  <button onclick="show('register')">Create Demo Account</button>
-  <button onclick="show('exchange')">Explore Exchange</button>
+ <div class="card" style="text-align:center;padding:45px 12px">
+  <h1>Welcome to <span class="green">Dollar-Exchangeer</span></h1>
+  <p class="muted">A simple educational currency exchange demo.</p>
+  <button onclick="showPage('register')">Create Account</button>
+  <button onclick="showPage('exchange')">Explore Exchange</button>
  </div>
-
  <div class="grid">
-  <div class="card"><h3>DEMO USD RATE</h3><div class="amount">$1.00</div></div>
-  <div class="card"><h3>DEMO BDT RATE</h3><div class="amount">৳122.00</div></div>
-  <div class="card"><h3>PLATFORM STATUS</h3><div class="amount">Demo</div></div>
+  <div class="card"><h3>USD Demo Rate</h3><div class="amount">$1.00</div></div>
+  <div class="card"><h3>BDT Demo Rate</h3><div class="amount">৳122.00</div></div>
+  <div class="card"><h3>Platform</h3><div class="amount">Demo</div></div>
  </div>
 </section>
 
 <section id="register" class="page">
  <div class="card form">
-  <h2>Create Account</h2>
-  <p class="muted">Create a sample demo profile.</p>
+  <h2>User Registration</h2>
   <label>Full Name</label>
-  <input id="regname" placeholder="Your name">
-  <label>Username</label>
-  <input id="reguser" placeholder="Choose username">
-  <button onclick="register()">Register Demo Account</button>
-  <p id="regmsg" class="message"></p>
-  <p class="warning">Demo only: no password, email or payment information is collected.</p>
+  <input id="regName" placeholder="Your name">
+  <label>Email</label>
+  <input id="regEmail" type="email" placeholder="Your email">
+  <label>Password</label>
+  <input id="regPassword" type="password" placeholder="Create password">
+  <button onclick="registerUser()">Create Account</button>
+  <p id="regMsg" class="message"></p>
+  <p class="warning">Educational demo only. Do not reuse an important password.</p>
  </div>
 </section>
 
 <section id="login" class="page">
  <div class="card form">
-  <h2>Login</h2>
-  <p class="muted">Enter your registered demo username.</p>
-  <input id="loginuser" placeholder="Enter username">
-  <button onclick="login()">Login to Dashboard</button>
-  <p id="loginmsg" class="message"></p>
-  <p class="warning">This is a local demo login, not secure real account authentication.</p>
+  <h2>User Login</h2>
+  <input id="loginEmail" type="email" placeholder="Email">
+  <input id="loginPassword" type="password" placeholder="Password">
+  <button onclick="userLogin()">Login</button>
+  <p id="loginMsg" class="message"></p>
+ </div>
+</section>
+
+<section id="adminLogin" class="page">
+ <div class="card form">
+  <h2>Admin Login</h2>
+  <p class="muted">Admin access is verified securely by Firebase UID.</p>
+  <input id="adminEmail" type="email" placeholder="Admin email">
+  <input id="adminPassword" type="password" placeholder="Admin password">
+  <button onclick="adminLogin()">Admin Login</button>
+  <p id="adminLoginMsg" class="message"></p>
+  <p class="warning">Only the authorized Firebase Admin account can enter.</p>
  </div>
 </section>
 
 <section id="dashboard" class="page">
  <h2>My Dashboard</h2>
  <div class="card">
-  <h3>WELCOME</h3>
-  <div class="amount" id="welcome">Guest</div>
-  <p class="muted">Your sample account dashboard.</p>
+  <h3>Welcome</h3>
+  <p class="amount" id="userWelcome">Guest</p>
+  <p id="userEmail" class="muted"></p>
  </div>
  <div class="grid">
-  <div class="card"><h3>DEMO WALLET</h3><div class="amount">$250.00</div></div>
-  <div class="card"><h3>EXCHANGE REQUESTS</h3><div class="amount" id="count">0</div></div>
-  <div class="card"><h3>ACCOUNT STATUS</h3><div class="amount">Demo</div></div>
+  <div class="card"><h3>MY REQUESTS</h3><div class="amount" id="myCount">0</div></div>
+  <div class="card"><h3>ACCOUNT</h3><div class="amount">Demo</div></div>
  </div>
- <button onclick="show('exchange')">New Demo Exchange</button>
- <button onclick="show('history')">View History</button>
- <button onclick="logout()">Logout</button>
+ <button onclick="showPage('exchange')">New Demo Request</button>
+ <h3>My Request History</h3>
+ <div class="card tablebox">
+  <table>
+   <thead><tr><th>From</th><th>To</th><th>Amount</th><th>Status</th></tr></thead>
+   <tbody id="myRows"><tr><td colspan="4">Login to view requests.</td></tr></tbody>
+  </table>
+ </div>
+ <p id="dashMsg" class="message"></p>
 </section>
 
 <section id="exchange" class="page">
  <div class="card form">
-  <h2>Demo Exchange</h2>
+  <h2>Demo Exchange Request</h2>
   <label>From Currency</label>
   <select id="from">
    <option>USD</option><option>EUR</option><option>GBP</option>
@@ -125,43 +137,33 @@ footer{text-align:center;padding:25px;color:#aab8ca}
    <option>BDT</option><option>USD</option><option>EUR</option>
   </select>
   <label>Amount</label>
-  <input id="amount" type="number" min="0" placeholder="Enter demo amount">
+  <input id="amount" type="number" min="0.01" step="0.01" placeholder="Enter amount">
   <button onclick="calculate()">Calculate Demo Amount</button>
-  <p id="calculation" class="message">Result will appear here.</p>
-  <button onclick="requestExchange()">Submit Demo Request</button>
-  <p id="exmsg" class="message"></p>
-  <p class="warning">All rates and results are illustrative. No money is exchanged or transferred.</p>
- </div>
-</section>
-
-<section id="history" class="page">
- <h2>Exchange History</h2>
- <div class="card tablebox">
-  <table>
-   <thead><tr><th>From</th><th>To</th><th>Amount</th><th>Status</th></tr></thead>
-   <tbody id="historyrows">
-    <tr><td colspan="4">No demo requests yet.</td></tr>
-   </tbody>
-  </table>
- </div>
-</section>
-
-<section id="profile" class="page">
- <h2>My Profile</h2>
- <div class="card">
-  <h3>DEMO USER</h3>
-  <p id="profileuser">Not logged in</p>
-  <p class="muted">Account type: Demo</p>
+  <p id="calcMsg" class="message">Result will appear here.</p>
+  <button onclick="submitRequest()">Submit Demo Request</button>
+  <p id="exchangeMsg" class="message"></p>
+  <p class="warning">This is a simulation. No real currency or money is exchanged or transferred. Do not enter bank or mobile payment details.</p>
  </div>
 </section>
 
 <section id="admin" class="page">
- <h2>Admin Demo Panel</h2>
+ <h2>Admin Dashboard</h2>
  <div class="card">
-  <h3>DEMO STATISTICS</h3>
-  <p>Total sample requests: <span id="admincount">0</span></p>
-  <p class="warning">Display-only sample admin panel. No real user management or financial controls.</p>
+  <h3>ADMIN ACCOUNT</h3>
+  <p id="adminEmailDisplay" class="green"></p>
+  <p>Total Demo Requests: <strong id="totalRequests">0</strong></p>
+  <button onclick="loadAdminRequests()">Refresh Requests</button>
  </div>
+ <h3>All Demo Requests</h3>
+ <div class="card tablebox">
+  <table>
+   <thead>
+    <tr><th>User</th><th>From</th><th>To</th><th>Amount</th><th>Status</th><th>Action</th></tr>
+   </thead>
+   <tbody id="adminRows"><tr><td colspan="6">No requests loaded.</td></tr></tbody>
+  </table>
+ </div>
+ <p id="adminMsg" class="message"></p>
 </section>
 
 </main>
@@ -171,105 +173,262 @@ footer{text-align:center;padding:25px;color:#aab8ca}
  <p class="warning">Educational demo only. No real money or currency exchange.</p>
 </footer>
 
-<script>
-let currentUser = localStorage.getItem("dx_user") || "";
-let requests = JSON.parse(localStorage.getItem("dx_requests") || "[]");
+<script type="module">
+import {initializeApp}
+ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth, createUserWithEmailAndPassword,
+ signInWithEmailAndPassword, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore, collection, addDoc, query, where,
+ getDocs, orderBy, doc, updateDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// Firebase configuration
+const firebaseConfig = {
+ apiKey: "AIzaSyAaKj83uC6-jlvN16zswzFvusvOqY-XdrE",
+ authDomain: "dollar-exchanger-55c2d.firebaseapp.com",
+ projectId: "dollar-exchanger-55c2d",
+ storageBucket: "dollar-exchanger-55c2d.firebasestorage.app",
+ messagingSenderId: "702666886954",
+ appId: "1:702666886954:web:e3cc32cb660c0ed98c9853",
+ measurementId: "G-7ZC934L5JF"
+};
+
+// Authorized Admin UID
+const ADMIN_UID = "mYwFKOsaDmVtKsQFVJUcJkSeuYy2";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
 let lastResult = null;
 
-function show(id){
+window.showPage = function(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(id).classList.add("active");
  window.scrollTo(0,0);
- update();
+ if(id==="dashboard") loadMyRequests();
+ if(id==="admin") loadAdminRequests();
+};
+
+function msg(id,text){
+ document.getElementById(id).textContent=text;
 }
 
-function register(){
- let name=document.getElementById("regname").value.trim();
- let user=document.getElementById("reguser").value.trim();
- if(!name || !user){
-  document.getElementById("regmsg").textContent="Please fill both fields.";
-  return;
- }
- localStorage.setItem("dx_name",name);
- localStorage.setItem("dx_registered",user);
- document.getElementById("regmsg").textContent="Demo profile created! You can now login.";
-}
+window.registerUser = async function(){
+ const name=document.getElementById("regName").value.trim();
+ const email=document.getElementById("regEmail").value.trim();
+ const password=document.getElementById("regPassword").value;
 
-function login(){
- let user=document.getElementById("loginuser").value.trim();
- let saved=localStorage.getItem("dx_registered");
- if(!user || user!==saved){
-  document.getElementById("loginmsg").textContent="Username not found. Please register first.";
+ if(!name || !email || password.length<6){
+  msg("regMsg","Enter your name, valid email and a password of at least 6 characters.");
   return;
  }
+
+ try{
+  const result=await createUserWithEmailAndPassword(auth,email,password);
+  await result.user.getIdToken();
+  await addDoc(collection(db,"userProfiles"),{
+   uid:result.user.uid,
+   name:name,
+   email:email,
+   createdAt:serverTimestamp()
+  });
+  msg("regMsg","Account created successfully. You are logged in.");
+  showPage("dashboard");
+ }catch(error){
+  msg("regMsg",error.message);
+ }
+};
+
+window.userLogin = async function(){
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ try{
+  const result=await signInWithEmailAndPassword(auth,email,password);
+  if(result.user.uid===ADMIN_UID){
+   msg("loginMsg","This is the Admin account. Please use Admin Login.");
+   return;
+  }
+  msg("loginMsg","Login successful.");
+  showPage("dashboard");
+ }catch(error){
+  msg("loginMsg",error.message);
+ }
+};
+
+window.adminLogin = async function(){
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+ try{
+  const result=await signInWithEmailAndPassword(auth,email,password);
+  if(result.user.uid!==ADMIN_UID){
+   await signOut(auth);
+   msg("adminLoginMsg","Access denied. This account is not an Admin.");
+   return;
+  }
+  msg("adminLoginMsg","Admin login successful.");
+  showPage("admin");
+ }catch(error){
+  msg("adminLoginMsg",error.message);
+ }
+};
+
+window.logout = async function(){
+ try{
+  await signOut(auth);
+  currentUser=null;
+  showPage("home");
+ }catch(error){alert(error.message);}
+};
+
+onAuthStateChanged(auth,user=>{
  currentUser=user;
- localStorage.setItem("dx_user",user);
- show("dashboard");
-}
+ if(user){
+  document.getElementById("userEmail").textContent=user.email||"";
+  document.getElementById("userWelcome").textContent=user.uid===ADMIN_UID?"Admin":(user.email||"User");
+ }
+});
 
-function logout(){
- currentUser="";
- localStorage.removeItem("dx_user");
- show("home");
-}
+const rates={USD:1,BDT:122,EUR:0.92,GBP:0.79};
 
-function calculate(){
- let amount=Number(document.getElementById("amount").value);
- let from=document.getElementById("from").value;
- let to=document.getElementById("to").value;
- let rates={USD:1,BDT:122,EUR:0.92,GBP:0.79};
+window.calculate = function(){
+ const amount=Number(document.getElementById("amount").value);
+ const from=document.getElementById("from").value;
+ const to=document.getElementById("to").value;
  if(!Number.isFinite(amount)||amount<=0){
-  document.getElementById("calculation").textContent="Enter a valid amount.";
   lastResult=null;
+  msg("calcMsg","Enter a valid positive amount.");
   return;
  }
- let result=amount/rates[from]*rates[to];
- lastResult={from,to,amount,result};
- document.getElementById("calculation").textContent=
- amount+" "+from+" = "+result.toFixed(2)+" "+to+" (Demo)";
-}
+ const result=amount/rates[from]*rates[to];
+ lastResult={from,to,amount,result:Number(result.toFixed(2))};
+ msg("calcMsg",amount+" "+from+" = "+result.toFixed(2)+" "+to+" (Demo)");
+};
 
-function requestExchange(){
- let msg=document.getElementById("exmsg");
+window.submitRequest = async function(){
  if(!currentUser){
-  msg.textContent="Please register and login first.";
+  msg("exchangeMsg","Please register or login first.");
+  return;
+ }
+ if(currentUser.uid===ADMIN_UID){
+  msg("exchangeMsg","Admin account cannot submit User requests.");
   return;
  }
  if(!lastResult){
-  msg.textContent="Calculate a valid demo amount first.";
+  msg("exchangeMsg","Calculate a valid amount first.");
   return;
  }
- requests.push(lastResult);
- localStorage.setItem("dx_requests",JSON.stringify(requests));
- msg.textContent="Demo request saved successfully!";
- lastResult=null;
- update();
-}
-
-function update(){
- document.getElementById("welcome").textContent=
- currentUser ? (localStorage.getItem("dx_name")||currentUser) : "Guest";
- document.getElementById("profileuser").textContent=currentUser||"Not logged in";
- document.getElementById("count").textContent=requests.length;
- document.getElementById("admincount").textContent=requests.length;
- let rows=document.getElementById("historyrows");
- rows.innerHTML="";
- if(!requests.length){
-  rows.innerHTML='<tr><td colspan="4">No demo requests yet.</td></tr>';
- }else{
-  requests.forEach(r=>{
-   let tr=document.createElement("tr");
-   [r.from,r.to,r.amount.toString(),"Demo"].forEach(value=>{
-    let td=document.createElement("td");
-    td.textContent=value;
-    tr.appendChild(td);
-   });
-   rows.appendChild(tr);
+ try{
+  await addDoc(collection(db,"exchangeRequests"),{
+   userId:currentUser.uid,
+   userEmail:currentUser.email,
+   from:lastResult.from,
+   to:lastResult.to,
+   amount:lastResult.amount,
+   result:lastResult.result,
+   status:"Pending",
+   createdAt:serverTimestamp()
   });
+  lastResult=null;
+  msg("exchangeMsg","Demo request submitted successfully!");
+ }catch(error){
+  msg("exchangeMsg","Request error: "+error.message);
  }
+};
+
+function addCell(row,value){
+ const cell=document.createElement("td");
+ cell.textContent=value??"";
+ row.appendChild(cell);
 }
 
-update();
+window.loadMyRequests = async function(){
+ const body=document.getElementById("myRows");
+ body.replaceChildren();
+ if(!currentUser || currentUser.uid===ADMIN_UID){
+  body.innerHTML='<tr><td colspan="4">Login as a User to view requests.</td></tr>';
+  return;
+ }
+ try{
+  const q=query(collection(db,"exchangeRequests"),
+   where("userId","==",currentUser.uid));
+  const snap=await getDocs(q);
+  document.getElementById("myCount").textContent=snap.size;
+  if(snap.empty){
+   body.innerHTML='<tr><td colspan="4">No requests yet.</td></tr>';
+   return;
+  }
+  snap.forEach(item=>{
+   const r=item.data();
+   const tr=document.createElement("tr");
+   [r.from,r.to,r.amount,r.status].forEach(v=>addCell(tr,String(v)));
+   body.appendChild(tr);
+  });
+ }catch(error){
+  msg("dashMsg",error.message);
+ }
+};
+
+window.loadAdminRequests = async function(){
+ const body=document.getElementById("adminRows");
+ body.replaceChildren();
+ if(!currentUser || currentUser.uid!==ADMIN_UID){
+  body.innerHTML='<tr><td colspan="6">Admin login required.</td></tr>';
+  return;
+ }
+ try{
+  const q=query(collection(db,"exchangeRequests"),orderBy("createdAt","desc"));
+  const snap=await getDocs(q);
+  document.getElementById("totalRequests").textContent=snap.size;
+  document.getElementById("adminEmailDisplay").textContent=currentUser.email;
+  if(snap.empty){
+   body.innerHTML='<tr><td colspan="6">No demo requests yet.</td></tr>';
+   return;
+  }
+  snap.forEach(item=>{
+   const r=item.data();
+   const tr=document.createElement("tr");
+   addCell(tr,r.userEmail);
+   addCell(tr,r.from);
+   addCell(tr,r.to);
+   addCell(tr,String(r.amount));
+   addCell(tr,r.status);
+
+   const action=document.createElement("td");
+   const select=document.createElement("select");
+   ["Pending","Approved","Rejected"].forEach(status=>{
+    const option=document.createElement("option");
+    option.value=status;
+    option.textContent=status;
+    select.appendChild(option);
+   });
+   select.value=r.status;
+
+   const save=document.createElement("button");
+   save.textContent="Save";
+   save.onclick=async()=>{
+    try{
+     await updateDoc(doc(db,"exchangeRequests",item.id),{
+      status:select.value
+     });
+     msg("adminMsg","Demo status updated.");
+     loadAdminRequests();
+    }catch(error){msg("adminMsg",error.message);}
+   };
+   action.append(select,save);
+   tr.appendChild(action);
+   body.appendChild(tr);
+  });
+ }catch(error){
+  msg("adminMsg","Could load requests: "+error.message);
+ }
+};
 </script>
 </body>
 </html>
