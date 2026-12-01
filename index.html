@@ -43,7 +43,7 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:13px}
 
 <div class="notice">
 <strong>Important Information</strong><br>
-This is a prototype interface.Real payments, money transfers or cryptocurrency transactions are processed.
+This is a prototype interface.Real payments, money transfers or cryptocurrency transactions.
 </div>
 
 <section id="authSection" class="card">
@@ -77,10 +77,27 @@ This is a prototype interface.Real payments, money transfers or cryptocurrency t
 <div class="item">
 <h3>Exchange Rate</h3>
 <h2>1 USDT = 125 BDT</h2>
-<p class="small">Illustrative calculation only</p>
+<p class="small">BDT to USDT: 130 BDT = 1 USDT</p>
 </div>
 </div>
 <button id="logoutBtn" class="secondary">Logout</button>
+</div>
+
+<!-- Referral System -->
+<div class="card">
+<h2>🎁 Referral System</h2>
+
+<label>Your Referral Link</label>
+<input id="referralLink" type="text" readonly placeholder="Loading referral link...">
+
+<button type="button" id="copyReferralBtn" class="green">Copy Referral Link</button>
+
+<div class="item">
+<strong>Total Referrals</strong>
+<h2 id="referralCount">Loading...</h2>
+</div>
+
+<p id="referralMessage" class="small"></p>
 </div>
 
 <div class="card">
@@ -107,7 +124,7 @@ This is a prototype interface.Real payments, money transfers or cryptocurrency t
 
 <label>Currency</label>
 <select id="currency">
-<option value="USD">USD</option>
+<option value="USDT">USDT</option>
 <option value="BDT">BDT</option>
 </select>
 
@@ -250,21 +267,68 @@ return String(value??"").replace(/[&<>"']/g,c=>({
 })[c]);
 }
 
+/* Updated exchange calculation */
 function calculate(){
 const amount=Number($("amount").value)||0;
 const currency=$("currency").value;
 
-const result=currency==="USD"
-?amount*120
-:amount/120;
+const result=currency==="USDT"
+?amount*125
+:amount/130;
 
 $("calculated").textContent=
-result.toFixed(2)+(currency==="USD"?" BDT":" USD");
+result.toFixed(2)+(currency==="USDT"?" BDT":" USDT");
 }
 
 $("amount").addEventListener("input",calculate);
 $("currency").addEventListener("change",calculate);
 
+/* Referral system */
+async function loadReferral(referralCode){
+
+if(!currentUser)return;
+
+if(!referralCode){
+$("referralLink").value="Referral code পাওয়া যায়নি";
+$("referralCount").textContent="Unavailable";
+return;
+}
+
+const link =
+location.origin+
+location.pathname+
+"?ref="+encodeURIComponent(referralCode);
+
+$("referralLink").value=link;
+
+const {data,error}=await db.rpc("get_referral_count");
+
+if(error){
+$("referralCount").textContent="Error";
+message("referralMessage",error.message);
+return;
+}
+
+$("referralCount").textContent=Number(data)||0;
+}
+
+$("copyReferralBtn").addEventListener("click",async()=>{
+const link=$("referralLink").value;
+
+if(!link||link==="Referral code পাওয়া যায়নি"){
+return message("referralMessage","Referral link পাওয়া যায়নি");
+}
+
+try{
+await navigator.clipboard.writeText(link);
+message("referralMessage","Referral link copied successfully!","green");
+}catch(error){
+$("referralLink").select();
+message("referralMessage","Link select হয়েছে। Copy করে নাও।","blue");
+}
+});
+
+/* Account selection */
 $("exchangerMethod").addEventListener("change",function(){
 const method=this.value;
 const select=$("exchangerAccount");
@@ -290,6 +354,10 @@ const email=$("email").value.trim();
 const password=$("password").value;
 const username=$("username").value.trim();
 
+/* Read referral code from URL */
+const referralCode =
+new URLSearchParams(location.search).get("ref")?.trim().toUpperCase()||"";
+
 if(!email||!password||!username){
 return message("authMessage","সব তথ্য পূরণ করো");
 }
@@ -301,7 +369,12 @@ return message("authMessage","Password কমপক্ষে ৬ অক্ষর
 const {error}=await db.auth.signUp({
 email,
 password,
-options:{data:{username}}
+options:{
+data:{
+username,
+referral_code:referralCode
+}
+}
 });
 
 if(error){
@@ -379,7 +452,7 @@ const user=data.user;
 
 const {data:profile,error:profileError}=await db
 .from("profiles")
-.select("username,role")
+.select("username,role,referral_code")
 .eq("id",user.id)
 .maybeSingle();
 
@@ -407,6 +480,7 @@ $("adminSection").classList.toggle(
 currentRole!=="admin"
 );
 
+await loadReferral(profile.referral_code);
 await loadHistory();
 
 if(currentRole==="admin"){
