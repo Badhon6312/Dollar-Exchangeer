@@ -76,7 +76,7 @@ This is a prototype interface.Real payments, money transfers or cryptocurrency t
 </div>
 <div class="item">
 <h3>Exchange Rate</h3>
-<h2>1 USD = 120 BDT</h2>
+<h2>1 USDT = 125 BDT</h2>
 <p class="small">Illustrative calculation only</p>
 </div>
 </div>
@@ -92,7 +92,6 @@ This is a prototype interface.Real payments, money transfers or cryptocurrency t
 <option>bKash</option>
 <option>Nagad</option>
 <option>USDT</option>
-<option>TRX</option>
 </select>
 
 <label>Received Method</label>
@@ -101,11 +100,10 @@ This is a prototype interface.Real payments, money transfers or cryptocurrency t
 <option>bKash</option>
 <option>Nagad</option>
 <option>USDT</option>
-<option>TRX</option>
 </select>
 
 <label>Amount</label>
-<input id="amount" type="number" min="0.01" step="any" placeholder="Enter amount">
+<input id="amount" type="number" min="0.50" step="any" placeholder="Enter amount">
 
 <label>Currency</label>
 <select id="currency">
@@ -128,7 +126,6 @@ This is a prototype interface.Real payments, money transfers or cryptocurrency t
 <option>bKash</option>
 <option>Nagad</option>
 <option>USDT</option>
-<option>TRX</option>
 </select>
 
 <label>Receiving Account Reference</label>
@@ -144,7 +141,6 @@ This is a prototype interface.Real payments, money transfers or cryptocurrency t
 <option>bKash</option>
 <option>Nagad</option>
 <option>USDT</option>
-<option>TRX</option>
 </select>
 
 <label>Account Reference</label>
@@ -235,9 +231,6 @@ Nagad: [
 USDT: [
 {label:"USDT Address 1",value:"0x09891ea266504689bb7a04d6949198c6926265c7"}
 ],
-TRX: [
-{label:"TRX Address 1",value:"TSicMiGLzfRbuA6XYCZ5wBXgW27cHnP8KS"}
-]
 };
 
 const $ = id => document.getElementById(id);
