@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,19 +15,13 @@ header h1{margin:0}
 h2{color:#12345a;margin-top:0}
 input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
 button{padding:12px 17px;border:0;border-radius:8px;background:#1265d5;color:white;font-weight:bold;margin:4px;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
 .green{background:#159957}
-.red{background:#dc3545}
 .secondary{background:#475569}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .item{background:#f8fafc;padding:13px;border-radius:9px;margin:8px 0;overflow-wrap:anywhere}
 .hidden{display:none!important}
 .small{font-size:13px;color:#64748b}
 .notice{background:#fff7df;padding:13px;border-radius:9px;margin-bottom:15px;line-height:1.6}
-.tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:850px}
-td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
-.status{font-weight:bold}
 footer{text-align:center;color:#64748b;padding:20px;font-size:13px}
 </style>
 </head>
@@ -36,14 +29,14 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:13px}
 
 <header>
 <h1>💱 Dollar Exchanger</h1>
-<p>Exchange Request Management</p>
+<p>Exchange Rate Calculator</p>
 </header>
 
 <div class="container">
 
 <div class="notice">
 <strong>Important Information</strong><br>
-This is a prototype interface.Real payments, money transfers or cryptocurrency transactions are processed.
+এখানে শুধু হিসাব দেখানো হয়। কোনো টাকা বা Cryptocurrency লেনদেন হয় না।
 </div>
 
 <section id="authSection" class="card">
@@ -61,7 +54,6 @@ This is a prototype interface.Real payments, money transfers or cryptocurrency t
 <button id="registerBtn">Register</button>
 <button id="loginBtn">Login</button>
 <button id="resetBtn" class="secondary">Forgot Password?</button>
-
 <p id="authMessage"></p>
 </section>
 
@@ -75,129 +67,50 @@ This is a prototype interface.Real payments, money transfers or cryptocurrency t
 <p id="userRole">User Account</p>
 </div>
 <div class="item">
-<h3>Exchange Rate</h3>
+<h3>Exchange Rates</h3>
 <h2>1 USDT = 125 BDT</h2>
-<p class="small">Illustrative calculation only</p>
+<p>1 USDT = 130 BDT (BDT to USDT)</p>
 </div>
 </div>
 <button id="logoutBtn" class="secondary">Logout</button>
 </div>
 
 <div class="card">
-<h2>💱 New Exchange Request</h2>
+<h2>🔗 Referral System</h2>
+<p>Your Referral Code: <strong id="myReferralCode">Loading...</strong></p>
 
-<label>From Method</label>
-<select id="fromMethod">
-<option value="">Select Method</option>
-<option>bKash</option>
-<option>Nagad</option>
-<option>USDT</option>
-</select>
+<label>Your Referral Link</label>
+<input id="myReferralLink" readonly>
 
-<label>Received Method</label>
-<select id="receivedMethod">
-<option value="">Select Method</option>
-<option>bKash</option>
-<option>Nagad</option>
-<option>USDT</option>
-</select>
+<button id="copyReferralBtn" class="green">Copy Referral Link</button>
 
-<label>Amount</label>
-<input id="amount" type="number" min="0.50" step="any" placeholder="Enter amount">
-
-<label>Currency</label>
-<select id="currency">
-<option value="USD">USD</option>
-<option value="BDT">BDT</option>
-</select>
-
-<div class="item">
-<strong>Estimated Value</strong>
-<h2 id="calculated">0.00 BDT</h2>
-</div>
-
-<hr>
-
-<h3>👤 User Receiving Account</h3>
-
-<label>Receiving Method</label>
-<select id="userReceivingMethod">
-<option value="">Select Method</option>
-<option>bKash</option>
-<option>Nagad</option>
-<option>USDT</option>
-</select>
-
-<label>Receiving Account Reference</label>
-<input id="userReceivingAccount" placeholder="Enter account reference">
-
-<hr>
-
-<h3>🏦 Account Selection</h3>
-
-<label>Select Account Method</label>
-<select id="exchangerMethod">
-<option value="">Select Method</option>
-<option>bKash</option>
-<option>Nagad</option>
-<option>USDT</option>
-</select>
-
-<label>Account Reference</label>
-<select id="exchangerAccount">
-<option value="">Select Account</option>
-</select>
-
-<div class="item">
-<strong>Selected Account:</strong>
-<p id="accountPreview">No account selected</p>
-</div>
-
-<hr>
-
-<label>Reference ID</label>
-<input id="referenceId" placeholder="Enter your reference ID">
-
-<button type="button" id="submitBtn" class="green">
-Submit Request
-</button>
-
-<p id="requestMessage"></p>
+<p>Total Referrals: <strong id="referralCount">0</strong></p>
+<p id="referralMessage" class="small"></p>
 </div>
 
 <div class="card">
-<h2>📋 My Request History</h2>
-<div id="myHistory">Loading...</div>
-<button class="secondary" id="refreshHistory">Refresh History</button>
+<h2>💱 Exchange Rate Calculator</h2>
+
+<label>Conversion Type</label>
+<select id="conversionType">
+<option value="usdt_bdt">USDT → BDT</option>
+<option value="bdt_usdt">BDT → USDT</option>
+</select>
+
+<label>Amount</label>
+<input id="amount" type="number" min="0" step="any" placeholder="Enter amount">
+
+<div class="item">
+<strong>Estimated Value</strong>
+<h2 id="calculated">0.00</h2>
+<p id="rateText" class="small">1 USDT = 125 BDT</p>
+</div>
 </div>
 
 <div id="adminSection" class="card hidden">
 <h2>🛡️ Admin Dashboard</h2>
-
-<div id="adminStats" class="grid"></div>
-
-<h3>All Requests</h3>
-
-<div class="tablewrap">
-<table>
-<thead>
-<tr>
-<th>User</th>
-<th>From</th>
-<th>Received</th>
-<th>Amount</th>
-<th>User Account</th>
-<th>Account Reference</th>
-<th>Reference ID</th>
-<th>Status</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody id="adminHistory"></tbody>
-</table>
-</div>
-
-<button class="secondary" id="refreshAdmin">Refresh Admin Data</button>
+<p>Admin Account</p>
+<p class="small">এই নিরাপদ সংস্করণে কোনো বাস্তব লেনদেন পরিচালনা করা হয় না।</p>
 </div>
 
 </section>
@@ -219,19 +132,6 @@ SUPABASE_KEY
 
 let currentUser = null;
 let currentRole = "user";
-let busy = false;
-
-const accounts = {
-bKash: [
-{label:"bKash Account 1",value:"01768163587"}
-],
-Nagad: [
-{label:"Nagad Account 1",value:"01749021359"}
-],
-USDT: [
-{label:"USDT Address 1",value:"0x09891ea266504689bb7a04d6949198c6926265c7"}
-],
-};
 
 const $ = id => document.getElementById(id);
 
@@ -240,50 +140,25 @@ $(id).style.color=color;
 $(id).textContent=text;
 }
 
-function safe(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-})[c]);
-}
-
 function calculate(){
 const amount=Number($("amount").value)||0;
-const currency=$("currency").value;
+const type=$("conversionType").value;
 
-const result=currency==="USD"
-?amount*120
-:amount/120;
+let result;
 
-$("calculated").textContent=
-result.toFixed(2)+(currency==="USD"?" BDT":" USD");
+if(type==="usdt_bdt"){
+result=amount*125;
+$("calculated").textContent=result.toFixed(2)+" BDT";
+$("rateText").textContent="1 USDT = 125 BDT";
+}else{
+result=amount/130;
+$("calculated").textContent=result.toFixed(4)+" USDT";
+$("rateText").textContent="1 USDT = 130 BDT";
+}
 }
 
 $("amount").addEventListener("input",calculate);
-$("currency").addEventListener("change",calculate);
-
-$("exchangerMethod").addEventListener("change",function(){
-const method=this.value;
-const select=$("exchangerAccount");
-
-select.innerHTML='<option value="">Select Account</option>';
-
-(accounts[method]||[]).forEach(account=>{
-const option=document.createElement("option");
-option.value=account.value;
-option.textContent=account.label;
-select.appendChild(option);
-});
-
-$("accountPreview").textContent="No account selected";
-});
-
-$("exchangerAccount").addEventListener("change",function(){
-$("accountPreview").textContent=this.value||"No account selected";
-});
+$("conversionType").addEventListener("change",calculate);
 
 async function register(){
 const email=$("email").value.trim();
@@ -298,10 +173,19 @@ if(password.length<6){
 return message("authMessage","Password কমপক্ষে ৬ অক্ষরের হতে হবে");
 }
 
+const referralCode=
+(new URLSearchParams(location.search).get("ref")||"")
+.trim().toUpperCase();
+
 const {error}=await db.auth.signUp({
 email,
 password,
-options:{data:{username}}
+options:{
+data:{
+username,
+referral_code:referralCode
+}
+}
 });
 
 if(error){
@@ -352,25 +236,44 @@ error?"red":"green"
 );
 }
 
-async function logout(){
-await db.auth.signOut();
-currentUser=null;
-currentRole="user";
-showLoggedOut();
+async function loadReferral(code){
+$("myReferralCode").textContent=code||"Not available";
+
+$("myReferralLink").value=code
+?location.origin+location.pathname+"?ref="+encodeURIComponent(code)
+:"";
+
+const {data,error}=await db.rpc("get_referral_count");
+
+if(error){
+$("referralCount").textContent="—";
+message("referralMessage",error.message);
+return;
 }
 
-function showLoggedOut(){
-$("appSection").classList.add("hidden");
-$("adminSection").classList.add("hidden");
-$("authSection").classList.remove("hidden");
+$("referralCount").textContent=String(data??0);
+}
+
+async function copyReferralLink(){
+const link=$("myReferralLink").value;
+
+if(!link){
+return message("referralMessage","Referral link পাওয়া যায়নি");
+}
+
+try{
+await navigator.clipboard.writeText(link);
+message("referralMessage","Referral link copied!","green");
+}catch(error){
+$("myReferralLink").select();
+message("referralMessage","লিংকটি select হয়েছে। Copy করে নাও।","blue");
+}
 }
 
 async function checkUser(){
 const {data,error}=await db.auth.getUser();
 
 if(error||!data.user){
-currentUser=null;
-currentRole="user";
 showLoggedOut();
 return;
 }
@@ -379,7 +282,7 @@ const user=data.user;
 
 const {data:profile,error:profileError}=await db
 .from("profiles")
-.select("username,role")
+.select("username,role,referral_code")
 .eq("id",user.id)
 .maybeSingle();
 
@@ -389,7 +292,7 @@ return;
 }
 
 if(!profile){
-message("authMessage","User profile পাওয়া যায়নি। Registration আবার যাচাই করো।");
+message("authMessage","User profile পাওয়া যায়নি।");
 return;
 }
 
@@ -398,6 +301,7 @@ currentRole=profile.role==="admin"?"admin":"user";
 
 $("authSection").classList.add("hidden");
 $("appSection").classList.remove("hidden");
+
 $("userEmail").textContent=user.email||"";
 $("userRole").textContent=
 currentRole==="admin"?"Admin Account":"User Account";
@@ -407,223 +311,21 @@ $("adminSection").classList.toggle(
 currentRole!=="admin"
 );
 
-await loadHistory();
-
-if(currentRole==="admin"){
-await loadAdmin();
-}
+await loadReferral(profile.referral_code);
 }
 
-async function submitRequest(){
-if(busy||!currentUser)return;
-
-const from=$("fromMethod").value;
-const received=$("receivedMethod").value;
-const amount=Number($("amount").value);
-const currency=$("currency").value;
-
-const userMethod=$("userReceivingMethod").value;
-const userAccount=$("userReceivingAccount").value.trim();
-
-const exchangerMethod=$("exchangerMethod").value;
-const exchangerAccount=$("exchangerAccount").value;
-
-const reference=$("referenceId").value.trim();
-
-if(
-!from||!received||!amount||amount<=0||
-!userMethod||!userAccount||
-!exchangerMethod||!exchangerAccount||!reference
-){
-return message("requestMessage","সব তথ্য পূরণ করো");
+function showLoggedOut(){
+currentUser=null;
+currentRole="user";
+$("appSection").classList.add("hidden");
+$("adminSection").classList.add("hidden");
+$("authSection").classList.remove("hidden");
 }
 
-if(from===received){
-return message("requestMessage","From ও Received Method আলাদা নির্বাচন করো");
+async function logout(){
+await db.auth.signOut();
+showLoggedOut();
 }
-
-if(userMethod!==received){
-return message("requestMessage","Receiving Method ও Received Method একই হতে হবে");
-}
-
-if(reference.length>150||userAccount.length>150){
-return message("requestMessage","Reference সর্বোচ্চ ১৫০ অক্ষরের হতে পারবে");
-}
-
-busy=true;
-$("submitBtn").disabled=true;
-message("requestMessage","Request সংরক্ষণ হচ্ছে...","blue");
-
-try{
-const {error}=await db.from("exchange_requests").insert({
-user_id:currentUser.id,
-from_method:from,
-received_method:received,
-amount:amount,
-currency:currency,
-user_receiving_method:userMethod,
-user_receiving_account:userAccount,
-exchanger_method:exchangerMethod,
-exchanger_account:exchangerAccount,
-reference_id:reference,
-status:"Pending"
-});
-
-if(error)throw error;
-
-message("requestMessage","Request successfully saved.","green");
-
-[
-"amount",
-"userReceivingAccount",
-"referenceId"
-].forEach(id=>$(id).value="");
-
-[
-"fromMethod",
-"receivedMethod",
-"userReceivingMethod",
-"exchangerMethod",
-"exchangerAccount"
-].forEach(id=>$(id).value="");
-
-$("accountPreview").textContent="No account selected";
-$("exchangerAccount").innerHTML='<option value="">Select Account</option>';
-
-calculate();
-await loadHistory();
-
-}catch(error){
-message("requestMessage",error.message);
-}finally{
-busy=false;
-$("submitBtn").disabled=false;
-}
-}
-
-async function loadHistory(){
-if(!currentUser)return;
-
-const {data,error}=await db
-.from("exchange_requests")
-.select("*")
-.eq("user_id",currentUser.id)
-.order("created_at",{ascending:false});
-
-if(error){
-$("myHistory").textContent=error.message;
-return;
-}
-
-if(!data.length){
-$("myHistory").textContent="No requests yet.";
-return;
-}
-
-$("myHistory").innerHTML=data.map(r=>`
-<div class="item">
-<strong>${safe(r.from_method)} → ${safe(r.received_method)}</strong>
-<p>Amount: ${Number(r.amount).toFixed(2)} ${safe(r.currency)}</p>
-<p>Receiving Method: ${safe(r.user_receiving_method)}</p>
-<p>Receiving Account: ${safe(r.user_receiving_account)}</p>
-<p>Account Method: ${safe(r.exchanger_method)}</p>
-<p>Account Reference: ${safe(r.exchanger_account)}</p>
-<p>Reference ID: ${safe(r.reference_id)}</p>
-<p>Status: <strong>${safe(r.status)}</strong></p>
-<p class="small">${new Date(r.created_at).toLocaleString()}</p>
-</div>
-`).join("");
-}
-
-async function loadAdmin(){
-if(currentRole!=="admin")return;
-
-const {data,error}=await db
-.from("exchange_requests")
-.select("*")
-.order("created_at",{ascending:false});
-
-if(error){
-$("adminHistory").textContent=error.message;
-return;
-}
-
-$("adminStats").innerHTML=`
-<div class="item">Total: ${data.length}</div>
-<div class="item">Pending: ${data.filter(r=>r.status==="Pending").length}</div>
-<div class="item">Approved: ${data.filter(r=>r.status==="Approved").length}</div>
-<div class="item">Rejected: ${data.filter(r=>r.status==="Rejected").length}</div>
-`;
-
-const ids=[...new Set(data.map(r=>r.user_id))];
-let profiles={};
-
-if(ids.length){
-const {data:users,error:usersError}=await db
-.from("profiles")
-.select("id,username")
-.in("id",ids);
-
-if(usersError){
-$("adminHistory").textContent=usersError.message;
-return;
-}
-
-(users||[]).forEach(u=>{
-profiles[u.id]=u.username;
-});
-}
-
-$("adminHistory").innerHTML=data.map(r=>`
-<tr>
-<td>${safe(profiles[r.user_id]||"User")}</td>
-<td>${safe(r.from_method)}</td>
-<td>${safe(r.received_method)}</td>
-<td>${Number(r.amount).toFixed(2)} ${safe(r.currency)}</td>
-<td>${safe(r.user_receiving_method)}<br>${safe(r.user_receiving_account)}</td>
-<td>${safe(r.exchanger_method)}<br>${safe(r.exchanger_account)}</td>
-<td>${safe(r.reference_id)}</td>
-<td class="status">${safe(r.status)}</td>
-<td>
-${r.status==="Pending"?`
-<button class="green" data-id="${safe(r.id)}" data-status="Approved">Approve</button>
-<button class="red" data-id="${safe(r.id)}" data-status="Rejected">Reject</button>
-`:"Updated"}
-</td>
-</tr>
-`).join("");
-}
-
-async function updateStatus(id,status){
-if(currentRole!=="admin")return;
-
-const {error}=await db
-.from("exchange_requests")
-.update({status})
-.eq("id",id);
-
-if(error){
-alert(error.message);
-return;
-}
-
-await loadAdmin();
-await loadHistory();
-}
-
-$("adminHistory").addEventListener("click",async function(event){
-const button=event.target.closest("button[data-id]");
-if(!button)return;
-
-button.disabled=true;
-
-try{
-await updateStatus(button.dataset.id,button.dataset.status);
-}catch(error){
-alert(error.message);
-button.disabled=false;
-}
-});
 
 $("registerBtn").addEventListener("click",async()=>{
 try{await register();}
@@ -641,14 +343,10 @@ catch(e){message("authMessage",e.message);}
 });
 
 $("logoutBtn").addEventListener("click",logout);
-$("submitBtn").addEventListener("click",submitRequest);
-$("refreshHistory").addEventListener("click",loadHistory);
-$("refreshAdmin").addEventListener("click",loadAdmin);
+$("copyReferralBtn").addEventListener("click",copyReferralLink);
 
 db.auth.onAuthStateChange((event,session)=>{
 if(event==="SIGNED_OUT"){
-currentUser=null;
-currentRole="user";
 showLoggedOut();
 }else if(session?.user){
 setTimeout(()=>checkUser(),0);
