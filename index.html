@@ -1,114 +1,415 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dollar Exchanger</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dollar Exchanger | Demo</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;color:#172033;font-family:Arial,sans-serif}
-header{background:#102b50;color:white;text-align:center;padding:22px 12px}
-header h1{margin:0 0 7px}
-main{max-width:900px;margin:22px auto;padding:12px}
-.card{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 4px 15px #0000000d}
-h2{color:#173b68;margin-top:0}
-label{display:block;font-weight:bold;margin-top:10px}
-input,select{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
-button{width:100%;padding:13px;border:0;border-radius:8px;background:#1769d2;color:white;font-weight:bold;font-size:15px;cursor:pointer;margin:5px 0}
-button.secondary{background:#52657c}
-button.reject{background:#c0392b}
-.hidden{display:none}
-.notice{background:#fff4d6;color:#745400;padding:13px;border-radius:9px;margin-bottom:16px;font-size:13px;line-height:1.5}
-.item{border:1px solid #dce3eb;border-radius:10px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
-.small{font-size:12px;color:#68778b}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#102b50;color:white;padding:20px;text-align:center}
+header h1{margin:0}
+header p{color:#cbd5e1}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:15px;margin-bottom:18px;box-shadow:0 4px 18px #0000000c}
+h2{margin-top:0;color:#12345a}
+input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+button{padding:12px 18px;border:0;border-radius:8px;background:#1265d5;color:white;font-weight:bold;cursor:pointer;margin:4px}
+button:hover{opacity:.85}
+.secondary{background:#475569}
+.green{background:#159957}
+.red{background:#dc3545}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.item{background:#f8fafc;padding:14px;border-radius:10px}
+.notice{background:#fff7df;padding:12px;border-radius:8px;color:#795400;font-size:13px}
+.small{font-size:13px;color:#64748b}
 .status{font-weight:bold}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left}
+.tablewrap{overflow-x:auto}
 </style>
 </head>
 <body>
 
 <header>
-<h1>Dollar Exchanger</h1>
-<p>Simple Exchange Website Demo</p>
+<h1>💱 Dollar Exchanger</h1>
+<p>Demo Exchange Management System</p>
 </header>
 
-<main>
+<div class="container">
+
 <div class="notice">
-<strong>DEMO WEBSITE ONLY</strong><br>
-This is an educational demo. It does not process real payments, exchange money, or verify transfers. Do not enter real account or wallet details.
+<strong>DEMO ONLY:</strong> এখানে কোনো বাস্তব টাকা, পেমেন্ট বা ক্রিপ্টো লেনদেন হয় না। সব Account ও Proof ID কাল্পনিক।
 </div>
 
-<section id="auth">
-<div class="card">
-<h2>Login</h2>
-<label>Username</label>
-<input id="loginUser" placeholder="Enter username">
-<label>Password</label>
-<input id="loginPass" type="password" placeholder="Enter password">
-<button onclick="login()">Login</button>
-</div>
+<section id="authSection" class="card">
+<h2>Account Login</h2>
+<input id="email" type="email" placeholder="Email Address">
+<input id="password" type="password" placeholder="Password">
+<input id="username" placeholder="Username (Registration only)">
 
-<div class="card">
-<h2>Create Account</h2>
-<label>Username</label>
-<input id="regUser" placeholder="Choose username">
-<label>Password</label>
-<input id="regPass" type="password" placeholder="Choose password">
 <button onclick="register()">Register</button>
-</div>
+<button onclick="login()">Login</button>
+<button class="secondary" onclick="resetPassword()">Forgot Password?</button>
+<p id="authMessage"></p>
 </section>
 
-<section id="userPanel" class="hidden">
+<section id="appSection" class="hidden">
+
 <div class="card">
-<h2>User Dashboard</h2>
-<p>Welcome, <strong id="welcome"></strong></p>
+<div class="grid">
+<div class="item">
+<h3>Welcome</h3>
+<p id="userEmail"></p>
+<p id="userRole">User</p>
+</div>
+<div class="item">
+<h3>Demo Rate</h3>
+<p>1 USD = 120 BDT</p>
+</div>
+</div>
 <button class="secondary" onclick="logout()">Logout</button>
 </div>
 
 <div class="card">
-<h2>Create Demo Exchange Request</h2>
+<h2>💱 New Exchange Request</h2>
 
-<label>From Method</label>
-<select id="from">
-<option value="">Select From Method</option>
-<option>Binance USDT (BEP20)</option>
-<option>Binance TRX (TRC20)</option>
-<option>bKash</option>
-<option>Nagad</option>
+<label>From Payment Method</label>
+<select id="fromMethod">
+<option value="">Select Method</option>
+<option>bKash Demo</option>
+<option>Nagad Demo</option>
+<option>USDT Demo</option>
+<option>TRX Demo</option>
 </select>
 
-<label>To / Received Method</label>
-<select id="to">
-<option value="">Select Received Method</option>
-<option>Binance USDT (BEP20)</option>
-<option>Binance TRX (TRC20)</option>
-<option>bKash</option>
-<option>Nagad</option>
+<label>Received Method</label>
+<select id="receivedMethod">
+<option value="">Select Method</option>
+<option>bKash Demo</option>
+<option>Nagad Demo</option>
+<option>USDT Demo</option>
+<option>TRX Demo</option>
 </select>
 
 <label>Amount</label>
-<input id="amount" type="number" min="0.01" step="any" placeholder="Enter demo amount">
+<input type="number" id="amount" min="1" placeholder="Enter amount">
 
-<label>Received Account Number / Wallet Address</label>
-<input id="receiver" placeholder="Enter fictional demo details">
+<label>Currency</label>
+<select id="currency" onchange="calculate()">
+<option value="USD">USD</option>
+<option value="BDT">BDT</option>
+</select>
 
-<label>Demo Transfer ID</label>
-<input id="transfer" placeholder="Enter fictional demo transfer ID">
+<div class="item">
+<strong>Estimated Demo Value:</strong>
+<h2 id="calculated">0.00</h2>
+<p class="small">Illustrative rate only. Not a real exchange quote.</p>
+</div>
 
-<button onclick="submitRequest()">Submit Demo Request</button>
+<label>Demo Receiver Reference</label>
+<select id="demoAccount">
+<option value="">Select Demo Account</option>
+<option value="DEMO-BKASH-001">bKash Demo - DEMO-BKASH-001</option>
+<option value="DEMO-NAGAD-002">Nagad Demo - DEMO-NAGAD-002</option>
+<option value="DEMO-USDT-003">USDT Demo - DEMO-USDT-003</option>
+<option value="DEMO-TRX-004">TRX Demo - DEMO-TRX-004</option>
+</select>
+
+<label>Demo Receiver Reference (Your own fictional reference)</label>
+<input id="receiverRef" placeholder="Example: DEMO-USER-001">
+
+<label>Demo Proof ID</label>
+<input id="proofId" placeholder="Example: DEMO-PROOF-123">
+
+<button class="green" onclick="submitRequest()">Submit Demo Request</button>
+<p id="requestMessage"></p>
 </div>
 
 <div class="card">
-<h2>Demo Account Details</h2>
-<div class="item"><strong>Binance USDT (BEP20)</strong><br>DEMO-USDT-BEP20-ADDRESS</div>
-<div class="item"><strong>Binance TRX (TRC20)</strong><br>DEMO-TRX-TRC20-ADDRESS</div>
-<div class="item"><strong>bKash</strong><br>01XXXXXXXXX</div>
-<div class="item"><strong>Nagad</strong><br>01XXXXXXXXX</div>
+<h2>📋 My Request History</h2>
+<div id="myHistory">Loading...</div>
+<button class="secondary" onclick="loadHistory()">Refresh History</button>
 </div>
 
-<div class="card">
-<h2>My Request History</h2>
-<div id="myHistory"></div>
+<div id="adminSection" class="card hidden">
+<h2>🛡️ Admin Dashboard</h2>
+<p>Demo requests from all users</p>
+<div id="adminStats"></div>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>User</th><th>From</th><th>To</th><th>Amount</th><th>Demo Proof</th><th>Status</th><th>Action</th>
+</tr>
+</thead>
+<tbody id="adminHistory"></tbody>
+</table>
 </div>
+<button class="secondary" onclick="loadAdmin()">Refresh Admin Data</button>
+</div>
+
 </section>
+</div>
+
+<script>
+const SUPABASE_URL = "https://yrvxqqscxksgdwrykjla.supabase.co";
+const SUPABASE_KEY = "sb_publishable_fDNgZG-xiRID9I1IWsi7rg_6raMeeE3";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let currentUser = null;
+let currentRole = "user";
+
+function message(id,text,color="red"){
+ const el=document.getElementById(id);
+ el.style.color=color;
+ el.textContent=text;
+}
+
+async function register(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const username=document.getElementById("username").value.trim();
+
+ if(!email||!password||!username){
+  return message("authMessage","সব তথ্য পূরণ করো");
+ }
+ if(password.length<6){
+  return message("authMessage","Password কমপক্ষে ৬ অক্ষরের হতে হবে");
+ }
+
+ const {error}=await db.auth.signUp({
+  email,password,
+  options:{data:{username}}
+ });
+
+ if(error)return message("authMessage",error.message);
+ message("authMessage","Registration successful. Email verification complete করে Login করো।","green");
+}
+
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ if(!email||!password)return message("authMessage","Email ও Password দাও");
+
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error)return message("authMessage",error.message);
+
+ await checkUser();
+}
+
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ document.getElementById("appSection").classList.add("hidden");
+ document.getElementById("authSection").classList.remove("hidden");
+}
+
+async function resetPassword(){
+ const email=document.getElementById("email").value.trim();
+ if(!email)return message("authMessage","আগে Email লিখো");
+
+ const {error}=await db.auth.resetPasswordForEmail(email,{
+  redirectTo:location.origin+location.pathname
+ });
+ message("authMessage",error?error.message:"Password reset email পাঠানো হয়েছে",error?"red":"green");
+}
+
+async function checkUser(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user)return;
+
+ currentUser=user;
+
+ const {data:profile,error}=await db.from("profiles")
+ .select("username,role").eq("id",user.id).maybeSingle();
+
+ if(error){
+  message("authMessage",error.message);
+  return;
+ }
+
+ currentRole=profile?.role||"user";
+
+ document.getElementById("authSection").classList.add("hidden");
+ document.getElementById("appSection").classList.remove("hidden");
+ document.getElementById("userEmail").textContent=user.email;
+ document.getElementById("userRole").textContent=currentRole==="admin"?"Admin Account":"User Account";
+
+ if(currentRole==="admin"){
+  document.getElementById("adminSection").classList.remove("hidden");
+  await loadAdmin();
+ }
+
+ await loadHistory();
+}
+
+function calculate(){
+ const amount=Number(document.getElementById("amount").value)||0;
+ const currency=document.getElementById("currency").value;
+ const result=currency==="USD"?amount*120:amount/120;
+ document.getElementById("calculated").textContent=
+ result.toFixed(2)+(currency==="USD"?" BDT":" USD");
+}
+
+document.getElementById("amount").addEventListener("input",calculate);
+
+async function submitRequest(){
+ if(!currentUser)return;
+
+ const from=document.getElementById("fromMethod").value;
+ const to=document.getElementById("receivedMethod").value;
+ const amount=Number(document.getElementById("amount").value);
+ const currency=document.getElementById("currency").value;
+ const account=document.getElementById("demoAccount").value;
+ const receiver=document.getElementById("receiverRef").value.trim();
+ const proof=document.getElementById("proofId").value.trim();
+
+ if(!from||!to||!amount||amount<=0||!account||!receiver||!proof){
+  return message("requestMessage","সব তথ্য সঠিকভাবে পূরণ করো");
+ }
+
+ if(from===to){
+  return message("requestMessage","From ও Received Method আলাদা নির্বাচন করো");
+ }
+
+ if(!receiver.startsWith("DEMO-")||!proof.startsWith("DEMO-")){
+  return message("requestMessage","শুধু কাল্পনিক DEMO reference ব্যবহার করো");
+ }
+
+ const {error}=await db.from("exchange_demo_requests").insert({
+  user_id:currentUser.id,
+  from_method:from,
+  received_method:to,
+  amount,
+  currency,
+  receiver_ref:receiver,
+  demo_account:account,
+  demo_proof_id:proof,
+  status:"Pending"
+ });
+
+ if(error)return message("requestMessage",error.message);
+
+ message("requestMessage","Demo Request Submitted Successfully!","green");
+ document.getElementById("amount").value="";
+ document.getElementById("receiverRef").value="";
+ document.getElementById("proofId").value="";
+ calculate();
+ await loadHistory();
+}
+
+async function loadHistory(){
+ if(!currentUser)return;
+
+ const {data,error}=await db.from("exchange_demo_requests")
+ .select("*").eq("user_id",currentUser.id)
+ .order("created_at",{ascending:false});
+
+ if(error){
+  document.getElementById("myHistory").textContent=error.message;
+  return;
+ }
+
+ if(!data.length){
+  document.getElementById("myHistory").textContent="No requests yet.";
+  return;
+ }
+
+ document.getElementById("myHistory").innerHTML=data.map(r=>`
+ <div class="item" style="margin:10px 0">
+ <strong>${safe(r.from_method)} → ${safe(r.received_method)}</strong>
+ <p>Amount: ${Number(r.amount).toFixed(2)} ${safe(r.currency)}</p>
+ <p>Proof: ${safe(r.demo_proof_id)}</p>
+ <p>Status: <span class="status">${safe(r.status)}</span></p>
+ <p class="small">${new Date(r.created_at).toLocaleString()}</p>
+ </div>`).join("");
+}
+
+async function loadAdmin(){
+ if(currentRole!=="admin")return;
+
+ const {data,error}=await db.from("exchange_demo_requests")
+ .select("*").order("created_at",{ascending:false});
+
+ if(error){
+  document.getElementById("adminHistory").textContent=error.message;
+  return;
+ }
+
+ const pending=data.filter(r=>r.status==="Pending").length;
+ document.getElementById("adminStats").innerHTML=
+ `<div class="grid">
+ <div class="item">Total Requests: ${data.length}</div>
+ <div class="item">Pending: ${pending}</div>
+ <div class="item">Approved: ${data.filter(r=>r.status==="Approved").length}</div>
+ <div class="item">Rejected: ${data.filter(r=>r.status==="Rejected").length}</div>
+ </div>`;
+
+ const ids=[...new Set(data.map(r=>r.user_id))];
+ let profiles={};
+
+ if(ids.length){
+  const {data:users}=await db.from("profiles")
+  .select("id,username").in("id",ids);
+  (users||[]).forEach(u=>profiles[u.id]=u.username);
+ }
+
+ document.getElementById("adminHistory").innerHTML=data.map(r=>`
+ <tr>
+ <td>${safe(mask(profiles[r.user_id]||"User"))}</td>
+ <td>${safe(r.from_method)}</td>
+ <td>${safe(r.received_method)}</td>
+ <td>${Number(r.amount).toFixed(2)} ${safe(r.currency)}</td>
+ <td>${safe(r.demo_proof_id)}</td>
+ <td>${safe(r.status)}</td>
+ <td>
+ ${r.status==="Pending"?`
+ <button class="green" onclick="updateStatus('${r.id}','Approved')">Approve</button>
+ <button class="red" onclick="updateStatus('${r.id}','Rejected')">Reject</button>
+ `:"Completed"}
+ </td>
+ </tr>`).join("");
+}
+
+async function updateStatus(id,status){
+ if(currentRole!=="admin")return;
+
+ const {error}=await db.from("exchange_demo_requests")
+ .update({status}).eq("id",id);
+
+ if(error){
+  alert(error.message);
+  return;
+ }
+
+ await loadAdmin();
+ await loadHistory();
+}
+
+function mask(name){
+ if(name.length<3)return "***";
+ return name.slice(0,2)+"***";
+}
+
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(session?.user){
+  setTimeout(()=>checkUser(),0);
+ }
+});
+
+checkUser();
+</script>
+</body>
+</html>
