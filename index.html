@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -127,15 +126,15 @@ td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
 <input id="userReceivingAccount" placeholder="Example: DEMO-USER-001">
 
 <hr>
-<h3>🏦 Exchanger Demo Account</h3>
+<h3>🏦 Exchanger Account</h3>
 
-<label>Select Demo Account</label>
+<label>Select Account</label>
 <select id="exchangerAccount">
 <option value="">Select Account</option>
-<option value="DEMO-BKASH-001">bKash Demo</option>
-<option value="DEMO-NAGAD-002">Nagad Demo</option>
-<option value="DEMO-USDT-003">USDT Demo</option>
-<option value="DEMO-TRX-004">TRX Demo</option>
+<option value="01768163587">bKash</option>
+<option value="01749021359">Nagad</option>
+<option value="0x09891ea266504689bb7a04d6949198c6926265c7">USDT</option>
+<option value="TSicMiGLzfRbuA6XYCZ5wBXgW27cHnP8KS">TRX</option>
 </select>
 
 <div class="item">
@@ -145,9 +144,11 @@ td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
 
 <hr>
 <label>Demo Reference ID</label>
-<input id="demoProofId" placeholder="Example: DEMO-TXN-001">
+<input id="demoProofId">
 
-<button class="green" onclick="submitRequest()">Submit Request</button>
+<button type="button" id="submitBtn" class="green">
+Submit Request
+</button>
 <p id="requestMessage"></p>
 </div>
 
@@ -468,6 +469,13 @@ document.getElementById("adminSection").classList.add("hidden");
 });
 
 checkUser();
+document.getElementById("submitBtn").addEventListener("click", async function() {
+  try {
+    await submitRequest();
+  } catch (error) {
+    alert("Error: " + error.message);
+  }
+});
 </script>
 </body>
 </html>
