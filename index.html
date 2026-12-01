@@ -149,7 +149,7 @@ Real payments, money transfers or cryptocurrency transactions.
 
 <hr>
 
-<h3>🏦 Account Selection</h3>
+<h3>🏦(আপনি কোন মাধ্যমে পেমেন্ট করবেন) Account Selection</h3>
 
 <label>Select Account Method</label>
 <select id="exchangerMethod">
@@ -186,6 +186,16 @@ Submit Request
 <div id="myHistory">Loading...</div>
 <button class="secondary" id="refreshHistory">Refresh History</button>
 </div>
+  
+<!-- PUBLIC ACTIVITY SECTION -->
+<section id="publicActivity" class="card">
+  <h2>🌍 Public Exchange Activity</h2>
+  <p>Demo activity visible to all users</p>
+  <div id="publicActivityList">
+    <p>Loading activity...</p>
+  </div>
+</section>
+
 
 <div id="adminSection" class="card hidden">
 <h2>🛡️ Admin Dashboard</h2>
@@ -728,6 +738,43 @@ setTimeout(()=>checkUser(),0);
 });
 
 checkUser();
+
+// PUBLIC ACTIVITY - DEMO ONLY
+const demoActivities = [
+  {
+    from: "USDT",
+    to: "bKash",
+    amount: "100 USDT",
+    status: "Demo Completed"
+  },
+  {
+    from: "BDT",
+    to: "USDT",
+    amount: "5,000 BDT",
+    status: "Demo Pending"
+  }
+];
+
+function showPublicActivity() {
+  const box = document.getElementById("publicActivityList");
+
+  if (!box) return;
+
+  box.innerHTML = demoActivities.map(item => `
+    <div style="
+      padding:12px;
+      margin:10px 0;
+      border:1px solid #ddd;
+      border-radius:10px;
+    ">
+      <b>${item.from} → ${item.to}</b>
+      <p>Amount: ${item.amount}</p>
+      <small>${item.status}</small>
+    </div>
+  `).join("");
+}
+
+showPublicActivity();
 </script>
 </body>
 </html>
