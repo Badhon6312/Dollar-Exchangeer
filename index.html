@@ -43,7 +43,7 @@ footer{text-align:center;color:#64748b;padding:20px;font-size:13px}
 
 <div class="notice">
 <strong>Important Information</strong><br>
-This is a prototype interface.Real payments, money transfers or cryptocurrency transactions.
+This is a prototype interface. Do not use it to process real payments, money transfers or cryptocurrency transactions.
 </div>
 
 <section id="authSection" class="card">
@@ -83,7 +83,6 @@ This is a prototype interface.Real payments, money transfers or cryptocurrency t
 <button id="logoutBtn" class="secondary">Logout</button>
 </div>
 
-<!-- Referral System -->
 <div class="card">
 <h2>🎁 Referral System</h2>
 
@@ -267,11 +266,7 @@ return String(value??"").replace(/[&<>"']/g,c=>({
 })[c]);
 }
 
-/* Updated exchange calculation */
-function calculate(){
-const amount=Number($("amount").value)||0;
-const currency=$("currency").value;
-
+/* Exchange calculation */
 function calculate(){
 const amount=Number($("amount").value)||0;
 const currency=$("currency").value;
@@ -282,9 +277,6 @@ const result=currency==="USD"
 
 $("calculated").textContent=
 result.toFixed(2)+(currency==="USD"?" BDT":" USDT");
-}
-$("calculated").textContent=
-result.toFixed(2)+(currency==="USDT"?" BDT":" USDT");
 }
 
 $("amount").addEventListener("input",calculate);
@@ -361,7 +353,6 @@ const email=$("email").value.trim();
 const password=$("password").value;
 const username=$("username").value.trim();
 
-/* Read referral code from URL */
 const referralCode =
 new URLSearchParams(location.search).get("ref")?.trim().toUpperCase()||"";
 
