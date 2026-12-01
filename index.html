@@ -775,6 +775,16 @@ function showPublicActivity() {
 }
 
 showPublicActivity();
+// Public Activity - Safe Demo Preview
+function showPublicActivity() {
+  const box = document.getElementById("publicActivityList");
+  if (!box) return;
+
+  box.innerHTML = `
+    <p>Public activity preview</p>
+    <p>Only anonymous demo information is displayed.</p>
+  `;
+}
 </script>
 </body>
 </html>
