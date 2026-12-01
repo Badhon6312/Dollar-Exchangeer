@@ -1,59 +1,67 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dollar Exchanger Demo</title>
+<title>Dollar Exchanger</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f1f5f9;color:#172033}
-header{background:#102b50;color:white;text-align:center;padding:22px}
-.container{max-width:1000px;margin:25px auto;padding:12px}
-.card{background:white;padding:20px;border-radius:13px;margin-bottom:18px;box-shadow:0 4px 15px #0001}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:linear-gradient(120deg,#102b50,#1768b2);color:white;text-align:center;padding:25px 12px}
+header h1{margin:0}
+.container{max-width:1100px;margin:25px auto;padding:12px}
+.card{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 4px 16px #0001}
 h2{color:#12345a;margin-top:0}
-input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:8px}
-button{padding:12px 18px;border:0;border-radius:8px;background:#1265d5;color:white;font-weight:bold;margin:4px;cursor:pointer}
-.green{background:#159957}.red{background:#dc3545}.secondary{background:#475569}
+input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+button{padding:12px 17px;border:0;border-radius:8px;background:#1265d5;color:white;font-weight:bold;margin:4px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.green{background:#159957}
+.red{background:#dc3545}
+.secondary{background:#475569}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .item{background:#f8fafc;padding:13px;border-radius:9px;margin:8px 0;overflow-wrap:anywhere}
 .hidden{display:none!important}
 .small{font-size:13px;color:#64748b}
-.notice{background:#fff7df;padding:13px;border-radius:9px;margin-bottom:15px}
+.notice{background:#fff7df;padding:13px;border-radius:9px;margin-bottom:15px;line-height:1.6}
 .tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:850px}
 td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+.status{font-weight:bold}
+footer{text-align:center;color:#64748b;padding:20px;font-size:13px}
 </style>
 </head>
 <body>
 
 <header>
 <h1>💱 Dollar Exchanger</h1>
-<p>Demo Exchange Request Management</p>
+<p>Exchange Request Management</p>
 </header>
 
 <div class="container">
 
 <div class="notice">
-<strong>Demo Mode Only</strong><br>
-এখানে সব Account, Reference ID ও Exchange Rate কাল্পনিক।
-কোনো বাস্তব লেনদেন হয় না।
+<strong>Important Information</strong><br>
+This is a prototype interface. No real payments, money transfers or cryptocurrency transactions are processed.
 </div>
 
 <section id="authSection" class="card">
 <h2>🔐 Login / Registration</h2>
+
 <label>Email</label>
 <input id="email" type="email" placeholder="Enter email">
 
 <label>Password</label>
 <input id="password" type="password" placeholder="Enter password">
 
-<label>Username</label>
+<label>Username (Registration)</label>
 <input id="username" placeholder="Enter username">
 
-<button onclick="register()">Register</button>
-<button onclick="login()">Login</button>
-<button class="secondary" onclick="resetPassword()">Forgot Password?</button>
+<button id="registerBtn">Register</button>
+<button id="loginBtn">Login</button>
+<button id="resetBtn" class="secondary">Forgot Password?</button>
+
 <p id="authMessage"></p>
 </section>
 
@@ -67,12 +75,12 @@ td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
 <p id="userRole">User Account</p>
 </div>
 <div class="item">
-<h3>Demo Exchange Rate</h3>
+<h3>Exchange Rate</h3>
 <h2>1 USD = 120 BDT</h2>
-<p class="small">Illustrative rate only</p>
+<p class="small">Illustrative calculation only</p>
 </div>
 </div>
-<button class="secondary" onclick="logout()">Logout</button>
+<button id="logoutBtn" class="secondary">Logout</button>
 </div>
 
 <div class="card">
@@ -97,7 +105,7 @@ td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
 </select>
 
 <label>Amount</label>
-<input id="amount" type="number" min="1" placeholder="Enter amount">
+<input id="amount" type="number" min="0.01" step="any" placeholder="Enter amount">
 
 <label>Currency</label>
 <select id="currency">
@@ -107,10 +115,11 @@ td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
 
 <div class="item">
 <strong>Estimated Value</strong>
-<h2 id="calculated">0.00</h2>
+<h2 id="calculated">0.00 BDT</h2>
 </div>
 
 <hr>
+
 <h3>👤 User Receiving Account</h3>
 
 <label>Receiving Method</label>
@@ -122,19 +131,25 @@ td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
 <option>TRX</option>
 </select>
 
-<label>Demo Receiving Account Reference</label>
-<input id="userReceivingAccount" placeholder="Example: DEMO-USER-001">
+<label>Receiving Account Reference</label>
+<input id="userReceivingAccount" placeholder="Enter account reference">
 
 <hr>
-<h3>🏦 Exchanger Account</h3>
 
-<label>Select Account</label>
+<h3>🏦 Account Selection</h3>
+
+<label>Select Account Method</label>
+<select id="exchangerMethod">
+<option value="">Select Method</option>
+<option>bKash</option>
+<option>Nagad</option>
+<option>USDT</option>
+<option>TRX</option>
+</select>
+
+<label>Account Reference</label>
 <select id="exchangerAccount">
 <option value="">Select Account</option>
-<option value="01768163587">bKash</option>
-<option value="01749021359">Nagad</option>
-<option value="0x09891ea266504689bb7a04d6949198c6926265c7">USDT</option>
-<option value="TSicMiGLzfRbuA6XYCZ5wBXgW27cHnP8KS">TRX</option>
 </select>
 
 <div class="item">
@@ -143,302 +158,454 @@ td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
 </div>
 
 <hr>
-<label>Demo Reference ID</label>
-<input id="demoProofId">
+
+<label>Reference ID</label>
+<input id="referenceId" placeholder="Enter your reference ID">
 
 <button type="button" id="submitBtn" class="green">
 Submit Request
 </button>
+
 <p id="requestMessage"></p>
 </div>
 
 <div class="card">
 <h2>📋 My Request History</h2>
 <div id="myHistory">Loading...</div>
-<button class="secondary" onclick="loadHistory()">Refresh History</button>
+<button class="secondary" id="refreshHistory">Refresh History</button>
 </div>
 
 <div id="adminSection" class="card hidden">
 <h2>🛡️ Admin Dashboard</h2>
+
 <div id="adminStats" class="grid"></div>
 
-<h3>All Demo Requests</h3>
+<h3>All Requests</h3>
+
 <div class="tablewrap">
 <table>
 <thead>
 <tr>
-<th>User</th><th>From</th><th>Received</th>
-<th>Amount</th><th>User Account</th>
-<th>Exchanger Account</th><th>Reference ID</th>
-<th>Status</th><th>Action</th>
+<th>User</th>
+<th>From</th>
+<th>Received</th>
+<th>Amount</th>
+<th>User Account</th>
+<th>Account Reference</th>
+<th>Reference ID</th>
+<th>Status</th>
+<th>Action</th>
 </tr>
 </thead>
 <tbody id="adminHistory"></tbody>
 </table>
 </div>
-<button class="secondary" onclick="loadAdmin()">Refresh Admin Data</button>
+
+<button class="secondary" id="refreshAdmin">Refresh Admin Data</button>
 </div>
 
 </section>
 </div>
 
+<footer>Dollar Exchanger</footer>
+
 <script>
-const SUPABASE_URL="https://yrvxqqscxksgdwrykjla.supabase.co";
-const SUPABASE_KEY="sb_publishable_fDNgZG-xiRID9I1IWsi7rg_6raMeeE3";
+const SUPABASE_URL =
+"https://yrvxqqscxksgdwrykjla.supabase.co";
 
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_KEY =
+"sb_publishable_fDNgZG-xiRID9I1IWsi7rg_6raMeeE3";
 
-let currentUser=null;
-let currentRole="user";
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
-function msg(id,text,color="red"){
-const el=document.getElementById(id);
-el.style.color=color;
-el.textContent=text;
+let currentUser = null;
+let currentRole = "user";
+let busy = false;
+
+const accounts = {
+bKash: [
+{label:"bKash Account 1",value:"01768163587"}
+],
+Nagad: [
+{label:"Nagad Account 1",value:"01749021359"}
+],
+USDT: [
+{label:"USDT Address 1",value:"0x09891ea266504689bb7a04d6949198c6926265c7"}
+],
+TRX: [
+{label:"TRX Address 1",value:"TSicMiGLzfRbuA6XYCZ5wBXgW27cHnP8KS"}
+]
+};
+
+const $ = id => document.getElementById(id);
+
+function message(id,text,color="red"){
+$(id).style.color=color;
+$(id).textContent=text;
 }
 
 function safe(value){
 return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
 })[c]);
 }
 
 function calculate(){
-const amount=Number(document.getElementById("amount").value)||0;
-const currency=document.getElementById("currency").value;
-const result=currency==="USD"?amount*120:amount/120;
-document.getElementById("calculated").textContent=
+const amount=Number($("amount").value)||0;
+const currency=$("currency").value;
+
+const result=currency==="USD"
+?amount*120
+:amount/120;
+
+$("calculated").textContent=
 result.toFixed(2)+(currency==="USD"?" BDT":" USD");
 }
 
-document.getElementById("amount").addEventListener("input",calculate);
-document.getElementById("currency").addEventListener("change",calculate);
+$("amount").addEventListener("input",calculate);
+$("currency").addEventListener("change",calculate);
 
-document.getElementById("exchangerAccount").addEventListener("change",function(){
-document.getElementById("accountPreview").textContent=this.value||"No account selected";
+$("exchangerMethod").addEventListener("change",function(){
+const method=this.value;
+const select=$("exchangerAccount");
+
+select.innerHTML='<option value="">Select Account</option>';
+
+(accounts[method]||[]).forEach(account=>{
+const option=document.createElement("option");
+option.value=account.value;
+option.textContent=account.label;
+select.appendChild(option);
+});
+
+$("accountPreview").textContent="No account selected";
+});
+
+$("exchangerAccount").addEventListener("change",function(){
+$("accountPreview").textContent=this.value||"No account selected";
 });
 
 async function register(){
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-const username=document.getElementById("username").value.trim();
+const email=$("email").value.trim();
+const password=$("password").value;
+const username=$("username").value.trim();
 
-if(!email||!password||!username)return msg("authMessage","সব তথ্য পূরণ করো");
-if(password.length<6)return msg("authMessage","Password কমপক্ষে ৬ অক্ষরের হতে হবে");
+if(!email||!password||!username){
+return message("authMessage","সব তথ্য পূরণ করো");
+}
+
+if(password.length<6){
+return message("authMessage","Password কমপক্ষে ৬ অক্ষরের হতে হবে");
+}
 
 const {error}=await db.auth.signUp({
-email,password,options:{data:{username}}
+email,
+password,
+options:{data:{username}}
 });
 
-if(error)return msg("authMessage",error.message);
+if(error){
+return message("authMessage",error.message);
+}
 
-msg("authMessage","Registration successful. Email verification করে Login করো।","green");
+message(
+"authMessage",
+"Registration successful. Email verification করে Login করো।",
+"green"
+);
 }
 
 async function login(){
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
+const email=$("email").value.trim();
+const password=$("password").value;
 
-if(!email||!password)return msg("authMessage","Email ও Password দাও");
+if(!email||!password){
+return message("authMessage","Email ও Password দাও");
+}
 
-const {error}=await db.auth.signInWithPassword({email,password});
-if(error)return msg("authMessage",error.message);
+const {error}=await db.auth.signInWithPassword({
+email,password
+});
+
+if(error){
+return message("authMessage",error.message);
+}
 
 await checkUser();
 }
 
 async function resetPassword(){
-const email=document.getElementById("email").value.trim();
-if(!email)return msg("authMessage","আগে Email লিখো");
+const email=$("email").value.trim();
+
+if(!email){
+return message("authMessage","আগে Email লিখো");
+}
 
 const {error}=await db.auth.resetPasswordForEmail(email,{
 redirectTo:location.origin+location.pathname
 });
 
-msg("authMessage",error?error.message:"Password reset email পাঠানো হয়েছে",error?"red":"green");
+message(
+"authMessage",
+error?error.message:"Password reset email পাঠানো হয়েছে",
+error?"red":"green"
+);
 }
 
 async function logout(){
 await db.auth.signOut();
 currentUser=null;
 currentRole="user";
-document.getElementById("appSection").classList.add("hidden");
-document.getElementById("authSection").classList.remove("hidden");
-document.getElementById("adminSection").classList.add("hidden");
+showLoggedOut();
+}
+
+function showLoggedOut(){
+$("appSection").classList.add("hidden");
+$("adminSection").classList.add("hidden");
+$("authSection").classList.remove("hidden");
 }
 
 async function checkUser(){
-const {data:{user}}=await db.auth.getUser();
+const {data,error}=await db.auth.getUser();
 
-if(!user){
+if(error||!data.user){
 currentUser=null;
 currentRole="user";
-document.getElementById("appSection").classList.add("hidden");
-document.getElementById("authSection").classList.remove("hidden");
+showLoggedOut();
 return;
 }
 
-currentUser=user;
+const user=data.user;
 
-const {data:profile,error}=await db.from("profiles")
+const {data:profile,error:profileError}=await db
+.from("profiles")
 .select("username,role")
 .eq("id",user.id)
 .maybeSingle();
 
-if(error)return msg("authMessage",error.message);
+if(profileError){
+message("authMessage",profileError.message);
+return;
+}
 
-currentRole=profile?.role==="admin"?"admin":"user";
+if(!profile){
+message("authMessage","User profile পাওয়া যায়নি। Registration আবার যাচাই করো।");
+return;
+}
 
-document.getElementById("authSection").classList.add("hidden");
-document.getElementById("appSection").classList.remove("hidden");
-document.getElementById("userEmail").textContent=user.email;
-document.getElementById("userRole").textContent=
+currentUser=user;
+currentRole=profile.role==="admin"?"admin":"user";
+
+$("authSection").classList.add("hidden");
+$("appSection").classList.remove("hidden");
+$("userEmail").textContent=user.email||"";
+$("userRole").textContent=
 currentRole==="admin"?"Admin Account":"User Account";
 
-const adminSection=document.getElementById("adminSection");
-adminSection.classList.toggle("hidden",currentRole!=="admin");
+$("adminSection").classList.toggle(
+"hidden",
+currentRole!=="admin"
+);
 
 await loadHistory();
 
-if(currentRole==="admin")await loadAdmin();
+if(currentRole==="admin"){
+await loadAdmin();
+}
 }
 
 async function submitRequest(){
-if(!currentUser)return;
+if(busy||!currentUser)return;
 
-const from=document.getElementById("fromMethod").value;
-const received=document.getElementById("receivedMethod").value;
-const amount=Number(document.getElementById("amount").value);
-const currency=document.getElementById("currency").value;
-const userMethod=document.getElementById("userReceivingMethod").value;
-const userAccount=document.getElementById("userReceivingAccount").value.trim();
-const exchanger=document.getElementById("exchangerAccount").value;
-const proof=document.getElementById("demoProofId").value.trim();
+const from=$("fromMethod").value;
+const received=$("receivedMethod").value;
+const amount=Number($("amount").value);
+const currency=$("currency").value;
 
-if(!from||!received||!amount||amount<=0||!userMethod||!userAccount||!exchanger||!proof){
-return msg("requestMessage","সব তথ্য পূরণ করো");
+const userMethod=$("userReceivingMethod").value;
+const userAccount=$("userReceivingAccount").value.trim();
+
+const exchangerMethod=$("exchangerMethod").value;
+const exchangerAccount=$("exchangerAccount").value;
+
+const reference=$("referenceId").value.trim();
+
+if(
+!from||!received||!amount||amount<=0||
+!userMethod||!userAccount||
+!exchangerMethod||!exchangerAccount||!reference
+){
+return message("requestMessage","সব তথ্য পূরণ করো");
 }
 
-if(from===received)return msg("requestMessage","From ও Received Method আলাদা নির্বাচন করো");
-if(userMethod!==received)return msg("requestMessage","Receiving Method ও Received Method একই হতে হবে");
-
-if(!userAccount.startsWith("DEMO-")||!proof.startsWith("DEMO-")){
-return msg("requestMessage","শুধু DEMO- Reference ব্যবহার করো");
+if(from===received){
+return message("requestMessage","From ও Received Method আলাদা নির্বাচন করো");
 }
 
-const {error}=await db.from("exchange_demo_requests").insert({
+if(userMethod!==received){
+return message("requestMessage","Receiving Method ও Received Method একই হতে হবে");
+}
+
+if(reference.length>150||userAccount.length>150){
+return message("requestMessage","Reference সর্বোচ্চ ১৫০ অক্ষরের হতে পারবে");
+}
+
+busy=true;
+$("submitBtn").disabled=true;
+message("requestMessage","Request সংরক্ষণ হচ্ছে...","blue");
+
+try{
+const {error}=await db.from("exchange_requests").insert({
 user_id:currentUser.id,
 from_method:from,
 received_method:received,
 amount:amount,
 currency:currency,
-receiver_ref:userAccount,
-demo_account:exchanger,
-demo_proof_id:proof,
 user_receiving_method:userMethod,
 user_receiving_account:userAccount,
-exchanger_account:exchanger,
+exchanger_method:exchangerMethod,
+exchanger_account:exchangerAccount,
+reference_id:reference,
 status:"Pending"
 });
 
-if(error)return msg("requestMessage",error.message);
+if(error)throw error;
 
-msg("requestMessage","Demo Request Submitted Successfully!","green");
+message("requestMessage","Request successfully saved.","green");
 
-["amount","userReceivingAccount","demoProofId"].forEach(id=>{
-document.getElementById(id).value="";
-});
+[
+"amount",
+"userReceivingAccount",
+"referenceId"
+].forEach(id=>$(id).value="");
 
-document.getElementById("fromMethod").value="";
-document.getElementById("receivedMethod").value="";
-document.getElementById("userReceivingMethod").value="";
-document.getElementById("exchangerAccount").value="";
-document.getElementById("accountPreview").textContent="No account selected";
+[
+"fromMethod",
+"receivedMethod",
+"userReceivingMethod",
+"exchangerMethod",
+"exchangerAccount"
+].forEach(id=>$(id).value="");
+
+$("accountPreview").textContent="No account selected";
+$("exchangerAccount").innerHTML='<option value="">Select Account</option>';
 
 calculate();
 await loadHistory();
-if(currentRole==="admin")await loadAdmin();
+
+}catch(error){
+message("requestMessage",error.message);
+}finally{
+busy=false;
+$("submitBtn").disabled=false;
+}
 }
 
 async function loadHistory(){
 if(!currentUser)return;
 
-const {data,error}=await db.from("exchange_demo_requests")
+const {data,error}=await db
+.from("exchange_requests")
 .select("*")
 .eq("user_id",currentUser.id)
 .order("created_at",{ascending:false});
 
 if(error){
-document.getElementById("myHistory").textContent=error.message;
+$("myHistory").textContent=error.message;
 return;
 }
 
 if(!data.length){
-document.getElementById("myHistory").textContent="No requests yet.";
+$("myHistory").textContent="No requests yet.";
 return;
 }
 
-document.getElementById("myHistory").innerHTML=data.map(r=>`
+$("myHistory").innerHTML=data.map(r=>`
 <div class="item">
 <strong>${safe(r.from_method)} → ${safe(r.received_method)}</strong>
 <p>Amount: ${Number(r.amount).toFixed(2)} ${safe(r.currency)}</p>
 <p>Receiving Method: ${safe(r.user_receiving_method)}</p>
-<p>User Account: ${safe(r.user_receiving_account)}</p>
-<p>Exchanger Account: ${safe(r.exchanger_account)}</p>
-<p>Demo Reference ID: ${safe(r.demo_proof_id)}</p>
+<p>Receiving Account: ${safe(r.user_receiving_account)}</p>
+<p>Account Method: ${safe(r.exchanger_method)}</p>
+<p>Account Reference: ${safe(r.exchanger_account)}</p>
+<p>Reference ID: ${safe(r.reference_id)}</p>
 <p>Status: <strong>${safe(r.status)}</strong></p>
 <p class="small">${new Date(r.created_at).toLocaleString()}</p>
-</div>`).join("");
+</div>
+`).join("");
 }
 
 async function loadAdmin(){
 if(currentRole!=="admin")return;
 
-const {data,error}=await db.from("exchange_demo_requests")
+const {data,error}=await db
+.from("exchange_requests")
 .select("*")
 .order("created_at",{ascending:false});
 
 if(error){
-document.getElementById("adminHistory").textContent=error.message;
+$("adminHistory").textContent=error.message;
 return;
 }
 
-document.getElementById("adminStats").innerHTML=`
+$("adminStats").innerHTML=`
 <div class="item">Total: ${data.length}</div>
 <div class="item">Pending: ${data.filter(r=>r.status==="Pending").length}</div>
 <div class="item">Approved: ${data.filter(r=>r.status==="Approved").length}</div>
-<div class="item">Rejected: ${data.filter(r=>r.status==="Rejected").length}</div>`;
+<div class="item">Rejected: ${data.filter(r=>r.status==="Rejected").length}</div>
+`;
 
 const ids=[...new Set(data.map(r=>r.user_id))];
 let profiles={};
 
 if(ids.length){
-const {data:users}=await db.from("profiles")
-.select("id,username").in("id",ids);
-(users||[]).forEach(u=>profiles[u.id]=u.username);
+const {data:users,error:usersError}=await db
+.from("profiles")
+.select("id,username")
+.in("id",ids);
+
+if(usersError){
+$("adminHistory").textContent=usersError.message;
+return;
 }
 
-document.getElementById("adminHistory").innerHTML=data.map(r=>`
+(users||[]).forEach(u=>{
+profiles[u.id]=u.username;
+});
+}
+
+$("adminHistory").innerHTML=data.map(r=>`
 <tr>
-<td>${safe(mask(profiles[r.user_id]||"User"))}</td>
+<td>${safe(profiles[r.user_id]||"User")}</td>
 <td>${safe(r.from_method)}</td>
 <td>${safe(r.received_method)}</td>
 <td>${Number(r.amount).toFixed(2)} ${safe(r.currency)}</td>
 <td>${safe(r.user_receiving_method)}<br>${safe(r.user_receiving_account)}</td>
-<td>${safe(r.exchanger_account)}</td>
-<td>${safe(r.demo_proof_id)}</td>
-<td>${safe(r.status)}</td>
-<td>${r.status==="Pending"?`
-<button class="green" onclick="updateStatus('${r.id}','Approved')">Approve</button>
-<button class="red" onclick="updateStatus('${r.id}','Rejected')">Reject</button>
-`:"Completed"}</td>
-</tr>`).join("");
+<td>${safe(r.exchanger_method)}<br>${safe(r.exchanger_account)}</td>
+<td>${safe(r.reference_id)}</td>
+<td class="status">${safe(r.status)}</td>
+<td>
+${r.status==="Pending"?`
+<button class="green" data-id="${safe(r.id)}" data-status="Approved">Approve</button>
+<button class="red" data-id="${safe(r.id)}" data-status="Rejected">Reject</button>
+`:"Updated"}
+</td>
+</tr>
+`).join("");
 }
 
 async function updateStatus(id,status){
 if(currentRole!=="admin")return;
 
-const {error}=await db.from("exchange_demo_requests")
+const {error}=await db
+.from("exchange_requests")
 .update({status})
 .eq("id",id);
 
@@ -451,31 +618,51 @@ await loadAdmin();
 await loadHistory();
 }
 
-function mask(name){
-if(name.length<3)return "***";
-return name.slice(0,2)+"***";
+$("adminHistory").addEventListener("click",async function(event){
+const button=event.target.closest("button[data-id]");
+if(!button)return;
+
+button.disabled=true;
+
+try{
+await updateStatus(button.dataset.id,button.dataset.status);
+}catch(error){
+alert(error.message);
+button.disabled=false;
 }
+});
+
+$("registerBtn").addEventListener("click",async()=>{
+try{await register();}
+catch(e){message("authMessage",e.message);}
+});
+
+$("loginBtn").addEventListener("click",async()=>{
+try{await login();}
+catch(e){message("authMessage",e.message);}
+});
+
+$("resetBtn").addEventListener("click",async()=>{
+try{await resetPassword();}
+catch(e){message("authMessage",e.message);}
+});
+
+$("logoutBtn").addEventListener("click",logout);
+$("submitBtn").addEventListener("click",submitRequest);
+$("refreshHistory").addEventListener("click",loadHistory);
+$("refreshAdmin").addEventListener("click",loadAdmin);
 
 db.auth.onAuthStateChange((event,session)=>{
-if(session?.user){
-setTimeout(()=>checkUser(),0);
-}else{
+if(event==="SIGNED_OUT"){
 currentUser=null;
 currentRole="user";
-document.getElementById("appSection").classList.add("hidden");
-document.getElementById("authSection").classList.remove("hidden");
-document.getElementById("adminSection").classList.add("hidden");
+showLoggedOut();
+}else if(session?.user){
+setTimeout(()=>checkUser(),0);
 }
 });
 
 checkUser();
-document.getElementById("submitBtn").addEventListener("click", async function() {
-  try {
-    await submitRequest();
-  } catch (error) {
-    alert("Error: " + error.message);
-  }
-});
 </script>
 </body>
 </html>
