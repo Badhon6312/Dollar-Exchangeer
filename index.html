@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dollar Exchanger Demo</title>
+<title>Dollar Exchanger</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
@@ -43,9 +43,9 @@ label{font-weight:bold;font-size:14px}
 <div class="container">
 
 <div class="notice">
-<strong>DEMO WEBSITE ONLY</strong><br>
-All accounts, references, rates and proof IDs are fictional.
-No real money, payment or cryptocurrency transactions are supported.
+<strong>Dollar Exchanger</strong><br>
+All accounts, references, rates and Transaction Ids.
+real money, payment or cryptocurrency transactions are supported.
 </div>
 
 <section id="authSection" class="card">
@@ -57,7 +57,7 @@ No real money, payment or cryptocurrency transactions are supported.
 <label>Password</label>
 <input id="password" type="password" placeholder="Enter password">
 
-<label>Username (Registration only)</label>
+<label>Username</label>
 <input id="username" placeholder="Enter username">
 
 <button onclick="register()">Register</button>
@@ -77,8 +77,8 @@ No real money, payment or cryptocurrency transactions are supported.
 <p id="userRole">User Account</p>
 </div>
 <div class="item">
-<h3>Demo Exchange Rate</h3>
-<h2>1 USD = 120 BDT</h2>
+<h3>Exchange Rate</h3>
+<h2>1 USD = 125 BDT</h2>
 <p class="small">Illustrative rate only</p>
 </div>
 </div>
@@ -91,77 +91,77 @@ No real money, payment or cryptocurrency transactions are supported.
 <label>From Method</label>
 <select id="fromMethod">
 <option value="">Select From Method</option>
-<option value="bKash">bKash Demo</option>
-<option value="Nagad">Nagad Demo</option>
-<option value="USDT">USDT Demo</option>
-<option value="TRX">TRX Demo</option>
+<option value="bKash">bKash</option>
+<option value="Nagad">Nagad</option>
+<option value="USDT">USDT</option>
+<option value="TRX">TRX</option>
 </select>
 
 <label>Received Method</label>
 <select id="receivedMethod">
 <option value="">Select Received Method</option>
-<option value="bKash">bKash Demo</option>
-<option value="Nagad">Nagad Demo</option>
-<option value="USDT">USDT Demo</option>
-<option value="TRX">TRX Demo</option>
+<option value="bKash">bKash</option>
+<option value="Nagad">Nagad</option>
+<option value="USDT">USDT</option>
+<option value="TRX">TRX</option>
 </select>
 
 <label>Amount</label>
 <input id="amount" type="number" min="1" placeholder="Enter amount">
 
 <label>Currency</label>
-<select id="currency">
-<option value="USD">USD</option>
+<select id="currency(Your Sell)">
+<option value="USDT">USDT</option>
 <option value="BDT">BDT</option>
 </select>
 
 <div class="item">
-<strong>Estimated Demo Value</strong>
+<strong>Estimated Value</strong>
 <h2 id="calculated">0.00</h2>
 </div>
 
 <hr>
 
 <h3>👤 User Receiving Account Details</h3>
-<p class="small">যে Demo Method-এ User টাকা গ্রহণ করবে, সেই Method-এর কাল্পনিক Account Reference দেবে।</p>
+<p class="small">যে Method-এ User টাকা গ্রহণ করবে, সেই Method-এর Account Reference দেবে।</p>
 
 <label>User Receiving Account Method</label>
 <select id="userReceivingMethod">
 <option value="">Select Receiving Method</option>
-<option value="bKash">bKash Demo</option>
-<option value="Nagad">Nagad Demo</option>
-<option value="USDT">USDT Demo</option>
-<option value="TRX">TRX Demo</option>
+<option value="bKash">bKash</option>
+<option value="Nagad">Nagad</option>
+<option value="USDT">USDT</option>
+<option value="TRX">TRX</option>
 </select>
 
 <label>User Receiving Account Number / Address</label>
-<input id="userReceivingAccount" placeholder="Example: DEMO-USER-ACCOUNT-001">
+<input id="userReceivingAccount" placeholder="Example:01xxx/address ">,<"user তার নিজের account number/ Address use করতে পারবে">
 
 <hr>
 
 <h3>🏦 Exchanger Account Details</h3>
-<p class="small">নিচের চারটি Exchanger Account শুধু কাল্পনিক Demo Reference।</p>
+<p class="small">নিচের চারটি Exchanger Account Reference।</p>
 
 <label>Select Exchanger Account</label>
 <select id="exchangerAccount">
 <option value="">Select Exchanger Account</option>
-<option value="DEMO-BKASH-001">bKash Exchanger - DEMO-BKASH-001</option>
-<option value="DEMO-NAGAD-002">Nagad Exchanger - DEMO-NAGAD-002</option>
-<option value="DEMO-USDT-003">USDT Exchanger - DEMO-USDT-003</option>
-<option value="DEMO-TRX-004">TRX Exchanger - DEMO-TRX-004</option>
+<option value="01768163587">bKash Exchanger - 01768163587</option>
+<option value=" 01749021359">Nagad Exchanger - 01749021359</option>
+<option value="0x09891ea266504689bb7a04d6949198c6926265c7">USDT Exchanger - 0x09891ea266504689bb7a04d6949198c6926265c7</option>
+<option value="TSicMiGLzfRbuA6XYCZ5wBXgW27cHnP8KS">TRX Exchanger - TSicMiGLzfRbuA6XYCZ5wBXgW27cHnP8KS</option>
 </select>
 
 <div class="item">
-<strong>Selected Demo Account:</strong>
+<strong>Selected Account:</strong>
 <p id="accountPreview">No account selected</p>
 </div>
 
 <hr>
 
-<label>Demo Proof ID</label>
-<input id="proofId" placeholder="Example: DEMO-PROOF-12345">
+<label>Transaction ID</label>
+<input id="" placeholder="Example: Txa12D7">,<"user তার নিজের Transaction Id use করতে পারবে">
 
-<button class="green" onclick="submitRequest()">Submit Demo Request</button>
+<button class="green" onclick="submitRequest()">Submit Request</button>
 <p id="requestMessage"></p>
 </div>
 
@@ -176,7 +176,7 @@ No real money, payment or cryptocurrency transactions are supported.
 
 <div id="adminStats" class="grid"></div>
 
-<h3>All Demo Exchange Requests</h3>
+<h3>All Exchange Requests</h3>
 <div class="tablewrap">
 <table>
 <thead>
@@ -187,7 +187,7 @@ No real money, payment or cryptocurrency transactions are supported.
 <th>Amount</th>
 <th>User Account</th>
 <th>Exchanger Account</th>
-<th>Proof ID</th>
+<th>Transaction ID</th>
 <th>Status</th>
 <th>Action</th>
 </tr>
